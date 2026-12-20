@@ -22,6 +22,7 @@ export type Database = {
           pool_fee_value: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           dispatch_radius_km?: number
           id?: number
@@ -48,6 +49,7 @@ export type Database = {
           ride_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -85,6 +87,7 @@ export type Database = {
           id: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doc_type: string
@@ -119,6 +122,7 @@ export type Database = {
           lng: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           driver_id: string
           heading?: number | null
@@ -172,6 +176,7 @@ export type Database = {
           user_id: string
           working_hours: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           city: string
@@ -238,6 +243,7 @@ export type Database = {
           phone: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -263,6 +269,7 @@ export type Database = {
           updated_at: string
           vehicle: Database["public"]["Enums"]["vehicle_kind"]
         }
+        ComputedFields: never
         Insert: {
           base_fare: number
           min_fare?: number
@@ -291,6 +298,7 @@ export type Database = {
           rater_id: string
           stars: number
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -350,6 +358,7 @@ export type Database = {
           vehicle_kind: Database["public"]["Enums"]["vehicle_kind"]
           vehicle_label: string
         }
+        ComputedFields: never
         Insert: {
           available_seats?: number
           created_at?: string
@@ -448,6 +457,7 @@ export type Database = {
           trip_pin: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deviation_km?: number
@@ -508,6 +518,7 @@ export type Database = {
           phone: string | null
           suspended: boolean
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -538,6 +549,7 @@ export type Database = {
           ride_id: string
           stars: number
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -577,6 +589,7 @@ export type Database = {
           ride_request_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           driver_id: string
           expires_at?: string
@@ -649,6 +662,7 @@ export type Database = {
           updated_at: string
           vehicle: Database["public"]["Enums"]["vehicle_kind"]
         }
+        ComputedFields: never
         Insert: {
           booking_code?: string
           created_at?: string
@@ -725,6 +739,7 @@ export type Database = {
           default_city: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_city?: string | null
@@ -745,6 +760,7 @@ export type Database = {
           label: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
@@ -767,6 +783,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -792,6 +809,7 @@ export type Database = {
           model_year: number | null
           reg_no: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -842,7 +860,7 @@ export type Database = {
         Returns: boolean
       }
       incoming_ride_offers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           destination: string
           distance_km: number
