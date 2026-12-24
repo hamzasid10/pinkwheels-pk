@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { AppLanding } from "@/components/AppLanding";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { HERO_SLIDES, WIDE_MEDIA } from "@/components/home/HeroCarousel";
 import { PublicLanding } from "@/components/home/PublicLanding";
 import { useInstalledApp } from "@/lib/installed-app";
@@ -25,11 +24,11 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// The installed app keeps its own home screen; browsers get the public website.
+// The installed app opens authentication; browsers get the public website.
 // The split is by how the app was opened (see the pre-paint script in __root), never by screen width.
 function Home() {
   const installed = useInstalledApp();
-  if (installed) return <AppLanding />;
+  if (installed) return <Navigate to="/auth" replace />;
   return (
     <div className="public-site">
       <PublicLanding />

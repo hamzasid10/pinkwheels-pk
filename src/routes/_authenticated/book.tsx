@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { CarFront, ChevronUp, Clock, History, Loader2, ShieldCheck, Users, X, User, Phone, MessageCircle, Minus, Plus, Wallet } from "lucide-react";
-import { Logo, SafetyActions, StatusPill } from "@/components/Brand";
+import { SafetyActions, StatusPill } from "@/components/Brand";
 import { GoogleMap, type MapPin } from "@/components/maps/GoogleMap";
 import { PlaceInput, type Place } from "@/components/maps/PlaceInput";
 import { Button } from "@/components/ui/button";
@@ -220,16 +220,16 @@ function BookPage() {
   const both = !!pickup && !!drop;
   const searching = booked && SEARCHING_STATUSES.includes(booked.status);
   const cta = "Find Riders";
+  const sheetNavigation = (
+    <nav aria-label="Booking tools" className="mt-3 flex items-center justify-between gap-2 border-t border-primary/15 pt-2">
+      <MobileMenu />
+      <Button asChild type="button" variant="ghost" size="sm"><Link to="/rider"><History /> My rides</Link></Button>
+      <Button type="button" variant="ghost" size="sm" onClick={() => setSafety((v) => !v)}><ShieldCheck /> Safety</Button>
+    </nav>
+  );
 
   return (
     <div className="rider-booking bg-background">
-      <header className="rider-map-header">
-        <div className="flex min-w-0 items-center gap-1 rounded-full bg-card py-1 pl-1 pr-3 shadow-card"><MobileMenu /><Logo /></div>
-        <div className="flex items-center gap-2">
-          <button type="button" aria-label="Safety" onClick={() => setSafety((v) => !v)} className="map-fab"><ShieldCheck className="h-5 w-5 text-primary" /></button>
-          <Button asChild variant="secondary" size="sm" className="rounded-full shadow-card"><Link to="/rider"><History /> My rides</Link></Button>
-        </div>
-      </header>
       {safety && (
         <div className="animate-fade-in absolute right-3 z-50 w-72 rounded-3xl bg-card p-4 shadow-card md:right-6" style={{ top: "calc(var(--safe-area-top) + 64px)" }}>
           <div className="mb-3 flex items-center justify-between"><p className="font-semibold">Safety tools</p><button type="button" aria-label="Close safety" onClick={() => setSafety(false)}><X className="h-4 w-4" /></button></div>
@@ -239,7 +239,7 @@ function BookPage() {
         </div>
       )}
       <main className="rider-map-main">
-        <GoogleMap className="rider-live-map" controls
+        <GoogleMap className="rider-live-map"
           pins={booked ? bookedPins : pins} polyline={booked ? booked.route_polyline : info?.polyline} onPinDrag={booked ? undefined : onDrag}
           emphasize={both ? vehicle : undefined}
           fitKey={booked ? `booked-${booked.id}` : `${pickup?.lat},${drop?.lat},${info?.polyline?.length}`} />
@@ -279,6 +279,7 @@ function BookPage() {
                 {!searching && <SafetyActions rideId={booked.id} shareText={`My Pink Wheel ride ${booked.booking_code}: ${booked.pickup} → ${booked.destination}`} />}
                 {!TERMINAL_RIDE_STATUSES.includes(booked.status) && !["ride_started", "in_progress"].includes(booked.status) && <Button variant="ghost" className="text-primary" disabled={cancelling} onClick={cancelBooking}>{cancelling ? "Cancelling…" : searching ? "Cancel request" : "Cancel ride"}</Button>}
               </div>
+              {sheetNavigation}
             </section>
           </div>
         ) : (
@@ -337,6 +338,7 @@ function BookPage() {
               {!ready && !busy && <details className="mt-2 text-xs text-muted-foreground"><summary className="cursor-pointer font-medium text-primary">{routing ? "Finding your route…" : `Complete ${missing.length} required ${missing.length === 1 ? "detail" : "details"}`}</summary><ul className="mt-2 list-disc space-y-1 pl-4">{missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}
               <p className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> Verified female drivers · cash fare · {ec.data ? `sharing ${ec.data.name} as emergency contact` : "add an emergency contact on My rides"}</p>
             </div>
+            {sheetNavigation}
           </section>
         </form>
         )}

@@ -3,7 +3,7 @@
   "short_name": "Pink Wheel",
   "description": "Women Moving Women — Pink Wheel rides in Pakistan",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/auth",
   "scope": "/",
   "display": "standalone",
   "icons": [

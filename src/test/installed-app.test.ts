@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { detectInstalledApp } from "@/lib/installed-app";
+import manifestSource from "../../public/manifest.webmanifest?raw";
 
 function setDisplayMode(mode: string | null) {
   vi.stubGlobal("matchMedia", (query: string) => ({ matches: mode !== null && query === `(display-mode: ${mode})` }));
@@ -27,5 +28,18 @@ describe("installed app vs public website", () => {
     setDisplayMode(null);
     (window as { Capacitor?: unknown }).Capacitor = { isNativePlatform: () => true };
     expect(detectInstalledApp()).toBe(true);
+  });
+
+  it("recognizes the iPhone home-screen launch even without a display-mode match", () => {
+    setDisplayMode(null);
+    vi.stubGlobal("navigator", { standalone: true });
+    expect(detectInstalledApp()).toBe(true);
+  });
+
+  it("opens newly installed apps on authentication without changing their identity or scope", () => {
+    const manifest = JSON.parse(manifestSource);
+    expect(manifest.start_url).toBe("/auth");
+    expect(manifest.id).toBe("/");
+    expect(manifest.scope).toBe("/");
   });
 });
