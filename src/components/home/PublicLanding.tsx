@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import {
   BadgeCheck, Bike, Car, Flag, Headphones, KeyRound, Mail, Phone, Radio, Share2, ShieldAlert, ShieldCheck, Sparkles, Users,
 } from "lucide-react";
-import { MobileMenu } from "@/components/MobileMenu";
 import { InfoFooter } from "@/components/InfoPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SITE } from "@/lib/site";
@@ -42,14 +41,11 @@ export function PublicLanding() {
   return (
     <div className="min-h-screen font-sans">
       <header className="absolute inset-x-0 top-0 z-30 pt-(--safe-area-top) text-hero-foreground">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 md:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
           <Link to="/" aria-label="Pink Wheel home" className="min-w-0 rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-hero-foreground">
             <OpenWheelLogo />
           </Link>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <GetAppButton className="border-hero-foreground/70 text-hero-foreground hover:bg-hero-foreground/10" />
-            <MobileMenu className="-mr-2 text-hero-foreground hover:bg-hero-foreground/10 md:grid" />
-          </div>
+          <GetAppButton className="shrink-0 border-hero-foreground/70 text-hero-foreground hover:bg-hero-foreground/10" />
         </div>
       </header>
 
