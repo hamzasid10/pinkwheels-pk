@@ -37,3 +37,5 @@
 - [ ] Verify the updated launch artwork in TestFlight and booking toolbar on the real signed-in phone; needs a new iOS upload and the owner’s phone/session, without dummy testing.
 - [x] Add Continue with Apple above Google, retaining existing profiles and account requirements.
 - [ ] Activate and verify Apple sign-in; awaits the owner's Apple Developer credentials in the guided Apple settings.
+- [x] Match Apple text size to Google and request the Google account chooser on sign-in.
+- [x] Verify equal 14px provider text locally and Google login page on the published website, without creating accounts or signing in.
