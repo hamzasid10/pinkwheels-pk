@@ -102,9 +102,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        // Apply the saved dark-mode preference before first paint to avoid a light flash.
+        // Apply the saved theme before first paint, defaulting to light.
         children:
-          'try{var t=localStorage.getItem("pw-theme");document.documentElement.classList.toggle("dark",t!=="light")}catch(e){document.documentElement.classList.add("dark")}',
+          'try{var t=localStorage.getItem("pw-theme");document.documentElement.classList.toggle("dark",t==="dark")}catch(e){document.documentElement.classList.remove("dark")}',
       },
       {
         // Mark the installed app before first paint (so it never flashes the public website)

@@ -10,12 +10,12 @@ function apply(theme: Theme) {
 function savedTheme(): Theme {
   const stored = localStorage.getItem(KEY) as Theme | null;
   if (stored === "dark" || stored === "light") return stored;
-  return "dark";
+  return "light";
 }
 
-/** Dark mode preference, persisted per device and applied to <html class="dark">. */
+/** Theme preference, persisted per device, with light mode as the default. */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   useEffect(() => {
     const t = savedTheme();
     setTheme(t);
