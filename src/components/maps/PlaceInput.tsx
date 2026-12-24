@@ -23,58 +23,123 @@ export function PlaceInput({
 }) {
   const auto = useServerFn(placeAutocomplete);
   const details = useServerFn(placeDetails);
+  const rev = useServerFn(reverseGeocode);
   const [text, setText] = useState(value?.address ?? "");
   const [sugs, setSugs] = useState<Sug[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [gettingLocation, setGettingLocation] = useState(false);
   const token = useRef<string>(crypto.randomUUID());
   const reqId = useRef(0);
   const dirty = useRef(false);
-
-  useEffect(() => { if (!dirty.current) setText(value?.address ?? ""); }, [value?.address]);
+  const editing = useRef(false);
+  const focused = useRef(false);
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!dirty.current) return;
-    const q = text.trim();
-    if (q.length < 2) { setSugs([]); return; }
+    if (!dirty.current) setText(value?.address ?? "");
+  }, [value?.address]);
+  useEffect(() => () => {
+    ++reqId.current;
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+  }, []);
+
+  function invalidate() {
     const id = ++reqId.current;
+    setSugs([]);
+    setOpen(false);
+    setLoading(false);
+    setGettingLocation(false);
+    return id;
+  }
+
+  useEffect(() => {
+    if (!editing.current) return;
+    const q = text.trim();
+    if (q.length < 2) return;
+    const id = reqId.current;
+    let live = true;
     const t = setTimeout(async () => {
       try {
+        if (!live || id !== reqId.current) return;
         setLoading(true);
         const res = await auto({ data: { input: q, sessionToken: token.current, near } });
-        if (id === reqId.current) { setSugs(res); setOpen(true); }
+        if (live && id === reqId.current) { setSugs(res); setOpen(focused.current && res.length > 0); }
       } catch (e) {
-        if (id === reqId.current) toast.error((e as Error).message);
-      } finally { if (id === reqId.current) setLoading(false); }
+        if (live && id === reqId.current) toast.error((e as Error).message);
+      } finally { if (live && id === reqId.current) setLoading(false); }
     }, 300);
-    return () => clearTimeout(t);
+    return () => { live = false; clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
   async function pick(s: Sug) {
-    setOpen(false); dirty.current = false; setText(s.text);
-    try {
-      const d = await details({ data: { placeId: s.placeId, sessionToken: token.current } });
-      onChange({ address: d.address || s.text, lat: d.lat, lng: d.lng, placeId: d.placeId });
-    } catch (e) { toast.error((e as Error).message); }
+    const id = invalidate();
+    const sessionToken = token.current;
     token.current = crypto.randomUUID();
+    editing.current = false;
+    dirty.current = true;
+    onChange(null);
+    setText(s.text);
+    setLoading(true);
+    try {
+      const d = await details({ data: { placeId: s.placeId, sessionToken } });
+      if (id !== reqId.current) return;
+      const p = { address: d.address || s.text, lat: d.lat, lng: d.lng, placeId: d.placeId };
+      dirty.current = false;
+      setText(p.address);
+      onChange(p);
+    } catch (e) {
+      if (id === reqId.current) toast.error((e as Error).message);
+    } finally { if (id === reqId.current) setLoading(false); }
+  }
+
+  function locate() {
+    if (!("geolocation" in navigator)) return toast.error("Your device can't share location.");
+    const ok = window.confirm("Pink Wheel would like to use your current location to set your pickup. Allow?");
+    if (!ok) return;
+    const id = invalidate();
+    editing.current = false;
+    dirty.current = true;
+    onChange(null);
+    setGettingLocation(true);
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      if (id !== reqId.current) return;
+      const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      try {
+        const r = await rev({ data: p });
+        if (id !== reqId.current) return;
+        dirty.current = false;
+        setText(r.address);
+        onChange({ ...p, address: r.address, placeId: r.placeId });
+      } catch (e) {
+        if (id === reqId.current) toast.error((e as Error).message);
+      } finally { if (id === reqId.current) setGettingLocation(false); }
+    }, (e) => {
+      if (id !== reqId.current) return;
+      setGettingLocation(false);
+      toast.error(e.code === 1 ? "Location is off for Pink Wheel. Type your address instead, or allow location in your browser settings." : "Couldn't get your location.");
+    }, { enableHighAccuracy: true, timeout: 12000 });
   }
 
   return (
     <div className="relative">
-      <span className={cn("absolute left-3 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full", dot === "pickup" ? "bg-success" : "bg-primary-foreground ring-2 ring-primary")} />
+      <span className={cn("absolute left-3 top-6 h-2.5 w-2.5 -translate-y-1/2 rounded-full", dot === "pickup" ? "bg-success" : "bg-primary-foreground ring-2 ring-primary")} />
       <Input
         value={text}
         placeholder={placeholder}
         aria-label={placeholder}
-        onChange={(e) => { dirty.current = true; setText(e.target.value); if (!e.target.value) onChange(null); }}
-        onFocus={() => sugs.length && setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
-        className={cn("h-12 rounded-2xl pl-8", allowGps && "pr-11")}
+        onChange={(e) => { invalidate(); dirty.current = true; editing.current = true; setText(e.target.value); onChange(null); }}
+        onFocus={() => { focused.current = true; if (blurTimer.current) clearTimeout(blurTimer.current); if (sugs.length) setOpen(true); }}
+        onBlur={() => { focused.current = false; blurTimer.current = setTimeout(() => setOpen(false), 150); }}
+        className={cn("h-12 rounded-2xl pl-8", allowGps ? "pr-20" : loading ? "pr-10" : "")}
       />
-      {loading && <Loader2 className="absolute right-12 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />}
-      {allowGps && <GpsButton onPlace={(p) => { dirty.current = false; onChange(p); }} />}
-      {!value && text.trim().length > 1 && !open && !loading && (
+      {loading && <Loader2 className={cn("absolute top-6 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground", allowGps ? "right-12" : "right-3")} />}
+      {allowGps && <button type="button" onClick={locate} disabled={gettingLocation} aria-label="Use my current location"
+        className="absolute right-2 top-6 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-accent text-primary">
+        {gettingLocation ? <Loader2 className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
+      </button>}
+      {!value && text.trim().length > 1 && !open && !loading && !gettingLocation && (
         <p className="mt-1 text-xs text-destructive">Choose an address from the list so we can find it on the map.</p>
       )}
       {open && sugs.length > 0 && (
@@ -91,30 +156,5 @@ export function PlaceInput({
         </ul>
       )}
     </div>
-  );
-}
-
-function GpsButton({ onPlace }: { onPlace: (p: Place) => void }) {
-  const rev = useServerFn(reverseGeocode);
-  const [busy, setBusy] = useState(false);
-  async function go() {
-    if (!("geolocation" in navigator)) return toast.error("Your device can't share location.");
-    const ok = window.confirm("Pink Wheel would like to use your current location to set your pickup. Allow?");
-    if (!ok) return;
-    setBusy(true);
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      try {
-        const r = await rev({ data: p });
-        onPlace({ ...p, address: r.address, placeId: r.placeId });
-      } catch (e) { toast.error((e as Error).message); }
-      setBusy(false);
-    }, (e) => { setBusy(false); toast.error(e.code === 1 ? "Location is off for Pink Wheel. Type your address instead, or allow location in your browser settings." : "Couldn't get your location."); }, { enableHighAccuracy: true, timeout: 12000 });
-  }
-  return (
-    <button type="button" onClick={go} aria-label="Use my current location"
-      className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-accent text-primary">
-      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
-    </button>
   );
 }

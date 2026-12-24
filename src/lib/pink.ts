@@ -57,7 +57,11 @@ export type FareSetting = { vehicle: Vehicle; base_fare: number; per_km: number;
 export function useFares() {
   return useQuery({
     queryKey: ["fare_settings"],
-    queryFn: async () => ((await supabase.from("fare_settings").select("*")).data ?? []) as FareSetting[],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("fare_settings").select("*");
+      if (error) throw error;
+      return (data ?? []) as FareSetting[];
+    },
   });
 }
 
