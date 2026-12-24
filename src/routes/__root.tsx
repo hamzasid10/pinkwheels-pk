@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
-import appleTouchIcon from "@/assets/apple-touch-icon.png.asset.json";
+import appleTouchIcon from "@/assets/wheel-square-180.png.asset.json";
 
 function NotFoundComponent() {
   return (

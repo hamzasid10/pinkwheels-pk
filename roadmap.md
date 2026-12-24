@@ -24,3 +24,4 @@
 - [x] Match mobile booking and assigned-driver sheets to the earlier references without changing the public homepage or authentication.
 - [x] Verify negotiation permissions, fare validation and both acceptance paths with temporary rider/driver accounts; all 16 tests pass and review found no critical/high issues.
 - [ ] Verify real Google Maps, address selection and route estimates on an actual phone; Google Maps did not render on the local test origin.
+- [x] Replace browser and home-screen P icons with the supplied square open-wheel logo, preserving all in-app logos; verified all four served icon sizes and unchanged /auth start URL.
