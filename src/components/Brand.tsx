@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { STATUS_FLOW, STATUS_LABEL, type RideStatus } from "@/lib/pink";
 import { cn } from "@/lib/utils";
 import fullLogo from "@/assets/pink-wheel-full.png.asset.json";
-import brandIcon from "@/assets/pink-wheel-icon.png";
+import { OpenWheelLogo } from "@/components/home/OpenWheelLogo";
 import { MobileMenu } from "@/components/MobileMenu";
 import { BottomNav, ModeToggle } from "@/components/ModeSwitch";
 
@@ -20,10 +20,7 @@ export function Logo({ className, variant = "compact" }: { className?: string; v
       {variant === "full" ? (
         <img src={fullLogo.url} alt="Pink Wheel — Women Moving Women" width={512} height={512} className="aspect-square w-40 max-w-full object-contain sm:w-44" />
       ) : (
-        <>
-          <img src={brandIcon} alt="" width={36} height={36} className="h-9 w-8 shrink-0 object-contain" />
-          <span className="whitespace-nowrap font-display text-lg font-semibold sm:text-xl">Pink Wheel</span>
-        </>
+        <OpenWheelLogo className="whitespace-nowrap text-lg font-semibold sm:text-xl" />
       )}
     </Link>
   );

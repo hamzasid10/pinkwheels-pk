@@ -9,7 +9,7 @@ import scootyPortrait from "@/assets/home/campus-scooty-ride-portrait.webp.asset
 import scootyWide from "@/assets/home/campus-scooty-ride-wide.webp.asset.json";
 import { cn } from "@/lib/utils";
 
-export const SLIDE_MS = 900;
+export const SLIDE_MS = 1500;
 export const WIDE_MEDIA = "(min-aspect-ratio: 1/1)";
 
 export const HERO_SLIDES = [

@@ -18,10 +18,11 @@
 - [x] Redesign the public homepage as a photographic hero carousel (4 slides, Get the App, menu), keeping the installed app home screen unchanged.
 - [x] Verify carousel timing, pause, swipe, buttons, install dialog and installed-app separation on phone and desktop.
 - [ ] Confirm the real install prompt on an Android phone and the home-screen app on a real iPhone after publishing; needs physical devices.
-- [x] Change public slider to 0.9 seconds and verify its loop.
+- [x] Change public slider to 1.5 seconds and verify its loop.
 - [x] Verify installed app opens authentication instead of the old landing, browser keeps its 0.9-second carousel, and booking has no upper logo/header/control buttons; tested installed launch simulation, temporary signed-in rider and all 18 tests.
 - [x] Add real rider proposals, private driver quotes, rider counters and atomic agreed-fare assignment while preserving legacy dispatch.
 - [x] Match mobile booking and assigned-driver sheets to the earlier references without changing the public homepage or authentication.
 - [x] Verify negotiation permissions, fare validation and both acceptance paths with temporary rider/driver accounts; all 16 tests pass and review found no critical/high issues.
 - [ ] Verify real Google Maps, address selection and route estimates on an actual phone; Google Maps did not render on the local test origin.
 - [x] Replace browser and home-screen P icons with the supplied square open-wheel logo, preserving all in-app logos; verified all four served icon sizes and unchanged /auth start URL.
+- [x] Verify 1.5-second slider loop, Welcome heading on installed launch and open-wheel menu logo using a temporary test rider.

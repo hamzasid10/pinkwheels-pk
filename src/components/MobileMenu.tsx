@@ -10,7 +10,7 @@ import { useMe } from "@/lib/pink";
 import { useMode } from "@/components/ModeSwitch";
 import { useTheme } from "@/hooks/use-theme";
 import { cn } from "@/lib/utils";
-import brandIcon from "@/assets/pink-wheel-icon.png";
+import { OpenWheelLogo } from "@/components/home/OpenWheelLogo";
 
 type Item = { label: string; to: string; icon: typeof Home; auth?: boolean };
 
@@ -77,7 +77,7 @@ export function MobileMenu({ className }: { className?: string }) {
       <SheetContent side="left" className="flex w-[82vw] max-w-xs flex-col gap-0 bg-gradient-blush p-0 [&>button:first-child]:top-[calc(env(safe-area-inset-top)+1rem)]">
         <SheetHeader className="border-b bg-card/80 px-5 pb-4 pt-[calc(env(safe-area-inset-top)+1rem)] text-left">
           <SheetTitle className="flex items-center gap-2 font-display text-xl">
-            <img src={brandIcon} alt="" className="h-9 w-8 object-contain" /> Pink Wheel
+            <OpenWheelLogo className="text-foreground" />
           </SheetTitle>
           <p className="truncate text-xs text-muted-foreground">
             {user ? `${user.profile?.full_name || user.user.email} · ${isAdmin ? "Admin" : approved ? "Driver" : "Rider"}` : "Welcome, guest"}

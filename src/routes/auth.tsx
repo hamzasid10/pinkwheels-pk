@@ -160,7 +160,7 @@ function AuthPage() {
     goNext();
   }
 
-  const title = { signin: "Sign in with a code", signup: "Create account", password: "Welcome back", forgot: "Reset password" }[mode];
+  const title = { signin: "Sign in with a code", signup: "Create account", password: "Welcome", forgot: "Reset password" }[mode];
 
   return (
     <main className="min-h-svh bg-secondary font-sans">
