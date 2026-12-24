@@ -39,3 +39,4 @@
 - [ ] Activate and verify Apple sign-in; awaits the owner's Apple Developer credentials in the guided Apple settings.
 - [x] Match Apple text size to Google and request the Google account chooser on sign-in.
 - [x] Verify equal 14px provider text locally and Google login page on the published website, without creating accounts or signing in.
+- [x] Reset the old saved dark setting to light once, retaining later menu choices.

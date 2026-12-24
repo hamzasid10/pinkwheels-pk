@@ -102,9 +102,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        // Apply the saved theme before first paint, defaulting to light.
+        // Reset the previous dark default once, then retain subsequent menu choices.
         children:
-          'try{var t=localStorage.getItem("pw-theme");document.documentElement.classList.toggle("dark",t==="dark")}catch(e){document.documentElement.classList.remove("dark")}',
+          'try{if(localStorage.getItem("pw-light-default-applied")!=="1"){localStorage.setItem("pw-theme","light");localStorage.setItem("pw-light-default-applied","1")}var t=localStorage.getItem("pw-theme");document.documentElement.classList.toggle("dark",t==="dark")}catch(e){document.documentElement.classList.remove("dark")}',
       },
       {
         // Mark the installed app before first paint (so it never flashes the public website)

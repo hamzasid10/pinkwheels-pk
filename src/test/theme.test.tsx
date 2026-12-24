@@ -24,9 +24,19 @@ describe("app appearance", () => {
     expect(document.documentElement).toHaveClass("dark");
   });
   it("uses light for an invalid saved preference", () => {
+    localStorage.setItem("pw-light-default-applied", "1");
     localStorage.setItem("pw-theme", "invalid");
     const { result } = renderHook(() => useTheme());
     expect(result.current.theme).toBe("light");
     expect(document.documentElement).not.toHaveClass("dark");
+  });
+  it("switches an old saved dark default to light once", () => {
+    localStorage.setItem("pw-theme", "dark");
+    document.documentElement.classList.add("dark");
+    const { result } = renderHook(() => useTheme());
+    expect(result.current.theme).toBe("light");
+    expect(document.documentElement).not.toHaveClass("dark");
+    expect(localStorage.getItem("pw-theme")).toBe("light");
+    expect(localStorage.getItem("pw-light-default-applied")).toBe("1");
   });
 });

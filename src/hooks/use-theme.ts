@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 const KEY = "pw-theme";
+const LIGHT_DEFAULT_KEY = "pw-light-default-applied";
 export type Theme = "light" | "dark";
 
 function apply(theme: Theme) {
@@ -8,8 +9,17 @@ function apply(theme: Theme) {
 }
 
 function savedTheme(): Theme {
-  const stored = localStorage.getItem(KEY) as Theme | null;
-  if (stored === "dark" || stored === "light") return stored;
+  try {
+    if (localStorage.getItem(LIGHT_DEFAULT_KEY) !== "1") {
+      localStorage.setItem(KEY, "light");
+      localStorage.setItem(LIGHT_DEFAULT_KEY, "1");
+      return "light";
+    }
+    const stored = localStorage.getItem(KEY);
+    if (stored === "dark" || stored === "light") return stored;
+  } catch {
+    return "light";
+  }
   return "light";
 }
 
