@@ -35,3 +35,5 @@
 
 - [x] Remove the final s from native iOS launch artwork without changing the logo; center My rides and anchor route-entry navigation at the lower sheet bottom.
 - [ ] Verify the updated launch artwork in TestFlight and booking toolbar on the real signed-in phone; needs a new iOS upload and the owner’s phone/session, without dummy testing.
+- [x] Add Continue with Apple above Google, retaining existing profiles and account requirements.
+- [ ] Activate and verify Apple sign-in; awaits the owner's Apple Developer credentials in the guided Apple settings.

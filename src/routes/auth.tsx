@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Car, Eye, EyeOff, User } from "lucide-react";
 import { AuthArtwork } from "@/components/AuthArtwork";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { AppleSignInButton } from "@/components/AppleSignInButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -158,6 +159,23 @@ function AuthPage() {
     if (r.error) return toast.error("Google sign-in failed");
     if (r.redirected) return;
     goNext();
+  }
+
+  async function apple() {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    try {
+      const r = await lovable.auth.signInWithOAuth("apple", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : "") });
+      if (r.error) return toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
+      if (r.redirected) return;
+      goNext();
+    } catch {
+      toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
   }
 
   const title = { signin: "Sign in with a code", signup: "Create account", password: "Welcome", forgot: "Reset password" }[mode];
@@ -363,9 +381,12 @@ function AuthPage() {
                   {mode !== "forgot" && (
                     <>
                       <div className="my-5 flex items-center gap-3 text-xs font-normal text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
-                      <GoogleSignInButton onContinue={google} disabled={busy} />
+                      <div className="space-y-3">
+                        <AppleSignInButton onContinue={apple} disabled={busy} />
+                        <GoogleSignInButton onContinue={google} disabled={busy} />
+                      </div>
                       {mode === "signup" && role === "driver" && (
-                        <p className="mt-3 text-center text-xs font-normal leading-5 text-muted-foreground">Google sign-up creates a rider account. Use email to register as a driver.</p>
+                        <p className="mt-3 text-center text-xs font-normal leading-5 text-muted-foreground">Apple and Google sign-up create a rider account. Use email to register as a driver.</p>
                       )}
                     </>
                   )}
