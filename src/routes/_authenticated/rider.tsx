@@ -2,7 +2,7 @@ import { RateTrip, RiderPoolSection } from "@/components/Pool";
 import { ModeCard } from "@/components/ModeSwitch";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Car, Clock, Headphones, History, MapPin, Phone, Plus, Trash2, User } from "lucide-react";
 import { AppShell, Panel, SafetyActions, StatusPill, StatusTrack } from "@/components/Brand";
@@ -43,6 +43,8 @@ function RiderDashboard() {
     queryFn: async () => (await supabase.from("emergency_contacts").select("*").eq("user_id", uid!).order("created_at")).data ?? [],
   });
 
+  const cancelLock = useRef(false);
+  const [cancelling, setCancelling] = useState(false);
   const [loc, setLoc] = useState({ label: "", address: "" });
   const [ec, setEc] = useState({ name: "", phone: "" });
   const [help, setHelp] = useState("");
@@ -63,10 +65,20 @@ function RiderDashboard() {
   const p = prof ?? { full_name: me.data?.profile?.full_name ?? "", phone: me.data?.profile?.phone ?? "" };
 
   async function cancel(id: string) {
-    const { error } = await supabase.from("ride_requests").update({ status: "cancelled" }).eq("id", id);
-    if (error) return toast.error(error.message);
-    toast.success("Ride cancelled");
-    qc.invalidateQueries({ queryKey: ["my-rides"] });
+    if (!uid || cancelLock.current) return;
+    cancelLock.current = true;
+    setCancelling(true);
+    try {
+      const { data, error } = await supabase.from("ride_requests").update({ status: "cancelled" })
+        .eq("id", id).eq("rider_id", uid)
+        .in("status", ["requested", "searching", "offered", "driver_assigned", "accepted", "driver_arriving", "arrived"])
+        .select("id").maybeSingle();
+      if (error) throw error;
+      if (data) toast.success("Ride cancelled");
+      else toast.error("Ride status has changed. Please check your trip.");
+      await Promise.all([qc.invalidateQueries({ queryKey: ["my-rides", uid] }), qc.invalidateQueries({ queryKey: ["active-booking", uid] })]);
+    } catch { toast.error("Couldn't cancel. Please try again."); }
+    finally { cancelLock.current = false; setCancelling(false); }
   }
 
   return (
@@ -94,7 +106,7 @@ function RiderDashboard() {
                 <div><p className="text-muted-foreground">When</p><p className="font-medium">{upcoming.ride_date} · {upcoming.ride_time.slice(0, 5)}</p></div>
                 <div><p className="text-muted-foreground">Vehicle</p><p className="font-medium capitalize">{upcoming.vehicle}</p></div>
                 <div><p className="text-muted-foreground">Fare</p><p className="font-medium">{pkr(upcoming.fare)}</p></div>
-                <div><p className="text-muted-foreground">Trip PIN</p><p className="font-display text-xl tracking-[0.3em]">{upcoming.trip_pin}</p></div>
+                {["driver_assigned", "accepted", "driver_arriving", "arrived"].includes(upcoming.status) && <div><p className="text-muted-foreground">Trip PIN</p><p className="font-display text-xl tracking-[0.3em]">{upcoming.trip_pin}</p></div>}
               </div>
               {upcoming.driver_name && (
                 <div className="flex items-center gap-3 rounded-xl bg-accent p-3">
@@ -108,7 +120,7 @@ function RiderDashboard() {
               )}
               <SafetyActions rideId={upcoming.id} shareText={`My Pink Wheel ride ${upcoming.booking_code}: ${upcoming.pickup} → ${upcoming.destination}. Driver: ${upcoming.driver_name ?? "being assigned"}. Status: ${upcoming.status}`} />
               {["requested", "searching", "offered", "driver_assigned", "accepted", "driver_arriving", "arrived"].includes(upcoming.status) && (
-                <Button variant="ghost" className="w-full text-destructive" onClick={() => cancel(upcoming.id)}>Cancel ride</Button>
+                <Button variant="ghost" className="w-full text-destructive" disabled={cancelling} onClick={() => cancel(upcoming.id)}>{cancelling ? "Cancelling…" : "Cancel ride"}</Button>
               )}
             </div>
           )}
