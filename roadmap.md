@@ -18,3 +18,5 @@
 - [x] Redesign the public homepage as a photographic hero carousel (4 slides, Get the App, menu), keeping the installed app home screen unchanged.
 - [x] Verify carousel timing, pause, swipe, buttons, install dialog and installed-app separation on phone and desktop.
 - [ ] Confirm the real install prompt on an Android phone and the home-screen app on a real iPhone after publishing; needs physical devices.
+- [x] Change public slider to 0.2 seconds and verify its loop.
+- [ ] Match mobile ride screens to earlier references; awaiting whether the user wants design only or a new rider Accept/Counter system.

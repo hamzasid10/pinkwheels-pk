@@ -9,7 +9,7 @@ import scootyPortrait from "@/assets/home/campus-scooty-ride-portrait.webp.asset
 import scootyWide from "@/assets/home/campus-scooty-ride-wide.webp.asset.json";
 import { cn } from "@/lib/utils";
 
-export const SLIDE_MS = 4000;
+export const SLIDE_MS = 200;
 export const WIDE_MEDIA = "(min-aspect-ratio: 1/1)";
 
 export const HERO_SLIDES = [
@@ -105,7 +105,7 @@ export function HeroCarousel() {
               decoding={i === 0 ? "sync" : "async"}
               draggable={false}
               className={cn(
-                "absolute inset-0 -z-20 size-full object-cover object-[50%_60%] transition-opacity duration-[600ms] ease-in-out",
+                "absolute inset-0 -z-20 size-full object-cover object-[50%_60%] transition-opacity duration-[100ms] ease-in-out",
                 s.wideAt,
                 i === index ? "opacity-100" : "opacity-0",
               )}
@@ -124,7 +124,7 @@ export function HeroCarousel() {
                 key={s.portrait}
                 aria-hidden={i !== index}
                 className={cn(
-                  "col-start-1 row-start-1 max-w-xl transition-opacity duration-[600ms] ease-in-out",
+                  "col-start-1 row-start-1 max-w-xl transition-opacity duration-[100ms] ease-in-out",
                   i === index ? "opacity-100" : "pointer-events-none opacity-0",
                 )}
               >
