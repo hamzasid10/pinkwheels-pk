@@ -11,6 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow-soft hover:bg-primary/90",
         hero: "bg-gradient-rose text-primary-foreground shadow-glow hover:-translate-y-0.5",
+        auth: "bg-gradient-rose text-primary-foreground shadow-none hover:opacity-95",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         sos: "bg-destructive text-destructive-foreground shadow-glow animate-pulse-soft hover:bg-destructive/90",
         outline:

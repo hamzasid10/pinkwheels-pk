@@ -13,4 +13,5 @@
 - [x] Verify routing tests, guest protection and isolated mobile/desktop ride selection and contact editing.
 - [ ] Verify a real signed-in rider booking; fares confirmed configured, awaiting preview sign-in and a working Google Maps key on the test origin.
 - [x] Add iPhone safe-area spacing to shared page headers and the booking map layout.
-- [x] Verify the header with a simulated iPhone inset and normal browser spacing.
+- [x] Verify the header with a simulated iPhone inset and normal browser spacing.- [x] Redesign only the mobile authentication screens with the approved open-wheel logo and Lahore artwork, preserving all auth logic.
+- [x] Verify sign-in, signup, password visibility, recovery navigation, keyboard-friendly fields and dark mode on phone-sized screens.

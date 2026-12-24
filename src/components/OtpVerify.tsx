@@ -26,13 +26,16 @@ export function OtpVerify({
   onResend,
   onChange,
   changeLabel = "Change email/phone",
+  presentation = "default",
 }: {
   target: string;
   onVerify: (code: string) => Promise<void>;
   onResend: () => Promise<void>;
   onChange: () => void;
   changeLabel?: string;
+  presentation?: "default" | "auth";
 }) {
+  const auth = presentation === "auth";
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -100,9 +103,9 @@ export function OtpVerify({
   }
 
   return (
-    <div className="text-center">
-      <ShieldCheck className="mx-auto h-10 w-10 text-primary" />
-      <h2 className="mt-3 text-2xl font-semibold">Enter your code</h2>
+    <div className={cn("text-center", auth && "font-sans")}>
+      <ShieldCheck className={cn("mx-auto text-primary", auth ? "h-8 w-8" : "h-10 w-10")} />
+      <h2 className={cn("mt-3 text-2xl font-semibold", auth && "font-sans tracking-normal")}>Enter your code</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         We sent a 6-digit code to <b className="text-foreground">{target}</b>
       </p>
@@ -121,18 +124,19 @@ export function OtpVerify({
             onKeyDown={(e) => { if (e.key === "Backspace" && !digits[i] && i > 0) refs.current[i - 1]?.focus(); }}
             className={cn(
               "h-14 w-11 rounded-2xl border-2 bg-background text-center text-2xl font-semibold outline-none transition focus:border-primary sm:w-12",
+              auth && "h-12 w-10 rounded-xl border bg-card text-xl sm:w-11",
               error ? "border-destructive" : "border-border",
             )}
           />
         ))}
       </div>
       {error && <p className="mt-3 text-sm text-destructive" role="alert">{error}</p>}
-      <Button variant="hero" className="mt-6 w-full" disabled={busy || digits.some((x) => !x)} onClick={() => verify(digits.join(""))}>
+      <Button variant={auth ? "auth" : "hero"} className={cn("mt-6 w-full", auth && "h-12")} disabled={busy || digits.some((x) => !x)} onClick={() => verify(digits.join(""))}>
         {busy ? "Verifying…" : "Verify"}
       </Button>
       <div className="mt-4 flex items-center justify-between text-sm">
-        <button type="button" className="font-semibold text-primary" onClick={onChange}>{changeLabel}</button>
-        <button type="button" className="font-semibold text-primary disabled:text-muted-foreground" disabled={left > 0} onClick={resend}>
+        <button type="button" className={cn("text-primary", auth ? "font-medium" : "font-semibold")} onClick={onChange}>{changeLabel}</button>
+        <button type="button" className={cn("text-primary disabled:text-muted-foreground", auth ? "text-right font-medium" : "font-semibold")} disabled={left > 0} onClick={resend}>
           {left > 0 ? `Resend code in ${left}s` : "Resend code"}
         </button>
       </div>

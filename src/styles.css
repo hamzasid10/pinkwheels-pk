@@ -36,6 +36,9 @@
   --color-driver-blush: var(--driver-blush);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-google-button: var(--google-button);
+  --color-google-button-foreground: var(--google-button-foreground);
+  --color-google-button-border: var(--google-button-border);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
@@ -79,6 +82,9 @@
   --success-foreground: oklch(0.99 0 0);
   --border: oklch(0.92 0.022 352);
   --input: oklch(0.9 0.025 352);
+  --google-button: #FFFFFF;
+  --google-button-foreground: #1F1F1F;
+  --google-button-border: #747775;
   --ring: oklch(0.7 0.11 357);
   --chart-1: oklch(0.63 0.13 357);
   --chart-2: oklch(0.75 0.09 20);
@@ -125,6 +131,9 @@ html.dark {
   --success-foreground: oklch(0.16 0.02 160);
   --border: oklch(0.32 0.022 352);
   --input: oklch(0.34 0.025 352);
+  --google-button: #131314;
+  --google-button-foreground: #E3E3E3;
+  --google-button-border: #8E918F;
   --ring: oklch(0.7 0.11 357);
   --sidebar: oklch(0.2 0.012 350);
   --sidebar-foreground: oklch(0.94 0.01 350);
