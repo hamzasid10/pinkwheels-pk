@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { STATUS_FLOW, STATUS_LABEL, type RideStatus } from "@/lib/pink";
 import { cn } from "@/lib/utils";
-import fullLogo from "@/assets/pink-wheel-full.png.asset.json";
 import { OpenWheelLogo } from "@/components/home/OpenWheelLogo";
 import { MobileMenu } from "@/components/MobileMenu";
 import { BottomNav, ModeToggle } from "@/components/ModeSwitch";
@@ -18,9 +17,9 @@ export function Logo({ className, variant = "compact" }: { className?: string; v
   return (
     <Link to="/" aria-label="Pink Wheel home" className={cn("flex shrink-0 items-center gap-2", className)}>
       {variant === "full" ? (
-        <img src={fullLogo.url} alt="Pink Wheel — Women Moving Women" width={512} height={512} className="aspect-square w-40 max-w-full object-contain sm:w-44" />
+        <OpenWheelLogo className="flex-col gap-3 text-3xl text-foreground sm:text-4xl" markClassName="size-20" />
       ) : (
-        <OpenWheelLogo className="whitespace-nowrap text-lg font-semibold sm:text-xl" />
+        <OpenWheelLogo className="text-lg text-foreground sm:text-xl" />
       )}
     </Link>
   );
@@ -30,7 +29,7 @@ export function BrandSplash() {
   return (
     <div role="status" aria-label="Loading Pink Wheel" className="grid min-h-screen place-items-center bg-gradient-blush">
       <div className="flex flex-col items-center gap-5">
-        <OpenWheelLogo className="flex-col gap-6 font-serif text-4xl font-semibold text-foreground" markClassName="size-24" />
+        <OpenWheelLogo className="flex-col gap-6 text-4xl text-foreground" markClassName="size-24" />
         <span className="h-5 w-5 rounded-full border-2 border-primary/20 border-t-primary motion-safe:animate-spin" />
       </div>
     </div>
