@@ -120,6 +120,13 @@
       "when": 1798123686084,
       "tag": "0016_negotiation_eligibility_and_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798127912896,
+      "tag": "0017_settings_read_requires_approved_driver",
+      "breakpoints": true
     }
   ]
 }
