@@ -246,7 +246,7 @@ function BookPage() {
   );
 
   return (
-    <div className="rider-booking bg-background">
+    <div className="rider-booking bg-background" data-route-entry={!booked && !choosingRide ? "true" : "false"}>
       {safety && (
         <div className="animate-fade-in absolute right-3 z-50 w-72 rounded-3xl bg-card p-4 shadow-card md:right-6" style={{ top: "calc(var(--safe-area-top) + 64px)" }}>
           <div className="mb-3 flex items-center justify-between"><p className="font-semibold">Safety tools</p><button type="button" aria-label="Close safety" onClick={() => setSafety(false)}><X className="h-4 w-4" /></button></div>

@@ -165,7 +165,7 @@ function AuthPage() {
   return (
     <main className="min-h-svh bg-secondary font-sans">
       <div className="mx-auto min-h-svh w-full max-w-md bg-card sm:my-8 sm:min-h-0 sm:overflow-hidden sm:rounded-[28px]">
-        <AuthArtwork />
+        <AuthArtwork showLogo={mode !== "password" && mode !== "signin"} />
         <section
           aria-labelledby="auth-title"
           className="relative z-10 -mt-5 min-h-[calc(100svh-200px)] rounded-t-[28px] bg-card px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7 sm:min-h-0"
