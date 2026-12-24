@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { CarFront, ChevronUp, Clock, History, Loader2, ShieldCheck, Users, X, User, Phone, MessageCircle, Minus, Plus, Wallet } from "lucide-react";
@@ -37,7 +37,14 @@ export const Route = createFileRoute("/_authenticated/book")({
 });
 
 type Booked = { id: string; booking_code: string; pickup: string; destination: string; vehicle: Vehicle; fare: number; recommended_fare?: number | null; negotiated?: boolean; proposed_fare?: number | null; status: RideStatus; trip_pin: string; route_polyline: string | null; pickup_lat: number | null; pickup_lng: number | null; dest_lat: number | null; dest_lng: number | null; driver_id?: string | null; driver_name?: string | null; driver_phone?: string | null; driver_vehicle?: string | null; driver_plate?: string | null; driver_rating?: number | null; driver_photo_url?: string | null };
-type RouteInfo = { distanceKm: number; durationMin: number; polyline: string };
+const CANCELABLE_STATUSES: RideStatus[] = ["requested", "searching", "offered", "driver_assigned", "accepted", "driver_arriving", "arrived"];
+const PIN_STATUSES: RideStatus[] = ["driver_assigned", "accepted", "driver_arriving", "arrived"];
+
+function pakistanRideTime(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return { ride_date: `${part("year")}-${part("month")}-${part("day")}`, ride_time: `${part("hour")}:${part("minute")}` };
+}
 
 function BookPage() {
   const me = useMe();
@@ -46,22 +53,24 @@ function BookPage() {
   const rev = useServerFn(reverseGeocode);
   const nearby = useServerFn(nearbyDrivers);
   const photoFn = useServerFn(assignedDriverPhoto);
-  const now = new Date();
-  const today = now.toISOString().slice(0, 10);
+  const queryClient = useQueryClient();
+  const pickupVersion = useRef(0);
+  const dropVersion = useRef(0);
+  const submitLock = useRef(false);
+  const cancelLock = useRef(false);
+  const dismissedRide = useRef<string | null>(null);
   const [vehicle, setVehicle] = useState<Vehicle>("car");
   const [pickup, setPickup] = useState<Place | null>(null);
   const [drop, setDrop] = useState<Place | null>(null);
   const [choosingRide, setChoosingRide] = useState(false);
-  const [info, setInfo] = useState<RouteInfo | null>(null);
-  const [routing, setRouting] = useState(false);
-  const [dots, setDots] = useState<{ lat: number; lng: number; vehicle: Vehicle | null }[]>([]);
-  const [f, setF] = useState({ ride_date: today, ride_time: now.toTimeString().slice(0, 5) });
   const [busy, setBusy] = useState(false);
   const [booked, setBooked] = useState<Booked | null>(null);
   const [snap, setSnap] = useState<"collapsed" | "half" | "full">("half");
   const [safety, setSafety] = useState(false);
   const [cancelling, setCancelling] = useState(false);
-  const [offeredFare, setOfferedFare] = useState<string | null>(null);
+  const [offer, setOffer] = useState<{ key: string; value: string } | null>(null);
+  function changePickup(p: Place | null) { ++pickupVersion.current; setPickup(p); setOffer(null); }
+  function changeDrop(p: Place | null) { ++dropVersion.current; setDrop(p); setOffer(null); }
   // Reuse an already-granted location permission without prompting on launch.
   useEffect(() => {
     let live = true;
@@ -70,7 +79,7 @@ function BookPage() {
       if (!live || permission.state !== "granted") return;
       navigator.geolocation.getCurrentPosition((position) => {
         void rev({ data: { lat: position.coords.latitude, lng: position.coords.longitude } }).then((address) => {
-          if (live) setPickup((current) => current ?? { lat: position.coords.latitude, lng: position.coords.longitude, address: address.address, placeId: address.placeId });
+          if (live && pickupVersion.current === 0) setPickup((current) => pickupVersion.current !== 0 ? current : current ?? { lat: position.coords.latitude, lng: position.coords.longitude, address: address.address, placeId: address.placeId });
         }).catch(() => {});
       }, () => {}, { enableHighAccuracy: true, timeout: 12000 });
     }).catch(() => {});
@@ -84,13 +93,49 @@ function BookPage() {
     queryFn: async () => { const { data, error } = await supabase.from("ride_requests").select("*").eq("rider_id", uid!).in("status", ["requested", "searching", "offered", "driver_assigned", "accepted", "driver_arriving", "arrived", "ride_started", "in_progress"]).order("created_at", { ascending: false }).limit(1).maybeSingle(); if (error) throw error; return data; },
     staleTime: 0,
   });
-  useEffect(() => { if (activeRide.data) setBooked(activeRide.data as Booked); }, [activeRide.data]);
+  useEffect(() => {
+    if (activeRide.data && activeRide.data.id !== dismissedRide.current) {
+      setBooked((current) => current ?? (activeRide.data as Booked));
+    }
+  }, [activeRide.data]);
+  useEffect(() => {
+    if (booked && TERMINAL_RIDE_STATUSES.includes(booked.status)) {
+      dismissedRide.current = booked.id;
+      queryClient.setQueryData(["active-booking", uid], null);
+    }
+  }, [booked?.id, booked?.status, queryClient, uid]);
   const ec = useQuery({
     queryKey: ["my-emergency-contact", uid],
     enabled: !!uid,
     queryFn: async () => { if (!uid) return null; return (await supabase.from("emergency_contacts").select("name, phone").eq("user_id", uid).order("created_at").limit(1)).data?.[0] ?? null; },
   });
   const mode = vehicle === "car" ? "DRIVE" : "TWO_WHEELER";
+  const both = !!pickup && !!drop;
+  const samePlace = !!pickup && !!drop && pickup.lat === drop.lat && pickup.lng === drop.lng;
+  const validRoute = !!pickup && !!drop && !samePlace && inServiceArea(pickup) && inServiceArea(drop);
+  const routeRequest = useQuery({
+    queryKey: ["booking-route", pickup?.lat, pickup?.lng, drop?.lat, drop?.lng, mode],
+    enabled: validRoute && !booked,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: () => route({ data: { from: pickup!, to: drop!, mode } }),
+  });
+  const info = validRoute && !routeRequest.isError ? routeRequest.data ?? null : null;
+  const routing = validRoute && (routeRequest.isFetching || routeRequest.isPending);
+  const nearbyPosition = booked
+    ? SEARCHING_STATUSES.includes(booked.status) && booked.pickup_lat != null && booked.pickup_lng != null
+      ? { lat: booked.pickup_lat, lng: booked.pickup_lng } : null
+    : pickup;
+  const nearbyQuery = useQuery({
+    queryKey: ["booking-nearby", nearbyPosition?.lat, nearbyPosition?.lng],
+    enabled: !!nearbyPosition,
+    staleTime: 10_000,
+    refetchInterval: 10_000,
+    retry: false,
+    queryFn: () => nearby({ data: { lat: nearbyPosition!.lat, lng: nearbyPosition!.lng } }),
+  });
+  const dots = nearbyPosition && !nearbyQuery.isError
+    ? (nearbyQuery.data ?? []) as { lat: number; lng: number; vehicle: Vehicle | null }[] : [];
   const assignedDetails = useQuery({
     queryKey: ["assigned-driver-details", booked?.id, booked?.driver_id],
     enabled: !!booked?.driver_id && !!booked && !TERMINAL_RIDE_STATUSES.includes(booked.status),
@@ -105,52 +150,32 @@ function BookPage() {
   });
 
   useEffect(() => {
-    if (!pickup || !drop) { setInfo(null); setRouting(false); return; }
-    let live = true;
-    setInfo(null);
-    setRouting(true);
-    route({ data: { from: pickup, to: drop, mode } })
-      .then((r) => live && setInfo(r))
-      .catch((e) => { if (live) { setInfo(null); toast.error((e as Error).message); } })
-      .finally(() => live && setRouting(false));
-    return () => { live = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pickup?.lat, pickup?.lng, drop?.lat, drop?.lng, mode]);
-
-  useEffect(() => {
-    if (!booked || booked.pickup_lat == null || booked.pickup_lng == null) return;
-    const pos = { lat: booked.pickup_lat, lng: booked.pickup_lng };
-    const load = () => nearby({ data: pos }).then((d) => setDots(d as typeof dots)).catch(() => {});
-    load(); const t = setInterval(load, 10000);
-    return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [booked?.id]);
-
-  useEffect(() => {
     if (!booked || TERMINAL_RIDE_STATUSES.includes(booked.status)) return;
     const id = booked.id;
     let live = true;
+    let refreshing = false;
+    let eventVersion = 0;
     const refresh = async () => {
-      const { error } = await supabase.rpc("dispatch_tick", { _ride: id });
-      if (error) dispatchLog("search refresh failed", error.message);
-      const { data } = await supabase.from("ride_requests").select("*").eq("id", id).single();
-      if (live && data) setBooked(data as Booked);
+      if (!live || refreshing) return;
+      refreshing = true;
+      try {
+        const { error } = await supabase.rpc("dispatch_tick", { _ride: id });
+        if (error) dispatchLog("search refresh failed", error.message);
+        const version = eventVersion;
+        const { data } = await supabase.from("ride_requests").select("*").eq("id", id).single();
+        if (live && data && version === eventVersion) setBooked((current) => current?.id === id && !TERMINAL_RIDE_STATUSES.includes(current.status) ? data as Booked : current);
+      } catch (e) { dispatchLog("ride refresh failed", e); } finally { refreshing = false; }
     };
     const channel = supabase.channel(`passenger-ride-${id}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "ride_requests", filter: `id=eq.${id}` }, (payload) => {
         dispatchLog("passenger acceptance update", payload.new);
-        if (live) setBooked(payload.new as Booked);
+        ++eventVersion;
+        if (live) setBooked((current) => current?.id === id && !TERMINAL_RIDE_STATUSES.includes(current.status) ? payload.new as Booked : current);
       }).subscribe((status) => { dispatchLog("passenger subscription", status); if (status === "SUBSCRIBED") void refresh(); });
     void refresh();
     const t = setInterval(refresh, 3000);
     return () => { live = false; clearInterval(t); void supabase.removeChannel(channel); };
   }, [booked?.id, !!booked && TERMINAL_RIDE_STATUSES.includes(booked.status)]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (!pickup) return;
-    nearby({ data: { lat: pickup.lat, lng: pickup.lng } }).then((d) => setDots(d as typeof dots)).catch(() => setDots([]));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pickup?.lat, pickup?.lng]);
 
   const pins = useMemo<MapPin[]>(() => [
     ...dots.map((d, i) => ({ id: `d${i}`, pos: { lat: d.lat, lng: d.lng }, kind: (d.vehicle ?? "car") as MapPin["kind"], label: "Available driver" })),
@@ -159,73 +184,119 @@ function BookPage() {
   ], [dots, pickup, drop]);
 
   async function onDrag(id: string, pos: { lat: number; lng: number }) {
+    if (submitLock.current || (id !== "pickup" && id !== "dropoff")) return;
+    const versionRef = id === "pickup" ? pickupVersion : dropVersion;
+    const setPlace = id === "pickup" ? setPickup : setDrop;
+    const version = ++versionRef.current;
+    setOffer(null);
+    setPlace(null);
+    setChoosingRide(false);
     try {
       const r = await rev({ data: pos });
-      const p = { ...pos, address: r.address, placeId: r.placeId };
-      if (id === "pickup") setPickup(p); else if (id === "dropoff") setDrop(p);
-    } catch (e) { toast.error((e as Error).message); }
+      if (version === versionRef.current) setPlace({ ...pos, address: r.address, placeId: r.placeId });
+    } catch (e) {
+      if (version === versionRef.current) toast.error((e as Error).message);
+    }
   }
 
-  const fareFor = (v: Vehicle) => info ? routeFare(fares.data?.find((x) => x.vehicle === v), info.distanceKm, info.durationMin) : null;
+  const fareFor = (v: Vehicle) => info && !fares.isError && (v === "car" ? "DRIVE" : "TWO_WHEELER") === mode
+    ? routeFare(fares.data?.find((x) => x.vehicle === v), info.distanceKm, info.durationMin) : null;
   const fare = fareFor(vehicle);
   const configuredMinimum = Math.max(1, fares.data?.find((v) => v.vehicle === vehicle)?.min_fare ?? 1);
   const { minimum, maximum } = fareBounds(fare ?? configuredMinimum, configuredMinimum);
+  const offerKey = JSON.stringify([pickup?.lat, pickup?.lng, drop?.lat, drop?.lng, vehicle, fare, minimum, maximum]);
+  const offeredFare = offer?.key === offerKey ? offer.value : null;
+  const setOfferedFare = (value: string) => setOffer({ key: offerKey, value });
   const proposal = offeredFare === null ? fare : Number(offeredFare);
-  useEffect(() => { setOfferedFare(null); }, [vehicle, info?.distanceKm, info?.durationMin]);
   const vLabel = VEHICLES.find((v) => v.id === vehicle)?.label ?? "this vehicle";
   const missing: string[] = [];
   if (!pickup) missing.push("Pickup — pick an address from the suggestions or tap the location button");
   if (!drop) missing.push("Drop-off — pick an address from the suggestions");
-  if (pickup && drop && !routing && !info) missing.push("Route — we couldn't find a driving route; try moving a pin");
+  if (samePlace) missing.push("Pickup and drop-off must be different places");
+  if (validRoute && !routing && (!info || info.distanceKm <= 0)) missing.push("Route — we couldn't find a driving route; try moving a pin");
   if (pickup && !inServiceArea(pickup)) missing.push("Pickup must be in Lahore, Gujranwala, Islamabad or Rawalpindi");
   if (drop && !inServiceArea(drop)) missing.push("Drop-off must be in Lahore, Gujranwala, Islamabad or Rawalpindi");
-  if (info && !fares.isLoading && fare == null) missing.push(`Fare — prices for ${vLabel} haven't been set by Pink Wheel yet`);
+  if (fares.isError) missing.push("Couldn't load fares. Please try again.");
+  else if (info && !fares.isLoading && fare == null) missing.push(`Fare — prices for ${vLabel} haven't been set by Pink Wheel yet`);
   if (fare != null && (proposal === null || !validOfferFare(proposal, minimum, maximum))) missing.push(`Your offer must be a whole rupee amount between ${pkr(minimum)} and ${pkr(maximum)} (20% limit)`);
-  const ready = missing.length === 0 && !routing && !!info && fare != null && !!me.data && !activeRide.isPending && !activeRide.isError;
+  const ready = missing.length === 0 && !routing && !!info && fare != null && !!me.data && !activeRide.isPending && !activeRide.isFetching && !activeRide.isError && !activeRide.data;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!pickup || !drop) return toast.error("Choose pickup and drop-off");
-    if (!inServiceArea(pickup) || !inServiceArea(drop)) return toast.error("We currently serve Lahore, Gujranwala, Islamabad and Rawalpindi only.");
-    if (!info) return toast.error("Waiting for the route…");
-    if (fare == null) return toast.error("Fares for this vehicle are not set yet.");
-    if (proposal === null || !validOfferFare(proposal, minimum, maximum)) return toast.error(`Your offer must be between ${pkr(minimum)} and ${pkr(maximum)}.`);
-    if (!me.data || busy) return;
+    if (!choosingRide || !ready || !pickup || !drop || !info || fare == null || proposal === null || !me.data || submitLock.current || booked) return;
+    submitLock.current = true;
     setBusy(true);
-    const { data, error } = await supabase
-      .from("ride_requests")
-      .insert({
-        ride_date: f.ride_date, ride_time: f.ride_time,
-        rider_name: name, rider_phone: phone,
-        emergency_contact: ec.data ? `${ec.data.name} — ${ec.data.phone}` : "",
-        vehicle, fare, negotiated: true, proposed_fare: proposal, rider_id: me.data.user.id,
-        pickup: pickup.address, destination: drop.address,
-        pickup_lat: pickup.lat, pickup_lng: pickup.lng, dest_lat: drop.lat, dest_lng: drop.lng,
-        pickup_place_id: pickup.placeId, dest_place_id: drop.placeId,
-        distance_km: info.distanceKm, duration_min: info.durationMin, route_polyline: info.polyline,
-      })
-      .select("*")
-      .single();
-    setBusy(false);
-    if (error) return toast.error(error.message.includes("Fares") ? "Fares for this vehicle aren't set yet." : "Couldn't book your ride. Please try again.");
-    setBooked(data as Booked);
-    dispatchLog("request created", data?.id);
+    try {
+      const existing = await activeRide.refetch();
+      if (existing.isError) throw existing.error;
+      if (existing.data) {
+        setBooked(existing.data as Booked);
+        toast.info("You already have an active ride.");
+        return;
+      }
+      const { data, error } = await supabase
+        .from("ride_requests")
+        .insert({
+          ...pakistanRideTime(),
+          rider_name: name, rider_phone: phone,
+          emergency_contact: ec.data ? `${ec.data.name} — ${ec.data.phone}` : "",
+          vehicle, fare, negotiated: true, proposed_fare: proposal, rider_id: me.data.user.id,
+          pickup: pickup.address, destination: drop.address,
+          pickup_lat: pickup.lat, pickup_lng: pickup.lng, dest_lat: drop.lat, dest_lng: drop.lng,
+          pickup_place_id: pickup.placeId, dest_place_id: drop.placeId,
+          distance_km: info.distanceKm, duration_min: info.durationMin, route_polyline: info.polyline,
+        })
+        .select("*")
+        .single();
+      if (error) throw error;
+      setBooked(data as Booked);
+      queryClient.setQueryData(["active-booking", uid], data);
+      dispatchLog("request created", data.id);
+    } catch (err) {
+      const message = err && typeof err === "object" && "message" in err ? String(err.message) : "";
+      toast.error(message.includes("Fares") ? "Fares for this vehicle aren't set yet." : "Couldn't book your ride. Please try again.");
+    } finally {
+      submitLock.current = false;
+      setBusy(false);
+    }
   }
 
   async function cancelBooking() {
-    if (!booked || cancelling) return;
+    if (!booked || !uid || cancelLock.current || !CANCELABLE_STATUSES.includes(booked.status)) return;
+    cancelLock.current = true;
     setCancelling(true);
-    const { error } = await supabase.from("ride_requests").update({ status: "cancelled" }).eq("id", booked.id);
-    setCancelling(false);
-    if (error) return toast.error("Couldn't cancel. Please try again.");
-    toast.success("Ride cancelled");
-    setBooked(null);
+    try {
+      const { data, error } = await supabase.from("ride_requests").update({ status: "cancelled" })
+        .eq("id", booked.id).eq("rider_id", uid).in("status", CANCELABLE_STATUSES).select("*").maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        await refreshBooked();
+        toast.error("The ride status has changed. Check your trip.");
+        return;
+      }
+      setBooked((current) => current?.id === booked.id ? data as Booked : current);
+      toast.success("Ride cancelled");
+    } catch {
+      toast.error("Couldn't cancel. Please try again.");
+    } finally { cancelLock.current = false; setCancelling(false); }
   }
 
   async function refreshBooked() {
     if (!booked) return;
     const { data } = await supabase.from("ride_requests").select("*").eq("id", booked.id).single();
-    if (data) setBooked(data as Booked);
+    if (data) setBooked((current) => current?.id === booked.id && !TERMINAL_RIDE_STATUSES.includes(current.status) ? data as Booked : current);
+  }
+
+  function resetBooking() {
+    if (!booked || !TERMINAL_RIDE_STATUSES.includes(booked.status)) return;
+    dismissedRide.current = booked.id;
+    queryClient.setQueryData(["active-booking", uid], null);
+    setBooked(null);
+    setOffer(null);
+    setChoosingRide(false);
+    setSafety(false);
+    setSnap("half");
+    void activeRide.refetch();
   }
 
   const bookedPins: MapPin[] = [];
@@ -234,9 +305,9 @@ function BookPage() {
     if (booked.dest_lat != null && booked.dest_lng != null) bookedPins.push({ id: "dropoff", pos: { lat: booked.dest_lat, lng: booked.dest_lng }, kind: "dropoff" });
     dots.forEach((d, i) => bookedPins.push({ id: `n${i}`, pos: { lat: d.lat, lng: d.lng }, kind: (d.vehicle ?? "car") as MapPin["kind"], label: "Nearby driver" }));
   }
-  const both = !!pickup && !!drop;
   const searching = booked && SEARCHING_STATUSES.includes(booked.status);
-  const cta = "Find Riders";
+  const terminal = booked && TERMINAL_RIDE_STATUSES.includes(booked.status);
+  const cta = "Find drivers";
   const sheetNavigation = (
     <nav aria-label="Booking tools" className="rider-sheet-navigation mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-t border-primary/15 pt-2">
       <MobileMenu />
@@ -270,10 +341,11 @@ function BookPage() {
                   <h2 className="font-sans text-lg font-bold">Finding your Pink Wheel driver…</h2>
                   <p className="mt-1 text-xs text-muted-foreground">Looking for an available verified driver · {booked.booking_code}</p>
                 </div>
-              ) : booked.status === "cancelled" ? (
-                <h2 className="text-center font-sans text-lg font-bold">Ride cancelled</h2>
-              ) : booked.status === "expired" ? (
-                <div className="text-center"><h2 className="font-sans text-lg font-bold">No driver accepted this time</h2><Button className="mt-3" onClick={() => setBooked(null)}>Search again</Button></div>
+              ) : terminal ? (
+                <div className="text-center">
+                  <h2 className="font-sans text-lg font-bold">{booked.status === "cancelled" ? "Ride cancelled" : booked.status === "expired" ? "No driver accepted this time" : "Ride completed"}</h2>
+                  <Button type="button" className="mt-3" onClick={resetBooking}>{booked.status === "completed" ? "Book another ride" : "Search again"}</Button>
+                </div>
               ) : (
                 <div className="animate-fade-in">
                   <div className="flex items-center justify-between gap-2"><h2 className="font-sans text-2xl font-semibold">{booked.status === "completed" ? "Ride completed" : ["ride_started", "in_progress"].includes(booked.status) ? "Your ride is underway" : booked.status === "arrived" ? "Your driver has arrived" : booked.status === "driver_assigned" ? "Awaiting driver" : "Driver on the way"}</h2>{assignedDetails.data?.eta != null && <span className="flex shrink-0 items-center gap-1 rounded-full bg-accent px-3 py-2 text-sm font-semibold text-primary"><Clock className="size-4" />{assignedDetails.data.eta} min</span>}</div>
@@ -286,15 +358,15 @@ function BookPage() {
                   {booked.driver_phone && <div className="mt-4 grid grid-cols-2 gap-2"><Button variant="secondary" size="lg" className="rounded-2xl" asChild><a aria-label="Call driver" href={`tel:${booked.driver_phone}`}><Phone /> Call</a></Button><Button variant="secondary" size="lg" className="rounded-2xl" asChild><a aria-label="Message driver" href={`sms:${booked.driver_phone}`}><MessageCircle /> Message</a></Button></div>}
                 </div>
               )}
-              {!searching && <><div className="mt-4 flex items-center justify-between rounded-2xl bg-accent px-4 py-3"><strong>Trip PIN</strong><span className="text-2xl font-semibold tracking-[0.3em]">{booked.trip_pin}</span></div><p className="mt-2 text-xs text-muted-foreground">Share only after checking the car and driver.</p></>}
+              {PIN_STATUSES.includes(booked.status) && <><div className="mt-4 flex items-center justify-between rounded-2xl bg-accent px-4 py-3"><strong>Trip PIN</strong><span className="text-2xl font-semibold tracking-[0.3em]">{booked.trip_pin}</span></div><p className="mt-2 text-xs text-muted-foreground">Share only after checking the car and driver.</p></>}
               {!searching && <dl className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-primary/20 p-3 text-xs">
                 <div><dt className="text-muted-foreground">Pickup</dt><dd className="line-clamp-2 font-medium">{booked.pickup}</dd></div>
                 <div><dt className="text-muted-foreground">Drop-off</dt><dd className="line-clamp-2 font-medium">{booked.destination}</dd></div>
                 <div><dt className="text-muted-foreground">{VEHICLES.find((v) => v.id === booked.vehicle)?.label} · cash</dt><dd className="font-semibold">{pkr(booked.fare)}</dd></div>
               </dl>}
               <div className="mt-4 grid gap-2">
-                {!searching && <SafetyActions rideId={booked.id} shareText={`My Pink Wheel ride ${booked.booking_code}: ${booked.pickup} → ${booked.destination}`} />}
-                {!TERMINAL_RIDE_STATUSES.includes(booked.status) && !["ride_started", "in_progress"].includes(booked.status) && <Button variant="ghost" className="text-primary" disabled={cancelling} onClick={cancelBooking}>{cancelling ? "Cancelling…" : searching ? "Cancel request" : "Cancel ride"}</Button>}
+                {!searching && !terminal && <SafetyActions rideId={booked.id} shareText={`My Pink Wheel ride ${booked.booking_code}: ${booked.pickup} → ${booked.destination}`} />}
+                {CANCELABLE_STATUSES.includes(booked.status) && <Button variant="ghost" className="text-primary" disabled={cancelling} onClick={cancelBooking}>{cancelling ? "Cancelling…" : searching ? "Cancel request" : "Cancel ride"}</Button>}
               </div>
               {sheetNavigation}
             </section>
@@ -307,11 +379,12 @@ function BookPage() {
             {!choosingRide ? <>
               <h1 className="mb-3 font-sans text-2xl font-semibold">Enter your route</h1>
               <div className="space-y-3">
-                <PlaceInput value={pickup} onChange={setPickup} placeholder="Where from?" allowGps dot="pickup" />
-                <PlaceInput value={drop} onChange={setDrop} placeholder="Where to?" near={pickup ?? undefined} dot="dropoff" />
+                <PlaceInput value={pickup} onChange={changePickup} placeholder="Where from?" allowGps dot="pickup" />
+                <PlaceInput value={drop} onChange={changeDrop} placeholder="Where to?" near={pickup ?? undefined} dot="dropoff" />
               </div>
-              <Button type="button" size="lg" className="mt-4 w-full rounded-2xl" disabled={!both} onClick={() => { setChoosingRide(true); setSnap("half"); }}>Continue</Button>
-            </> : <button type="button" aria-label="Edit route" onClick={() => setChoosingRide(false)} className="grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-secondary p-3 text-left">
+              <Button type="button" size="lg" className="mt-4 w-full rounded-2xl" disabled={!validRoute || busy} onClick={() => { setChoosingRide(true); setSnap("half"); }}>Continue</Button>
+              {both && !validRoute && <p role="alert" className="mt-2 text-xs text-destructive">{samePlace ? "Pickup and drop-off must be different places." : "Choose pickup and drop-off within Lahore, Gujranwala, Islamabad or Rawalpindi."}</p>}
+            </> : <button type="button" aria-label="Edit route" disabled={busy} onClick={() => setChoosingRide(false)} className="grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-secondary p-3 text-left">
               <span className="min-w-0 space-y-1 text-sm"><span className="block truncate"><span className="font-semibold">From · </span>{pickup?.address}</span><span className="block truncate"><span className="font-semibold">To · </span>{drop?.address}</span></span><span className="text-sm font-semibold text-primary">Edit</span>
             </button>}
           </section>
@@ -330,12 +403,12 @@ function BookPage() {
                 const fv = fareFor(v.id);
                 const near = dots.filter((d) => (d.vehicle ?? "car") === v.id).length;
                 return (
-                  <button type="button" key={v.id} aria-pressed={vehicle === v.id} onClick={() => setVehicle(v.id)} className="ride-card">
+                  <button type="button" key={v.id} aria-pressed={vehicle === v.id} disabled={busy} onClick={() => { if (v.id !== vehicle) { setOffer(null); setVehicle(v.id); } }} className="ride-card">
                     <img src={vehicleImages[v.id]} alt="" width={816} height={816} className="mx-auto h-14 w-20 object-contain" />
                     <span className="mt-1 flex items-center justify-between text-sm font-bold">{v.label}<span className="flex items-center gap-0.5 text-[11px] font-medium text-muted-foreground"><Users className="h-3 w-3" />{v.id === "car" ? "4" : "1"}</span></span>
                     <span className="block text-[11px] text-muted-foreground">{v.id === "car" ? "Comfortable" : v.id === "scooty" ? "Quick & affordable" : "Fast city ride"}</span>
-                    <span className="mt-1 block text-[11px] text-muted-foreground">{near ? `${near} nearby` : "Checking nearby"}</span>
-                    <span className="mt-1 block text-sm font-bold">{fv != null ? pkr(fv) : info ? "Fare not set" : "—"}</span>
+                    <span className="mt-1 block text-[11px] text-muted-foreground">{nearbyQuery.isError ? "Nearby unavailable" : near ? `${near} nearby` : nearbyQuery.isPending ? "Checking nearby…" : "None nearby"}</span>
+                    <span className="mt-1 block text-sm font-bold">{fv != null ? pkr(fv) : (v.id === "car" ? "DRIVE" : "TWO_WHEELER") !== mode ? "Select for fare" : info && !fares.isLoading && !fares.isError ? "Fare not set" : "—"}</span>
                   </button>
                 );
               })}
@@ -349,14 +422,14 @@ function BookPage() {
             </div>
             {fare != null && <div className="mt-3 space-y-2">
               <div role="group" aria-label="Fare adjustment" className="grid grid-cols-[64px_minmax(0,1fr)_64px] items-center gap-2 rounded-3xl border border-border bg-secondary px-3 py-4">
-                <Button type="button" size="icon" variant="outline" aria-label="Decrease offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, -10, minimum, maximum)))}><Minus /></Button>
+                <Button type="button" size="icon" variant="outline" aria-label="Decrease offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={busy || proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, -10, minimum, maximum)))}><Minus /></Button>
                 <div className="min-w-0 text-center">
                   <label className="sr-only" htmlFor="rider-offer">Your offer in PKR</label>
-                  <div className="flex items-center justify-center"><span className="text-xl font-semibold">PKR</span><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} max={maximum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 min-w-0 w-24 border-0 bg-transparent px-1 text-center text-2xl font-semibold shadow-none" /></div>
+                  <div className="flex items-center justify-center"><span className="text-xl font-semibold">PKR</span><Input id="rider-offer" disabled={busy} type="number" inputMode="numeric" step="1" min={minimum} max={maximum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 min-w-0 w-24 border-0 bg-transparent px-1 text-center text-2xl font-semibold shadow-none" /></div>
                   <p className="text-xs text-muted-foreground">{proposal === fare ? "Recommended fare" : "Your offer"}</p>
                   {proposal !== fare && <p className="mt-1 text-xs text-muted-foreground">Recommended · PKR {fare}</p>}
                 </div>
-                <Button type="button" size="icon" variant="outline" aria-label="Increase offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={proposal === null || proposal >= maximum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, 10, minimum, maximum)))}><Plus /></Button>
+                <Button type="button" size="icon" variant="outline" aria-label="Increase offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={busy || proposal === null || proposal >= maximum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, 10, minimum, maximum)))}><Plus /></Button>
               </div>
               <p className="text-center text-xs text-muted-foreground">20% limit · PKR {minimum}–{maximum}</p>
               <div className="flex items-center gap-3 rounded-2xl border border-primary/25 px-4 py-3"><Wallet className="size-5 text-primary" /><span>Cash</span></div>
@@ -364,7 +437,10 @@ function BookPage() {
             <div className="rider-booking-action mt-2">
               {activeRide.isError && <p role="alert" className="mb-2 text-sm text-destructive">Your current ride couldn't load. <Button type="button" variant="outline" size="sm" onClick={() => activeRide.refetch()}>Try again</Button></p>}
               <Button type="submit" size="lg" className="w-full rounded-2xl" disabled={busy || !ready}>{busy ? <><Loader2 className="animate-spin" /> Confirming…</> : cta}</Button>
-              {!ready && !busy && <details className="mt-2 text-xs text-muted-foreground"><summary className="cursor-pointer font-medium text-primary">{routing ? "Finding your route…" : `Complete ${missing.length} required ${missing.length === 1 ? "detail" : "details"}`}</summary><ul className="mt-2 list-disc space-y-1 pl-4">{missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}
+              {!ready && !busy && missing.length > 0 && <div role="status" className="mt-2 text-xs text-muted-foreground"><ul className="list-disc space-y-1 pl-4">{missing.map((m) => <li key={m}>{m}</li>)}</ul></div>}
+              {!ready && !busy && missing.length === 0 && <p role="status" className="mt-2 text-xs text-muted-foreground">{routing ? "Finding your route…" : fares.isLoading ? "Loading fares…" : "Checking your ride status…"}</p>}
+              {routeRequest.isError && <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => void routeRequest.refetch()}>Retry route</Button>}
+              {fares.isError && <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => void fares.refetch()}>Retry fares</Button>}
               <p className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> Verified female drivers · cash fare · {ec.data ? `sharing ${ec.data.name} as emergency contact` : "add an emergency contact on My rides"}</p>
             </div>
           </>}
