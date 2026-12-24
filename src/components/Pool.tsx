@@ -111,9 +111,9 @@ export function DriverPoolSection({ uid, approved }: { uid: string; approved: bo
   const earned = allSeats.filter((s) => s.request_status === "completed").reduce((t, s) => t + s.fare - platformFee(s.fare, s.seats_requested, settings.data), 0);
 
   return (
-    <div className="rounded-3xl border bg-card p-5 shadow-card md:col-span-2">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="min-w-0 rounded-3xl border bg-card p-5 shadow-card md:col-span-2">
+      <div className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">Pink Pool</p>
           <h2 className="font-display text-2xl font-semibold">My Offered Routes</h2>
         </div>
@@ -259,8 +259,8 @@ export function RiderPoolSection({ uid }: { uid: string }) {
               <ul className="space-y-2">
                 {g.items.map((s) => (
                   <li key={s.id}>
-                    <Link to="/pool/$id" params={{ id: s.pool_route_id }} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted p-3 text-sm hover:bg-accent">
-                      <span><b>{s.pickup_location} → {s.dropoff_location}</b><br /><span className="text-muted-foreground">{s.pool_routes ? `${s.pool_routes.driver_first_name} · ${fmtDate(s.pool_routes.departure_date)} ${fmtTime(s.pool_routes.departure_time)}` : ""} · {pkr(s.fare)}</span></span>
+                    <Link to="/pool/$id" params={{ id: s.pool_route_id }} className="flex min-w-0 flex-col items-start gap-2 rounded-xl bg-muted p-3 text-sm hover:bg-accent sm:flex-row sm:items-center sm:justify-between">
+                      <span className="min-w-0 [overflow-wrap:anywhere]"><b>{s.pickup_location} → {s.dropoff_location}</b><br /><span className="text-muted-foreground">{s.pool_routes ? `${s.pool_routes.driver_first_name} · ${fmtDate(s.pool_routes.departure_date)} ${fmtTime(s.pool_routes.departure_time)}` : ""} · {pkr(s.fare)}</span></span>
                       <SeatStatusPill status={s.request_status} />
                     </Link>
                     {s.request_status === "completed" && <RateTrip kind="pool" id={s.id} />}

@@ -72,7 +72,7 @@ function RiderDashboard() {
   return (
     <AppShell title={`Hi, ${firstName}`}>
       <ModeCard className="mb-5" />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-5 [&>section]:min-w-0 [&>div]:min-w-0 md:grid-cols-2">
         <div className="rounded-2xl bg-gradient-rose p-6 text-primary-foreground shadow-glow md:col-span-2">
           <p className="text-sm opacity-90">Where are you going today?</p>
           <Button variant="secondary" size="lg" className="mt-3" asChild><Link to="/book"><Plus /> Book New Ride</Link></Button>
@@ -90,7 +90,7 @@ function RiderDashboard() {
               <StatusTrack status={upcoming.status as RideStatus} />
               {upcoming.negotiated && ["requested", "searching", "offered"].includes(upcoming.status) && <Button className="w-full" asChild><Link to="/book">Review driver offers</Link></Button>}
               <RideMap ride={upcoming} />
-              <div className="grid gap-3 text-sm sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                 <div><p className="text-muted-foreground">When</p><p className="font-medium">{upcoming.ride_date} · {upcoming.ride_time.slice(0, 5)}</p></div>
                 <div><p className="text-muted-foreground">Vehicle</p><p className="font-medium capitalize">{upcoming.vehicle}</p></div>
                 <div><p className="text-muted-foreground">Fare</p><p className="font-medium">{pkr(upcoming.fare)}</p></div>
@@ -98,8 +98,8 @@ function RiderDashboard() {
               </div>
               {upcoming.driver_name && (
                 <div className="flex items-center gap-3 rounded-xl bg-accent p-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-card"><User className="h-5 w-5 text-primary" /></span>
-                  <div className="flex-1 text-sm">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-card"><User className="h-5 w-5 text-primary" /></span>
+                  <div className="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]">
                     <p className="font-semibold">{upcoming.driver_name} · Verified</p>
                     <p className="text-muted-foreground">{upcoming.driver_vehicle}</p>
                   </div>
@@ -120,9 +120,9 @@ function RiderDashboard() {
           {history.length === 0 ? <p className="text-sm text-muted-foreground">No past rides yet.</p> : (
             <ul className="divide-y">
               {history.map((r) => (
-                <li key={r.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                  <div className="min-w-0"><p className="truncate font-medium">{r.pickup} → {r.destination}</p><p className="text-xs text-muted-foreground">{r.ride_date} · {pkr(r.fare)}</p></div>
-                  <div className="flex shrink-0 items-center gap-1">{r.status === "completed" && <RateTrip kind="ride" id={r.id} />}<StatusPill status={r.status as RideStatus} /></div>
+                <li key={r.id} className="flex min-w-0 flex-col gap-2 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0"><p className="font-medium [overflow-wrap:anywhere]">{r.pickup} → {r.destination}</p><p className="text-xs text-muted-foreground">{r.ride_date} · {pkr(r.fare)}</p></div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">{r.status === "completed" && <RateTrip kind="ride" id={r.id} />}<StatusPill status={r.status as RideStatus} /></div>
                 </li>
               ))}
             </ul>
@@ -132,42 +132,42 @@ function RiderDashboard() {
         <Panel title="Saved locations" icon={<MapPin className="h-4 w-4" />}>
           <ul className="mb-3 space-y-2">
             {(locs.data ?? []).map((l) => (
-              <li key={l.id} className="flex items-center justify-between rounded-xl bg-muted px-3 py-2 text-sm">
-                <span><b>{l.label}</b> · {l.address}</span>
-                <button aria-label="Delete" onClick={async () => { await supabase.from("saved_locations").delete().eq("id", l.id); locs.refetch(); }}><Trash2 className="h-4 w-4 text-muted-foreground" /></button>
+              <li key={l.id} className="flex items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2 text-sm">
+                <span className="min-w-0 [overflow-wrap:anywhere]"><b>{l.label}</b> · {l.address}</span>
+                <button className="grid h-11 w-11 shrink-0 place-items-center" aria-label="Delete" onClick={async () => { await supabase.from("saved_locations").delete().eq("id", l.id); locs.refetch(); }}><Trash2 className="h-4 w-4 text-muted-foreground" /></button>
               </li>
             ))}
           </ul>
-          <form className="flex gap-2" onSubmit={async (e) => {
+          <form className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex" onSubmit={async (e) => {
             e.preventDefault();
             if (!loc.label.trim() || !loc.address.trim()) return;
             await supabase.from("saved_locations").insert({ user_id: uid!, label: loc.label.trim().slice(0, 40), address: loc.address.trim().slice(0, 200) });
             setLoc({ label: "", address: "" }); locs.refetch();
           }}>
-            <Input className="w-24" placeholder="Home" value={loc.label} onChange={(e) => setLoc({ ...loc, label: e.target.value })} />
-            <Input placeholder="Address" value={loc.address} onChange={(e) => setLoc({ ...loc, address: e.target.value })} />
-            <Button size="icon" type="submit"><Plus /></Button>
+            <Input className="col-span-2 min-w-0 sm:w-24 sm:shrink-0" placeholder="Home" value={loc.label} onChange={(e) => setLoc({ ...loc, label: e.target.value })} />
+            <Input className="min-w-0" placeholder="Address" value={loc.address} onChange={(e) => setLoc({ ...loc, address: e.target.value })} />
+            <Button className="shrink-0" aria-label="Add saved location" size="icon" type="submit"><Plus /></Button>
           </form>
         </Panel>
 
         <Panel title="Emergency contact" icon={<Phone className="h-4 w-4" />}>
           <ul className="mb-3 space-y-2">
             {(contacts.data ?? []).map((c) => (
-              <li key={c.id} className="flex items-center justify-between rounded-xl bg-muted px-3 py-2 text-sm">
-                <span><b>{c.name}</b> · {c.phone}</span>
-                <button aria-label="Delete" onClick={async () => { await supabase.from("emergency_contacts").delete().eq("id", c.id); contacts.refetch(); }}><Trash2 className="h-4 w-4 text-muted-foreground" /></button>
+              <li key={c.id} className="flex items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2 text-sm">
+                <span className="min-w-0 [overflow-wrap:anywhere]"><b>{c.name}</b> · {c.phone}</span>
+                <button className="grid h-11 w-11 shrink-0 place-items-center" aria-label="Delete" onClick={async () => { await supabase.from("emergency_contacts").delete().eq("id", c.id); contacts.refetch(); }}><Trash2 className="h-4 w-4 text-muted-foreground" /></button>
               </li>
             ))}
           </ul>
-          <form className="flex gap-2" onSubmit={async (e) => {
+          <form className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex" onSubmit={async (e) => {
             e.preventDefault();
             if (!ec.name.trim() || ec.phone.trim().length < 7) return toast.error("Enter name and phone");
             await supabase.from("emergency_contacts").insert({ user_id: uid!, name: ec.name.trim().slice(0, 80), phone: ec.phone.trim().slice(0, 20) });
             setEc({ name: "", phone: "" }); contacts.refetch();
           }}>
-            <Input placeholder="Name" value={ec.name} onChange={(e) => setEc({ ...ec, name: e.target.value })} />
-            <Input placeholder="Phone" value={ec.phone} onChange={(e) => setEc({ ...ec, phone: e.target.value })} />
-            <Button size="icon" type="submit"><Plus /></Button>
+            <Input className="col-span-2 min-w-0" placeholder="Name" value={ec.name} onChange={(e) => setEc({ ...ec, name: e.target.value })} />
+            <Input className="min-w-0" placeholder="Phone" value={ec.phone} onChange={(e) => setEc({ ...ec, phone: e.target.value })} />
+            <Button className="shrink-0" aria-label="Add emergency contact" size="icon" type="submit"><Plus /></Button>
           </form>
         </Panel>
 
@@ -180,7 +180,7 @@ function RiderDashboard() {
           }}>
             <Input value={p.full_name} onChange={(e) => setProf({ ...p, full_name: e.target.value })} placeholder="Full name" />
             <Input value={p.phone} onChange={(e) => setProf({ ...p, phone: e.target.value })} placeholder="Phone" />
-            <p className="text-xs text-muted-foreground">{me.data?.user.email}</p>
+            <p className="text-xs text-muted-foreground [overflow-wrap:anywhere]">{me.data?.user.email}</p>
             <Button type="submit" size="sm">Save</Button>
           </form>
         </Panel>

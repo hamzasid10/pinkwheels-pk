@@ -26,3 +26,5 @@
 - [ ] Verify real Google Maps, address selection and route estimates on an actual phone; Google Maps did not render on the local test origin.
 - [x] Replace browser and home-screen P icons with the supplied square open-wheel logo, preserving all in-app logos; verified all four served icon sizes and unchanged /auth start URL.
 - [x] Verify 1.5-second slider loop, Welcome heading on installed launch and open-wheel menu logo using a temporary test rider.
+- [x] Set dark mode as default while preserving the menu choice; first launch/reload and saved preference verified, all 21 tests pass.
+- [x] Fix Trips mobile cards and forms; temporary rider with browser-only trip fixtures verified at 320/375/393px and 1280px, including long addresses and rating controls.

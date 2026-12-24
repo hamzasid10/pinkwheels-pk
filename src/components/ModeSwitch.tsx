@@ -145,12 +145,12 @@ export function ModeCard({ className }: { className?: string }) {
   if (!s.uid || s.loading) return null;
   const driver = s.mode === "driver";
   return (
-    <div className={cn("flex items-center justify-between gap-3 rounded-2xl border bg-card px-4 py-3 shadow-card", className)}>
+    <div className={cn("flex min-w-0 flex-col items-stretch gap-3 rounded-2xl border bg-card px-4 py-3 shadow-card sm:flex-row sm:items-center sm:justify-between", className)}>
       <div className="flex min-w-0 items-center gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary text-primary">{driver ? <CarFront className="h-5 w-5" /> : <Car className="h-5 w-5" />}</span>
         <div className="min-w-0"><p className="text-xs text-muted-foreground">You are currently using Pink Wheel as</p><p className="font-semibold">{driver ? "Driver" : "Passenger"}</p></div>
       </div>
-      <Button size="sm" variant="outline" disabled={s.busy} onClick={() => s.switchTo(driver ? "passenger" : "driver")}>
+      <Button className="min-h-11 shrink-0 sm:min-h-9" size="sm" variant="outline" disabled={s.busy} onClick={() => s.switchTo(driver ? "passenger" : "driver")}>
         Switch to {driver ? "Passenger" : "Driver"} Mode
       </Button>
       {s.ui}
