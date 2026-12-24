@@ -28,3 +28,5 @@
 - [x] Verify 1.5-second slider loop, Welcome heading on installed launch and open-wheel menu logo using a temporary test rider.
 - [x] Set dark mode as default while preserving the menu choice; first launch/reload and saved preference verified, all 21 tests pass.
 - [x] Fix Trips mobile cards and forms; temporary rider with browser-only trip fixtures verified at 320/375/393px and 1280px, including long addresses and rating controls.
+
+- [x] Simplify booking to destination-first and add quick fare buttons; real address selection, all four adjustments, minimum, clearing destination and mobile/desktop checks passed; 22 tests pass.

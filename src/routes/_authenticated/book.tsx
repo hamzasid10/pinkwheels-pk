@@ -21,7 +21,7 @@ import { dispatchLog, SEARCHING_STATUSES, TERMINAL_RIDE_STATUSES } from "@/lib/r
 import { assignedDriverPhoto } from "@/lib/ride-driver.functions";
 import { RiderDriverOffers } from "@/components/RiderDriverOffers";
 import { Input } from "@/components/ui/input";
-import { validOfferFare } from "@/lib/ride-negotiation";
+import { adjustOfferFare, validOfferFare } from "@/lib/ride-negotiation";
 
 const vehicleImages = { car: rideCar, scooty: rideScooty, bike: rideBike };
 
@@ -51,6 +51,7 @@ function BookPage() {
   const [vehicle, setVehicle] = useState<Vehicle>("car");
   const [pickup, setPickup] = useState<Place | null>(null);
   const [drop, setDrop] = useState<Place | null>(null);
+  const [editingPickup, setEditingPickup] = useState(false);
   const [info, setInfo] = useState<RouteInfo | null>(null);
   const [routing, setRouting] = useState(false);
   const [dots, setDots] = useState<{ lat: number; lng: number; vehicle: Vehicle | null }[]>([]);
@@ -61,6 +62,20 @@ function BookPage() {
   const [safety, setSafety] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [offeredFare, setOfferedFare] = useState<string | null>(null);
+  // Reuse an already-granted location permission without prompting on launch.
+  useEffect(() => {
+    let live = true;
+    if (!navigator.permissions || !navigator.geolocation) return;
+    void navigator.permissions.query({ name: "geolocation" }).then((permission) => {
+      if (!live || permission.state !== "granted") return;
+      navigator.geolocation.getCurrentPosition((position) => {
+        void rev({ data: { lat: position.coords.latitude, lng: position.coords.longitude } }).then((address) => {
+          if (live) setPickup((current) => current ?? { lat: position.coords.latitude, lng: position.coords.longitude, address: address.address, placeId: address.placeId });
+        }).catch(() => {});
+      }, () => {}, { enableHighAccuracy: true, timeout: 12000 });
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [rev]);
   const sheetTouch = useRef<number | null>(null);
   const name = me.data?.profile?.full_name || "";
   const phone = me.data?.profile?.phone || "";
@@ -284,14 +299,16 @@ function BookPage() {
           </div>
         ) : (
         <form onSubmit={submit} className="rider-booking-form">
-          <section aria-label="Choose your ride" data-snap={snap} className="rider-ride-sheet bg-card shadow-card">
+          <section aria-label="Choose your ride" data-snap={drop ? snap : "half"} className="rider-ride-sheet bg-card shadow-card">
             <button type="button" aria-label="Resize ride sheet" onClick={() => setSnap((s) => s === "collapsed" ? "half" : s === "half" ? "full" : "collapsed")} onTouchStart={(e) => { sheetTouch.current = e.touches[0]?.clientY ?? null; }} onTouchEnd={(e) => { const end = e.changedTouches[0]?.clientY; if (end != null && sheetTouch.current != null && Math.abs(end - sheetTouch.current) > 30) setSnap(end < sheetTouch.current ? "full" : "half"); sheetTouch.current = null; }} className="mx-auto mb-2 flex min-h-8 w-full items-center justify-center"><span className="h-1 w-10 rounded-full bg-primary/25" /></button>
           <section aria-label="Your route" className="mb-3">
+            {!drop && <h1 className="mb-3 font-sans text-2xl font-semibold">Where to?</h1>}
             <div className={cn("space-y-2", both && "space-y-1")}>
-              <PlaceInput value={pickup} onChange={setPickup} placeholder="Current location" allowGps dot="pickup" />
-              <PlaceInput value={drop} onChange={(p) => { setDrop(p); if (p) setSnap("half"); }} placeholder="Where are you going?" near={pickup ?? undefined} dot="dropoff" />
+              <PlaceInput value={drop} onChange={(p) => { setDrop(p); if (p) setSnap("half"); }} placeholder="Where to?" near={pickup ?? undefined} dot="dropoff" />
+              {drop || editingPickup ? <PlaceInput value={pickup} onChange={setPickup} placeholder="Current location" allowGps dot="pickup" /> : <button type="button" onClick={() => setEditingPickup(true)} className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-sm text-muted-foreground"><span className="size-2 shrink-0 rounded-full bg-success" /><span className="min-w-0 flex-1 truncate">{pickup ? pickup.address : "Set pickup or use current location"}</span><span className="shrink-0 font-semibold text-primary">Change</span></button>}
             </div>
           </section>
+          {drop && <>
           {(routing || info) && (
             <div className="mb-2 flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground" role="status">
               {routing ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Finding route…</> : info ? <><Clock className="h-3.5 w-3.5" /> {info.distanceKm} km • {info.durationMin} min</> : null}
@@ -330,6 +347,9 @@ function BookPage() {
                 <label className="sr-only" htmlFor="rider-offer">Your offer in Rs</label><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 w-36 border-0 bg-transparent text-center text-2xl font-semibold" />
                 <Button type="button" size="icon" variant="secondary" aria-label="Increase offer" className="size-11 rounded-full" onClick={() => setOfferedFare(String((proposal ?? fare) + 10))}><Plus /></Button>
               </div>
+              <div role="group" aria-label="Quick fare adjustments" className="grid grid-cols-4 gap-2">
+                {[-50, 20, 50, 100].map((delta) => <Button key={delta} type="button" variant="secondary" aria-label={`${delta < 0 ? "Decrease" : "Increase"} offer by Rs ${Math.abs(delta)}`} className="min-h-11 rounded-full px-1 text-sm" disabled={delta < 0 && proposal !== null && validOfferFare(proposal, minimum) && proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, delta, minimum)))}>{delta > 0 ? "+" : "−"}{Math.abs(delta)}</Button>)}
+              </div>
               <div className="flex items-center gap-3 rounded-2xl border border-primary/25 px-4 py-3"><Wallet className="size-5 text-primary" /><span>Cash</span></div>
             </div>}
             <div className="rider-booking-action mt-2">
@@ -338,6 +358,7 @@ function BookPage() {
               {!ready && !busy && <details className="mt-2 text-xs text-muted-foreground"><summary className="cursor-pointer font-medium text-primary">{routing ? "Finding your route…" : `Complete ${missing.length} required ${missing.length === 1 ? "detail" : "details"}`}</summary><ul className="mt-2 list-disc space-y-1 pl-4">{missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}
               <p className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> Verified female drivers · cash fare · {ec.data ? `sharing ${ec.data.name} as emergency contact` : "add an emergency contact on My rides"}</p>
             </div>
+          </>}
             {sheetNavigation}
           </section>
         </form>
