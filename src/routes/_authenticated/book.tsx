@@ -332,6 +332,7 @@ function BookPage() {
               <div className="flex items-center gap-3 rounded-2xl border border-primary/25 px-4 py-3"><Wallet className="size-5 text-primary" /><span>Cash</span></div>
             </div>}
             <div className="rider-booking-action mt-2">
+              {activeRide.isError && <p role="alert" className="mb-2 text-sm text-destructive">Your current ride couldn't load. <Button type="button" variant="outline" size="sm" onClick={() => activeRide.refetch()}>Try again</Button></p>}
               <Button type="submit" size="lg" className="w-full rounded-2xl" disabled={busy || !ready}>{busy ? <><Loader2 className="animate-spin" /> Confirming…</> : cta}</Button>
               {!ready && !busy && <details className="mt-2 text-xs text-muted-foreground"><summary className="cursor-pointer font-medium text-primary">{routing ? "Finding your route…" : `Complete ${missing.length} required ${missing.length === 1 ? "detail" : "details"}`}</summary><ul className="mt-2 list-disc space-y-1 pl-4">{missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}
               <p className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> Verified female drivers · cash fare · {ec.data ? `sharing ${ec.data.name} as emergency contact` : "add an emergency contact on My rides"}</p>

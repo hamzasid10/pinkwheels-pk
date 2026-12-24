@@ -113,6 +113,13 @@
       "when": 1798123262446,
       "tag": "0015_rider_fare_negotiation",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798123686084,
+      "tag": "0016_negotiation_eligibility_and_notifications",
+      "breakpoints": true
     }
   ]
 }

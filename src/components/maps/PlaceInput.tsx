@@ -66,6 +66,7 @@ export function PlaceInput({
       <Input
         value={text}
         placeholder={placeholder}
+        aria-label={placeholder}
         onChange={(e) => { dirty.current = true; setText(e.target.value); if (!e.target.value) onChange(null); }}
         onFocus={() => sugs.length && setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}

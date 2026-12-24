@@ -19,4 +19,7 @@
 - [x] Verify carousel timing, pause, swipe, buttons, install dialog and installed-app separation on phone and desktop.
 - [ ] Confirm the real install prompt on an Android phone and the home-screen app on a real iPhone after publishing; needs physical devices.
 - [x] Change public slider to 0.2 seconds and verify its loop.
-- [ ] Match mobile ride screens to earlier references; awaiting whether the user wants design only or a new rider Accept/Counter system.
+- [x] Add real rider proposals, private driver quotes, rider counters and atomic agreed-fare assignment while preserving legacy dispatch.
+- [x] Match mobile booking and assigned-driver sheets to the earlier references without changing the public homepage or authentication.
+- [x] Verify negotiation permissions, fare validation and both acceptance paths with temporary rider/driver accounts; all 16 tests pass and review found no critical/high issues.
+- [ ] Verify real Google Maps, address selection and route estimates on an actual phone; Google Maps did not render on the local test origin.

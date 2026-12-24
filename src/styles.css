@@ -215,6 +215,7 @@ html.dark {
 .rider-booking .ride-card[aria-pressed="true"] { background: var(--card); border-color: var(--primary); }
 .rider-booking .ride-card-pool { background: linear-gradient(140deg, var(--secondary), var(--blush)); }
 .rider-booking .rider-booking-action > button { border-radius: 9999px; min-height: 48px; }
+.rider-booking .map-controls { top: calc(var(--safe-area-top) + 76px); flex-direction: row; }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fade-in-soft { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @utility animate-fade-in { animation: fade-in-soft .25s ease-out; }
@@ -229,6 +230,7 @@ html.dark {
   .rider-ride-sheet[data-snap="half"] { max-height: calc(100dvh - var(--safe-area-top) - 300px); }
   .map-controls { top: auto; bottom: 32px; }
   .rider-booking .rider-ride-sheet { border-radius: 28px; }
+  .rider-booking .map-controls { top: auto; bottom: 32px; flex-direction: column; }
   .rider-booking .rider-ride-sheet[data-snap="half"], .rider-booking .rider-ride-sheet[data-snap="full"] { max-height: calc(100dvh - var(--safe-area-top) - 120px); }
 }
 
