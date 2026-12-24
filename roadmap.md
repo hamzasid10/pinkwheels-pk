@@ -30,3 +30,5 @@
 - [x] Fix Trips mobile cards and forms; temporary rider with browser-only trip fixtures verified at 320/375/393px and 1280px, including long addresses and rating controls.
 
 - [x] Simplify booking to destination-first and add quick fare buttons; real address selection, all four adjustments, minimum, clearing destination and mobile/desktop checks passed; 22 tests pass.
+- [x] Verify pickup-first route entry, separate ride selection, centered PKR fare and 64px circular controls at 320/375/393px and desktop with a temporary rider; 22 tests pass.
+- [ ] Limit rider reductions and driver increases relative to recommended fare; awaiting the owner's percentage choice.

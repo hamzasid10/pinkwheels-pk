@@ -51,7 +51,7 @@ function BookPage() {
   const [vehicle, setVehicle] = useState<Vehicle>("car");
   const [pickup, setPickup] = useState<Place | null>(null);
   const [drop, setDrop] = useState<Place | null>(null);
-  const [editingPickup, setEditingPickup] = useState(false);
+  const [choosingRide, setChoosingRide] = useState(false);
   const [info, setInfo] = useState<RouteInfo | null>(null);
   const [routing, setRouting] = useState(false);
   const [dots, setDots] = useState<{ lat: number; lng: number; vehicle: Vehicle | null }[]>([]);
@@ -299,16 +299,21 @@ function BookPage() {
           </div>
         ) : (
         <form onSubmit={submit} className="rider-booking-form">
-          <section aria-label="Choose your ride" data-snap={drop ? snap : "half"} className="rider-ride-sheet bg-card shadow-card">
+          <section aria-label="Choose your ride" data-snap={choosingRide ? snap : "half"} className="rider-ride-sheet bg-card shadow-card">
             <button type="button" aria-label="Resize ride sheet" onClick={() => setSnap((s) => s === "collapsed" ? "half" : s === "half" ? "full" : "collapsed")} onTouchStart={(e) => { sheetTouch.current = e.touches[0]?.clientY ?? null; }} onTouchEnd={(e) => { const end = e.changedTouches[0]?.clientY; if (end != null && sheetTouch.current != null && Math.abs(end - sheetTouch.current) > 30) setSnap(end < sheetTouch.current ? "full" : "half"); sheetTouch.current = null; }} className="mx-auto mb-2 flex min-h-8 w-full items-center justify-center"><span className="h-1 w-10 rounded-full bg-primary/25" /></button>
           <section aria-label="Your route" className="mb-3">
-            {!drop && <h1 className="mb-3 font-sans text-2xl font-semibold">Where to?</h1>}
-            <div className={cn("space-y-2", both && "space-y-1")}>
-              <PlaceInput value={drop} onChange={(p) => { setDrop(p); if (p) setSnap("half"); }} placeholder="Where to?" near={pickup ?? undefined} dot="dropoff" />
-              {drop || editingPickup ? <PlaceInput value={pickup} onChange={setPickup} placeholder="Current location" allowGps dot="pickup" /> : <button type="button" onClick={() => setEditingPickup(true)} className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-sm text-muted-foreground"><span className="size-2 shrink-0 rounded-full bg-success" /><span className="min-w-0 flex-1 truncate">{pickup ? pickup.address : "Set pickup or use current location"}</span><span className="shrink-0 font-semibold text-primary">Change</span></button>}
-            </div>
+            {!choosingRide ? <>
+              <h1 className="mb-3 font-sans text-2xl font-semibold">Enter your route</h1>
+              <div className="space-y-3">
+                <PlaceInput value={pickup} onChange={setPickup} placeholder="Where from?" allowGps dot="pickup" />
+                <PlaceInput value={drop} onChange={setDrop} placeholder="Where to?" near={pickup ?? undefined} dot="dropoff" />
+              </div>
+              <Button type="button" size="lg" className="mt-4 w-full rounded-2xl" disabled={!both} onClick={() => { setChoosingRide(true); setSnap("half"); }}>Continue</Button>
+            </> : <button type="button" aria-label="Edit route" onClick={() => setChoosingRide(false)} className="grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-secondary p-3 text-left">
+              <span className="min-w-0 space-y-1 text-sm"><span className="block truncate"><span className="font-semibold">From · </span>{pickup?.address}</span><span className="block truncate"><span className="font-semibold">To · </span>{drop?.address}</span></span><span className="text-sm font-semibold text-primary">Edit</span>
+            </button>}
           </section>
-          {drop && <>
+          {choosingRide && both && <>
           {(routing || info) && (
             <div className="mb-2 flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground" role="status">
               {routing ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Finding route…</> : info ? <><Clock className="h-3.5 w-3.5" /> {info.distanceKm} km • {info.durationMin} min</> : null}
@@ -341,14 +346,15 @@ function BookPage() {
               </Link>
             </div>
             {fare != null && <div className="mt-3 space-y-2">
-              <p className="text-center text-sm text-muted-foreground">Recommended fare {pkr(fare)}</p>
-              <div className="flex items-center justify-center gap-4">
-                <Button type="button" size="icon" variant="secondary" aria-label="Decrease offer" className="size-11 rounded-full" disabled={proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(Math.max(minimum, (proposal ?? fare) - 10)))}><Minus /></Button>
-                <label className="sr-only" htmlFor="rider-offer">Your offer in Rs</label><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 w-36 border-0 bg-transparent text-center text-2xl font-semibold" />
-                <Button type="button" size="icon" variant="secondary" aria-label="Increase offer" className="size-11 rounded-full" onClick={() => setOfferedFare(String((proposal ?? fare) + 10))}><Plus /></Button>
-              </div>
-              <div role="group" aria-label="Quick fare adjustments" className="grid grid-cols-4 gap-2">
-                {[-50, 20, 50, 100].map((delta) => <Button key={delta} type="button" variant="secondary" aria-label={`${delta < 0 ? "Decrease" : "Increase"} offer by Rs ${Math.abs(delta)}`} className="min-h-11 rounded-full px-1 text-sm" disabled={delta < 0 && proposal !== null && validOfferFare(proposal, minimum) && proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, delta, minimum)))}>{delta > 0 ? "+" : "−"}{Math.abs(delta)}</Button>)}
+              <div role="group" aria-label="Fare adjustment" className="grid grid-cols-[64px_minmax(0,1fr)_64px] items-center gap-2 rounded-3xl border border-border bg-secondary px-3 py-4">
+                <Button type="button" size="icon" variant="outline" aria-label="Decrease offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, -10, minimum)))}><Minus /></Button>
+                <div className="min-w-0 text-center">
+                  <label className="sr-only" htmlFor="rider-offer">Your offer in PKR</label>
+                  <div className="flex items-center justify-center"><span className="text-xl font-semibold">PKR</span><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 min-w-0 w-24 border-0 bg-transparent px-1 text-center text-2xl font-semibold shadow-none" /></div>
+                  <p className="text-xs text-muted-foreground">{proposal === fare ? "Recommended fare" : "Your offer"}</p>
+                  {proposal !== fare && <p className="mt-1 text-xs text-muted-foreground">Recommended · PKR {fare}</p>}
+                </div>
+                <Button type="button" size="icon" variant="outline" aria-label="Increase offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, 10, minimum)))}><Plus /></Button>
               </div>
               <div className="flex items-center gap-3 rounded-2xl border border-primary/25 px-4 py-3"><Wallet className="size-5 text-primary" /><span>Cash</span></div>
             </div>}
