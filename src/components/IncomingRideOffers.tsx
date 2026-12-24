@@ -1,22 +1,28 @@
 import { useEffect, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { dispatchLog, offerSeconds } from "@/lib/ride-dispatch";
 import { pkr } from "@/lib/pink";
+import { driverNegotiationOffers, negotiateOffer } from "@/lib/ride-negotiation.functions";
+import { Input } from "@/components/ui/input";
 
 export function IncomingRideOffers({ uid, enabled }: { uid: string | undefined; enabled: boolean }) {
   const qc = useQueryClient();
   const [now, setNow] = useState(Date.now());
   const [busy, setBusy] = useState<string | null>(null);
+  const [amounts, setAmounts] = useState<Record<string, string>>({});
+  const read = useServerFn(driverNegotiationOffers);
+  const negotiate = useServerFn(negotiateOffer);
+  const negotiation = useMutation({ mutationFn: (input: { data: { offerId: string; action: "driver_accept_counter" | "driver_quote"; fare: number } }) => negotiate(input),
+    onSuccess: (_, variables) => { toast.success(variables.data.action === "driver_accept_counter" ? "Ride accepted" : "Quote sent — waiting for rider"); void qc.invalidateQueries({ queryKey: ["incoming-offers", uid] }); void qc.invalidateQueries({ queryKey: ["driver-rides", uid] }); },
+    onError: (error) => { toast.error(error.message); void qc.invalidateQueries({ queryKey: ["incoming-offers", uid] }); },
+  });
   const offers = useQuery({
     queryKey: ["incoming-offers", uid], enabled: !!uid && enabled,
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("incoming_ride_offers");
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: () => read(),
   });
   useEffect(() => {
     if (!uid || !enabled) return;
@@ -58,7 +64,15 @@ export function IncomingRideOffers({ uid, enabled }: { uid: string | undefined; 
       <p className="mt-2 font-semibold">{offer.pickup} → {offer.destination}</p>
       <p className="mt-1 text-muted-foreground">{offer.pickup_distance_km} km to pickup · {offer.distance_km ?? "—"} km trip · {offer.duration_min ?? "—"} min</p>
       <p className="mt-1"><span className="capitalize">{offer.vehicle}</span> · {pkr(offer.fare)}</p>
-      <div className="mt-3 flex gap-2"><Button size="sm" disabled={!!busy} onClick={() => respond(offer.id, true)}>Accept</Button><Button size="sm" variant="outline" disabled={!!busy} onClick={() => respond(offer.id, false)}>Decline</Button></div>
+      {offer.negotiated && <div className="mt-3 space-y-2">
+        {offer.negotiation_state === "driver_quoted" && <p className="text-primary">Your quote {pkr(offer.quote_fare)} · waiting for rider</p>}
+        {offer.negotiation_state === "rider_countered" && <><p className="font-semibold text-primary">Rider counter: {pkr(offer.counter_fare)}</p><Button disabled={!!busy || negotiation.isPending} onClick={() => negotiation.mutate({ data: { offerId: offer.id, action: "driver_accept_counter", fare: offer.counter_fare } })}>Accept counter</Button></>}
+        <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); negotiation.mutate({ data: { offerId: offer.id, action: "driver_quote", fare: Number(amounts[offer.id] ?? offer.fare) } }); }}>
+          <label className="w-full text-xs" htmlFor={`quote-${offer.id}`}>Your fare in Rs</label><Input id={`quote-${offer.id}`} type="number" inputMode="numeric" min="1" step="1" value={amounts[offer.id] ?? offer.fare} onChange={(e) => setAmounts((a) => ({ ...a, [offer.id]: e.target.value }))} className="min-w-0 flex-1 text-base" />
+          <Button type="submit" disabled={!!busy || negotiation.isPending || !Number.isInteger(Number(amounts[offer.id] ?? offer.fare)) || Number(amounts[offer.id] ?? offer.fare) <= 0}>Send quote</Button>
+        </form>
+      </div>}
+      <div className="mt-3 flex gap-2">{!offer.negotiated && <Button size="sm" disabled={!!busy || negotiation.isPending} onClick={() => respond(offer.id, true)}>Accept</Button>}<Button size="sm" variant="outline" disabled={!!busy || negotiation.isPending} onClick={() => respond(offer.id, false)}>Decline</Button></div>
     </article>)}
     {!pending.length && <p className="text-sm text-muted-foreground">No incoming offers.</p>}
   </div>;

@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { CarFront, ChevronUp, Clock, History, Loader2, ShieldCheck, Users, X, User, Phone, MessageCircle } from "lucide-react";
+import { CarFront, ChevronUp, Clock, History, Loader2, ShieldCheck, Users, X, User, Phone, MessageCircle, Minus, Plus, Wallet } from "lucide-react";
 import { Logo, SafetyActions, StatusPill } from "@/components/Brand";
 import { GoogleMap, type MapPin } from "@/components/maps/GoogleMap";
 import { PlaceInput, type Place } from "@/components/maps/PlaceInput";
@@ -19,6 +19,9 @@ import rideScooty from "@/assets/ride-scooty.png";
 import rideBike from "@/assets/ride-bike.png";
 import { dispatchLog, SEARCHING_STATUSES, TERMINAL_RIDE_STATUSES } from "@/lib/ride-dispatch";
 import { assignedDriverPhoto } from "@/lib/ride-driver.functions";
+import { RiderDriverOffers } from "@/components/RiderDriverOffers";
+import { Input } from "@/components/ui/input";
+import { validOfferFare } from "@/lib/ride-negotiation";
 
 const vehicleImages = { car: rideCar, scooty: rideScooty, bike: rideBike };
 
@@ -33,7 +36,7 @@ export const Route = createFileRoute("/_authenticated/book")({
   component: BookPage,
 });
 
-type Booked = { id: string; booking_code: string; pickup: string; destination: string; vehicle: Vehicle; fare: number; status: RideStatus; trip_pin: string; route_polyline: string | null; pickup_lat: number | null; pickup_lng: number | null; dest_lat: number | null; dest_lng: number | null; driver_id?: string | null; driver_name?: string | null; driver_phone?: string | null; driver_vehicle?: string | null; driver_plate?: string | null; driver_rating?: number | null; driver_photo_url?: string | null };
+type Booked = { id: string; booking_code: string; pickup: string; destination: string; vehicle: Vehicle; fare: number; negotiated?: boolean; proposed_fare?: number | null; status: RideStatus; trip_pin: string; route_polyline: string | null; pickup_lat: number | null; pickup_lng: number | null; dest_lat: number | null; dest_lng: number | null; driver_id?: string | null; driver_name?: string | null; driver_phone?: string | null; driver_vehicle?: string | null; driver_plate?: string | null; driver_rating?: number | null; driver_photo_url?: string | null };
 type RouteInfo = { distanceKm: number; durationMin: number; polyline: string };
 
 function BookPage() {
@@ -57,9 +60,16 @@ function BookPage() {
   const [snap, setSnap] = useState<"collapsed" | "half" | "full">("half");
   const [safety, setSafety] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [offeredFare, setOfferedFare] = useState<string | null>(null);
+  const sheetTouch = useRef<number | null>(null);
   const name = me.data?.profile?.full_name || "";
   const phone = me.data?.profile?.phone || "";
   const uid = me.data?.user.id;
+  const activeRide = useQuery({ queryKey: ["active-booking", uid], enabled: !!uid,
+    queryFn: async () => { const { data, error } = await supabase.from("ride_requests").select("*").eq("rider_id", uid!).in("status", ["requested", "searching", "offered", "driver_assigned", "accepted", "driver_arriving", "arrived", "ride_started", "in_progress"]).order("created_at", { ascending: false }).limit(1).maybeSingle(); if (error) throw error; return data; },
+    staleTime: 0,
+  });
+  useEffect(() => { if (activeRide.data) setBooked(activeRide.data as Booked); }, [activeRide.data]);
   const ec = useQuery({
     queryKey: ["my-emergency-contact", uid],
     enabled: !!uid,
@@ -143,6 +153,9 @@ function BookPage() {
 
   const fareFor = (v: Vehicle) => info ? routeFare(fares.data?.find((x) => x.vehicle === v), info.distanceKm, info.durationMin) : null;
   const fare = fareFor(vehicle);
+  const minimum = Math.max(1, fares.data?.find((v) => v.vehicle === vehicle)?.min_fare ?? 1);
+  const proposal = offeredFare === null ? fare : Number(offeredFare);
+  useEffect(() => { setOfferedFare(null); }, [vehicle, info?.distanceKm, info?.durationMin]);
   const vLabel = VEHICLES.find((v) => v.id === vehicle)?.label ?? "this vehicle";
   const missing: string[] = [];
   if (!pickup) missing.push("Pickup — pick an address from the suggestions or tap the location button");
@@ -151,7 +164,8 @@ function BookPage() {
   if (pickup && !inServiceArea(pickup)) missing.push("Pickup must be in Lahore, Gujranwala, Islamabad or Rawalpindi");
   if (drop && !inServiceArea(drop)) missing.push("Drop-off must be in Lahore, Gujranwala, Islamabad or Rawalpindi");
   if (info && !fares.isLoading && fare == null) missing.push(`Fare — prices for ${vLabel} haven't been set by Pink Wheel yet`);
-  const ready = missing.length === 0 && !routing && !!info && fare != null && !!me.data;
+  if (fare != null && (proposal === null || !validOfferFare(proposal, minimum))) missing.push(`Your offer must be a whole rupee amount of at least ${pkr(minimum)}`);
+  const ready = missing.length === 0 && !routing && !!info && fare != null && !!me.data && !activeRide.isPending && !activeRide.isError;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -167,7 +181,7 @@ function BookPage() {
         ride_date: f.ride_date, ride_time: f.ride_time,
         rider_name: name, rider_phone: phone,
         emergency_contact: ec.data ? `${ec.data.name} — ${ec.data.phone}` : "",
-        vehicle, fare, rider_id: me.data.user.id,
+        vehicle, fare, negotiated: true, proposed_fare: proposal, rider_id: me.data.user.id,
         pickup: pickup.address, destination: drop.address,
         pickup_lat: pickup.lat, pickup_lng: pickup.lng, dest_lat: drop.lat, dest_lng: drop.lng,
         pickup_place_id: pickup.placeId, dest_place_id: drop.placeId,
@@ -191,6 +205,12 @@ function BookPage() {
     setBooked(null);
   }
 
+  async function refreshBooked() {
+    if (!booked) return;
+    const { data } = await supabase.from("ride_requests").select("*").eq("id", booked.id).single();
+    if (data) setBooked(data as Booked);
+  }
+
   const bookedPins: MapPin[] = [];
   if (booked) {
     if (booked.pickup_lat != null && booked.pickup_lng != null) bookedPins.push({ id: "pickup", pos: { lat: booked.pickup_lat, lng: booked.pickup_lng }, kind: "pickup" });
@@ -199,7 +219,7 @@ function BookPage() {
   }
   const both = !!pickup && !!drop;
   const searching = booked && SEARCHING_STATUSES.includes(booked.status);
-  const cta = fare != null ? `Find Riders — ${pkr(fare)}` : "Find Riders";
+  const cta = "Find Riders";
 
   return (
     <div className="rider-booking bg-background">
@@ -227,7 +247,7 @@ function BookPage() {
           <div className="rider-booking-form">
             <section aria-live="polite" data-snap="full" className="rider-ride-sheet bg-card shadow-card">
               <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-border" />
-              {searching ? (
+              {searching && booked.negotiated ? <RiderDriverOffers rideId={booked.id} pickup={booked.pickup} destination={booked.destination} proposedFare={booked.proposed_fare ?? booked.fare} minimum={minimum} onChanged={() => void refreshBooked()} /> : searching ? (
                 <div className="text-center">
                   <div className="relative mx-auto my-3 grid h-16 w-16 place-items-center"><span className="search-ring" /><span className="relative grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"><CarFront /></span></div>
                   <h2 className="font-sans text-lg font-bold">Finding your Pink Wheel driver…</h2>
@@ -239,45 +259,44 @@ function BookPage() {
                 <div className="text-center"><h2 className="font-sans text-lg font-bold">No driver accepted this time</h2><Button className="mt-3" onClick={() => setBooked(null)}>Search again</Button></div>
               ) : (
                 <div className="animate-fade-in">
-                  <h2 className="font-sans text-lg font-bold">{booked.status === "completed" ? "Ride completed" : ["ride_started", "in_progress"].includes(booked.status) ? "Your ride is underway" : booked.status === "arrived" ? "Your driver has arrived" : booked.status === "driver_assigned" ? "Driver assigned · awaiting acceptance" : "Your driver is on the way"}</h2>
+                  <div className="flex items-center justify-between gap-2"><h2 className="font-sans text-2xl font-semibold">{booked.status === "completed" ? "Ride completed" : ["ride_started", "in_progress"].includes(booked.status) ? "Your ride is underway" : booked.status === "arrived" ? "Your driver has arrived" : booked.status === "driver_assigned" ? "Awaiting driver" : "Driver on the way"}</h2>{assignedDetails.data?.eta != null && <span className="flex shrink-0 items-center gap-1 rounded-full bg-accent px-3 py-2 text-sm font-semibold text-primary"><Clock className="size-4" />{assignedDetails.data.eta} min</span>}</div>
+                  <p className="my-3 border-b border-primary/20 pb-3 text-sm text-muted-foreground">Pickup at {booked.pickup}</p>
                   <div className="mt-1"><StatusPill status={booked.status} /></div>
                   {booked.driver_name && <div className="mt-3 flex items-center gap-3 text-sm">
-                    {assignedDetails.data?.photo ? <img src={assignedDetails.data.photo} alt="Your driver" className="h-10 w-10 rounded-full object-cover" /> : <span className="grid h-10 w-10 place-items-center rounded-full bg-accent"><User className="h-5 w-5 text-primary" /></span>}
+                    {assignedDetails.data?.photo ? <img src={assignedDetails.data.photo} alt="Your driver" className="size-16 rounded-full object-cover" /> : <span className="grid size-16 shrink-0 place-items-center rounded-full bg-accent"><User className="h-7 w-7 text-primary" /></span>}
                     <div className="min-w-0 flex-1"><p className="font-semibold">{booked.driver_name} · Verified</p><p className="text-xs text-muted-foreground">{booked.driver_vehicle} · {booked.driver_plate}</p><p className="text-xs text-muted-foreground">{booked.driver_rating != null ? `${booked.driver_rating} ★` : "Not rated yet"}{assignedDetails.data?.eta != null && ["accepted", "driver_arriving"].includes(booked.status) ? ` · about ${assignedDetails.data.eta} min to pickup` : ""}</p></div>
-                    {booked.driver_phone && <><Button size="icon" variant="outline" asChild><a aria-label="Call driver" href={`tel:${booked.driver_phone}`}><Phone /></a></Button><Button size="icon" variant="outline" asChild><a aria-label="Message driver" href={`sms:${booked.driver_phone}`}><MessageCircle /></a></Button></>}
                   </div>}
+                  {booked.driver_phone && <div className="mt-4 grid grid-cols-2 gap-2"><Button variant="secondary" size="lg" className="rounded-2xl" asChild><a aria-label="Call driver" href={`tel:${booked.driver_phone}`}><Phone /> Call</a></Button><Button variant="secondary" size="lg" className="rounded-2xl" asChild><a aria-label="Message driver" href={`sms:${booked.driver_phone}`}><MessageCircle /> Message</a></Button></div>}
                 </div>
               )}
-              <dl className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-muted p-3 text-xs">
+              {!searching && <><div className="mt-4 flex items-center justify-between rounded-2xl bg-accent px-4 py-3"><strong>Trip PIN</strong><span className="text-2xl font-semibold tracking-[0.3em]">{booked.trip_pin}</span></div><p className="mt-2 text-xs text-muted-foreground">Share only after checking the car and driver.</p></>}
+              {!searching && <dl className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-primary/20 p-3 text-xs">
                 <div><dt className="text-muted-foreground">Pickup</dt><dd className="line-clamp-2 font-medium">{booked.pickup}</dd></div>
                 <div><dt className="text-muted-foreground">Drop-off</dt><dd className="line-clamp-2 font-medium">{booked.destination}</dd></div>
                 <div><dt className="text-muted-foreground">{VEHICLES.find((v) => v.id === booked.vehicle)?.label} · cash</dt><dd className="font-semibold">{pkr(booked.fare)}</dd></div>
-                <div><dt className="text-muted-foreground">Trip PIN</dt><dd className="font-display text-lg tracking-[0.3em]">{booked.trip_pin}</dd></div>
-              </dl>
+              </dl>}
               <div className="mt-4 grid gap-2">
-                <Button variant="hero" size="lg" asChild><Link to="/rider">Track my ride</Link></Button>
-                {searching && <Button variant="ghost" className="text-destructive" disabled={cancelling} onClick={cancelBooking}>{cancelling ? "Cancelling…" : "Cancel request"}</Button>}
+                {!searching && <SafetyActions rideId={booked.id} shareText={`My Pink Wheel ride ${booked.booking_code}: ${booked.pickup} → ${booked.destination}`} />}
+                {!TERMINAL_RIDE_STATUSES.includes(booked.status) && !["ride_started", "in_progress"].includes(booked.status) && <Button variant="ghost" className="text-primary" disabled={cancelling} onClick={cancelBooking}>{cancelling ? "Cancelling…" : searching ? "Cancel request" : "Cancel ride"}</Button>}
               </div>
             </section>
           </div>
         ) : (
         <form onSubmit={submit} className="rider-booking-form">
-          <section aria-label="Your route" className={cn("rider-addresses bg-card shadow-card", both && "py-2")}>
+          <section aria-label="Choose your ride" data-snap={snap} className="rider-ride-sheet bg-card shadow-card">
+            <button type="button" aria-label="Resize ride sheet" onClick={() => setSnap((s) => s === "collapsed" ? "half" : s === "half" ? "full" : "collapsed")} onTouchStart={(e) => { sheetTouch.current = e.touches[0]?.clientY ?? null; }} onTouchEnd={(e) => { const end = e.changedTouches[0]?.clientY; if (end != null && sheetTouch.current != null && Math.abs(end - sheetTouch.current) > 30) setSnap(end < sheetTouch.current ? "full" : "half"); sheetTouch.current = null; }} className="mx-auto mb-2 flex min-h-8 w-full items-center justify-center"><span className="h-1 w-10 rounded-full bg-primary/25" /></button>
+          <section aria-label="Your route" className="mb-3">
             <div className={cn("space-y-2", both && "space-y-1")}>
               <PlaceInput value={pickup} onChange={setPickup} placeholder="Current location" allowGps dot="pickup" />
               <PlaceInput value={drop} onChange={(p) => { setDrop(p); if (p) setSnap("half"); }} placeholder="Where are you going?" near={pickup ?? undefined} dot="dropoff" />
             </div>
           </section>
           {(routing || info) && (
-            <div className="route-chip animate-fade-in flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-xs font-semibold text-background shadow-card" role="status">
+            <div className="mb-2 flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground" role="status">
               {routing ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Finding route…</> : info ? <><Clock className="h-3.5 w-3.5" /> {info.distanceKm} km • {info.durationMin} min</> : null}
             </div>
           )}
-          <section aria-label="Choose your ride" data-snap={snap} className="rider-ride-sheet bg-card shadow-card">
-            <button type="button" aria-label="Resize ride sheet" onClick={() => setSnap((s) => s === "collapsed" ? "half" : s === "half" ? "full" : "collapsed")} className="mx-auto mb-2 flex w-full flex-col items-center gap-1 py-1">
-              <span className="h-1 w-10 rounded-full bg-border" />
-            </button>
-            <div className="mb-2 flex items-center justify-between gap-3">
+            <div className="sr-only mb-2 flex items-center justify-between gap-3">
               <div><h1 className="font-sans text-lg font-bold">Choose your ride</h1><p className="text-xs text-muted-foreground">{both ? `${dots.length} verified driver${dots.length === 1 ? "" : "s"} nearby` : `Where to, ${(name || "rider").split(" ")[0]}?`}</p></div>
               <ChevronUp className={cn("h-4 w-4 text-muted-foreground transition-transform", snap === "full" && "rotate-180")} />
             </div>
@@ -287,7 +306,7 @@ function BookPage() {
                 const near = dots.filter((d) => (d.vehicle ?? "car") === v.id).length;
                 return (
                   <button type="button" key={v.id} aria-pressed={vehicle === v.id} onClick={() => setVehicle(v.id)} className="ride-card">
-                    <img src={vehicleImages[v.id]} alt="" width={816} height={816} loading="lazy" className="mx-auto h-14 w-20 object-contain" />
+                    <img src={vehicleImages[v.id]} alt="" width={816} height={816} className="mx-auto h-14 w-20 object-contain" />
                     <span className="mt-1 flex items-center justify-between text-sm font-bold">{v.label}<span className="flex items-center gap-0.5 text-[11px] font-medium text-muted-foreground"><Users className="h-3 w-3" />{v.id === "car" ? "4" : "1"}</span></span>
                     <span className="block text-[11px] text-muted-foreground">{v.id === "car" ? "Comfortable" : v.id === "scooty" ? "Quick & affordable" : "Fast city ride"}</span>
                     <span className="mt-1 block text-[11px] text-muted-foreground">{near ? `${near} nearby` : "Checking nearby"}</span>
@@ -303,6 +322,15 @@ function BookPage() {
                 <span className="mt-1 block text-sm font-bold text-primary">See seats →</span>
               </Link>
             </div>
+            {fare != null && <div className="mt-3 space-y-2">
+              <p className="text-center text-sm text-muted-foreground">Recommended fare {pkr(fare)}</p>
+              <div className="flex items-center justify-center gap-4">
+                <Button type="button" size="icon" variant="secondary" aria-label="Decrease offer" className="size-11 rounded-full" disabled={proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(Math.max(minimum, (proposal ?? fare) - 10)))}><Minus /></Button>
+                <label className="sr-only" htmlFor="rider-offer">Your offer in Rs</label><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 w-36 border-0 bg-transparent text-center text-2xl font-semibold" />
+                <Button type="button" size="icon" variant="secondary" aria-label="Increase offer" className="size-11 rounded-full" onClick={() => setOfferedFare(String((proposal ?? fare) + 10))}><Plus /></Button>
+              </div>
+              <div className="flex items-center gap-3 rounded-2xl border border-primary/25 px-4 py-3"><Wallet className="size-5 text-primary" /><span>Cash</span></div>
+            </div>}
             <div className="rider-booking-action mt-2">
               <Button type="submit" size="lg" className="w-full rounded-2xl" disabled={busy || !ready}>{busy ? <><Loader2 className="animate-spin" /> Confirming…</> : cta}</Button>
               {!ready && !busy && <details className="mt-2 text-xs text-muted-foreground"><summary className="cursor-pointer font-medium text-primary">{routing ? "Finding your route…" : `Complete ${missing.length} required ${missing.length === 1 ? "detail" : "details"}`}</summary><ul className="mt-2 list-disc space-y-1 pl-4">{missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}

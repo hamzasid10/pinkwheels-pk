@@ -207,6 +207,14 @@ html.dark {
 .ride-card { scroll-snap-align: start; flex: 0 0 138px; border-radius: 20px; border: 2px solid transparent; background: var(--muted); padding: 10px; text-align: left; transition: transform .2s, border-color .2s, background .2s, box-shadow .2s; }
 .ride-card[aria-pressed="true"] { border-color: var(--primary); background: var(--card); box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary) 60%, transparent); transform: translateY(-2px); }
 .ride-card-pool { background: linear-gradient(140deg, var(--secondary), var(--blush)); }
+.rider-booking .rider-ride-sheet { padding: 8px 16px max(20px, env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; }
+.rider-booking .rider-ride-sheet[data-snap="half"] { max-height: 72dvh; }
+.rider-booking .rider-ride-sheet[data-snap="full"] { max-height: calc(100dvh - var(--safe-area-top) - 100px); }
+.rider-booking input { font-size: 16px; border-color: color-mix(in oklab, var(--primary) 25%, transparent); border-radius: 9999px; }
+.rider-booking .ride-card { flex-basis: 124px; background: var(--secondary); border-radius: 22px; }
+.rider-booking .ride-card[aria-pressed="true"] { background: var(--card); border-color: var(--primary); }
+.rider-booking .ride-card-pool { background: linear-gradient(140deg, var(--secondary), var(--blush)); }
+.rider-booking .rider-booking-action > button { border-radius: 9999px; min-height: 48px; }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fade-in-soft { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @utility animate-fade-in { animation: fade-in-soft .25s ease-out; }
@@ -220,6 +228,8 @@ html.dark {
   .rider-ride-sheet[data-snap="full"] { max-height: calc(100dvh - var(--safe-area-top) - 300px); }
   .rider-ride-sheet[data-snap="half"] { max-height: calc(100dvh - var(--safe-area-top) - 300px); }
   .map-controls { top: auto; bottom: 32px; }
+  .rider-booking .rider-ride-sheet { border-radius: 28px; }
+  .rider-booking .rider-ride-sheet[data-snap="half"], .rider-booking .rider-ride-sheet[data-snap="full"] { max-height: calc(100dvh - var(--safe-area-top) - 120px); }
 }
 
 /* Public homepage hero */

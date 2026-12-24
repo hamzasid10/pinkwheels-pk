@@ -580,32 +580,41 @@ export type Database = {
       }
       ride_offers: {
         Row: {
+          counter_fare: number | null
           driver_id: string
           expires_at: string
           id: string
+          negotiation_state: string
           offered_at: string
           pickup_distance_km: number
+          quote_fare: number | null
           responded_at: string | null
           ride_request_id: string
           status: string
         }
         ComputedFields: never
         Insert: {
+          counter_fare?: number | null
           driver_id: string
           expires_at?: string
           id?: string
+          negotiation_state?: string
           offered_at?: string
           pickup_distance_km: number
+          quote_fare?: number | null
           responded_at?: string | null
           ride_request_id: string
           status?: string
         }
         Update: {
+          counter_fare?: number | null
           driver_id?: string
           expires_at?: string
           id?: string
+          negotiation_state?: string
           offered_at?: string
           pickup_distance_km?: number
+          quote_fare?: number | null
           responded_at?: string | null
           ride_request_id?: string
           status?: string
@@ -647,10 +656,12 @@ export type Database = {
           emergency_contact: string
           fare: number
           id: string
+          negotiated: boolean
           pickup: string
           pickup_lat: number | null
           pickup_lng: number | null
           pickup_place_id: string | null
+          proposed_fare: number | null
           ride_date: string
           ride_time: string
           rider_id: string
@@ -682,10 +693,12 @@ export type Database = {
           emergency_contact: string
           fare: number
           id?: string
+          negotiated?: boolean
           pickup: string
           pickup_lat?: number | null
           pickup_lng?: number | null
           pickup_place_id?: string | null
+          proposed_fare?: number | null
           ride_date: string
           ride_time: string
           rider_id: string
@@ -716,10 +729,12 @@ export type Database = {
           emergency_contact?: string
           fare?: number
           id?: string
+          negotiated?: boolean
           pickup?: string
           pickup_lat?: number | null
           pickup_lng?: number | null
           pickup_place_id?: string | null
+          proposed_fare?: number | null
           ride_date?: string
           ride_time?: string
           rider_id?: string
@@ -849,9 +864,32 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assign_quoted_ride_internal: {
+        Args: { _fare: number; _offer: string }
+        Returns: string
+      }
       can_share_location: { Args: { _user: string }; Returns: boolean }
       dispatch_ride_internal: { Args: { _ride: string }; Returns: number }
       dispatch_tick: { Args: { _ride?: string }; Returns: undefined }
+      driver_negotiation_offers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          counter_fare: number
+          destination: string
+          distance_km: number
+          duration_min: number
+          expires_at: string
+          fare: number
+          id: string
+          negotiated: boolean
+          negotiation_state: string
+          pickup: string
+          pickup_distance_km: number
+          quote_fare: number
+          ride_request_id: string
+          vehicle: Database["public"]["Enums"]["vehicle_kind"]
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -886,6 +924,10 @@ export type Database = {
           vehicle: Database["public"]["Enums"]["vehicle_kind"]
         }[]
       }
+      negotiate_ride_offer: {
+        Args: { _action: string; _fare?: number; _offer: string }
+        Returns: string
+      }
       respond_ride_offer: {
         Args: { _accept: boolean; _offer: string }
         Returns: string
@@ -893,6 +935,21 @@ export type Database = {
       rider_can_track: {
         Args: { _driver: string; _rider: string }
         Returns: boolean
+      }
+      rider_driver_quotes: {
+        Args: { _ride: string }
+        Returns: {
+          counter_fare: number
+          driver_id: string
+          driver_name: string
+          driver_rating: number
+          expires_at: string
+          id: string
+          negotiation_state: string
+          pickup_distance_km: number
+          quote_fare: number
+          vehicle_name: string
+        }[]
       }
       start_assigned_ride: {
         Args: { _pin: string; _ride: string }

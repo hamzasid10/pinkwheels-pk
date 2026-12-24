@@ -88,6 +88,7 @@ function RiderDashboard() {
                 <StatusPill status={upcoming.status as RideStatus} />
               </div>
               <StatusTrack status={upcoming.status as RideStatus} />
+              {upcoming.negotiated && ["requested", "searching", "offered"].includes(upcoming.status) && <Button className="w-full" asChild><Link to="/book">Review driver offers</Link></Button>}
               <RideMap ride={upcoming} />
               <div className="grid gap-3 text-sm sm:grid-cols-4">
                 <div><p className="text-muted-foreground">When</p><p className="font-medium">{upcoming.ride_date} · {upcoming.ride_time.slice(0, 5)}</p></div>
