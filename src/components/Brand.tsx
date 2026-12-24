@@ -30,7 +30,7 @@ export function BrandSplash() {
   return (
     <div role="status" aria-label="Loading Pink Wheel" className="grid min-h-screen place-items-center bg-gradient-blush">
       <div className="flex flex-col items-center gap-5">
-        <img src={fullLogo.url} alt="Pink Wheel — Women Moving Women" width={512} height={512} className="aspect-square w-52 max-w-full object-contain" />
+        <OpenWheelLogo className="flex-col gap-6 font-serif text-4xl font-semibold text-foreground" markClassName="size-24" />
         <span className="h-5 w-5 rounded-full border-2 border-primary/20 border-t-primary motion-safe:animate-spin" />
       </div>
     </div>
