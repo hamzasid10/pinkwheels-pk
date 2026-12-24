@@ -182,7 +182,7 @@ export function LandingSections({ footerLogo }: { footerLogo: React.ReactNode })
           <div>{footerLogo}</div>
           <div className="text-sm">
             <p className="font-semibold">Contact</p>
-            <p className="mt-2 flex items-center gap-2 text-muted-foreground"><Mail className="h-4 w-4" /> Hamza.icaruss@gmail.com</p>
+            <p className="mt-2 flex items-center gap-2 text-muted-foreground"><Mail className="h-4 w-4" /> support@pinkwheelpk.com</p>
             <p className="mt-1 flex items-center gap-2 text-muted-foreground"><Phone className="h-4 w-4" /> +92 340 6289894</p>
           </div>
           <div className="text-sm">

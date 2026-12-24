@@ -2,7 +2,7 @@
 export const SITE = {
   name: "Pink Wheel",
   version: "1.0.0",
-  supportEmail: "Hamza.icaruss@gmail.com",
+  supportEmail: "support@pinkwheelpk.com",
   supportPhone: "+92 340 6289894",
   supportPhoneTel: "+923406289894",
   emergencyNumber: "15",
