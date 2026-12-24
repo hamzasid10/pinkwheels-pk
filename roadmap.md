@@ -32,3 +32,6 @@
 - [x] Simplify booking to destination-first and add quick fare buttons; real address selection, all four adjustments, minimum, clearing destination and mobile/desktop checks passed; 22 tests pass.
 - [x] Verify pickup-first route entry, separate ride selection, centered PKR fare and 64px circular controls at 320/375/393px and desktop with a temporary rider; 22 tests pass.
 - [x] Enforce 20% limits against a server-calculated recommendation snapshot on proposals, counters, quotes and agreed fares; temporary rider/driver API and rider UI checks reject out-of-range values and preserve boundary acceptance, 24 tests pass and review is clean.
+
+- [x] Remove the final s from native iOS launch artwork without changing the logo; center My rides and anchor route-entry navigation at the lower sheet bottom.
+- [ ] Verify the updated launch artwork in TestFlight and booking toolbar on the real signed-in phone; needs a new iOS upload and the owner’s phone/session, without dummy testing.

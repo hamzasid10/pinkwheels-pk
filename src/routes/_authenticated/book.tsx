@@ -238,10 +238,10 @@ function BookPage() {
   const searching = booked && SEARCHING_STATUSES.includes(booked.status);
   const cta = "Find Riders";
   const sheetNavigation = (
-    <nav aria-label="Booking tools" className="mt-3 flex items-center justify-between gap-2 border-t border-primary/15 pt-2">
+    <nav aria-label="Booking tools" className="rider-sheet-navigation mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-t border-primary/15 pt-2">
       <MobileMenu />
-      <Button asChild type="button" variant="ghost" size="sm"><Link to="/rider"><History /> My rides</Link></Button>
-      <Button type="button" variant="ghost" size="sm" onClick={() => setSafety((v) => !v)}><ShieldCheck /> Safety</Button>
+      <Button asChild type="button" variant="ghost" size="sm" className="min-h-11 justify-self-center"><Link to="/rider"><History /> My rides</Link></Button>
+      <Button type="button" variant="ghost" size="sm" className="min-h-11 justify-self-end" onClick={() => setSafety((v) => !v)}><ShieldCheck /> Safety</Button>
     </nav>
   );
 
