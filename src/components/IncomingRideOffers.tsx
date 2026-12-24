@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { dispatchLog, offerSeconds } from "@/lib/ride-dispatch";
 import { pkr } from "@/lib/pink";
 import { driverNegotiationOffers, negotiateOffer } from "@/lib/ride-negotiation.functions";
+import { validOfferFare } from "@/lib/ride-negotiation";
 import { Input } from "@/components/ui/input";
 
 export function IncomingRideOffers({ uid, enabled }: { uid: string | undefined; enabled: boolean }) {
@@ -67,9 +68,9 @@ export function IncomingRideOffers({ uid, enabled }: { uid: string | undefined; 
       {offer.negotiated && <div className="mt-3 space-y-2">
         {offer.negotiation_state === "driver_quoted" && <p className="text-primary">Your quote {pkr(offer.quote_fare)} · waiting for rider</p>}
         {offer.negotiation_state === "rider_countered" && <><p className="font-semibold text-primary">Rider counter: {pkr(offer.counter_fare)}</p><Button disabled={!!busy || negotiation.isPending} onClick={() => negotiation.mutate({ data: { offerId: offer.id, action: "driver_accept_counter", fare: offer.counter_fare } })}>Accept counter</Button></>}
-        <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); negotiation.mutate({ data: { offerId: offer.id, action: "driver_quote", fare: Number(amounts[offer.id] ?? offer.fare) } }); }}>
-          <label className="w-full text-xs" htmlFor={`quote-${offer.id}`}>Your fare in Rs</label><Input id={`quote-${offer.id}`} type="number" inputMode="numeric" min="1" step="1" value={amounts[offer.id] ?? offer.fare} onChange={(e) => setAmounts((a) => ({ ...a, [offer.id]: e.target.value }))} className="min-w-0 flex-1 text-base" />
-          <Button type="submit" disabled={!!busy || negotiation.isPending || !Number.isInteger(Number(amounts[offer.id] ?? offer.fare)) || Number(amounts[offer.id] ?? offer.fare) <= 0}>Send quote</Button>
+        <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (offer.limits && validOfferFare(Number(amounts[offer.id] ?? offer.fare), offer.limits.minimum_fare, offer.limits.maximum_fare)) negotiation.mutate({ data: { offerId: offer.id, action: "driver_quote", fare: Number(amounts[offer.id] ?? offer.fare) } }); }}>
+          <label className="w-full text-xs" htmlFor={`quote-${offer.id}`}>Your fare in Rs · 20% limit {offer.limits ? `${pkr(offer.limits.minimum_fare)}–${pkr(offer.limits.maximum_fare)}` : "Loading"}</label><Input id={`quote-${offer.id}`} type="number" inputMode="numeric" min={offer.limits?.minimum_fare} max={offer.limits?.maximum_fare} step="1" value={amounts[offer.id] ?? offer.fare} onChange={(e) => setAmounts((a) => ({ ...a, [offer.id]: e.target.value }))} className="min-w-0 flex-1 text-base" />
+          <Button type="submit" disabled={!!busy || negotiation.isPending || !offer.limits || !validOfferFare(Number(amounts[offer.id] ?? offer.fare), offer.limits.minimum_fare, offer.limits.maximum_fare)}>Send quote</Button>
         </form>
       </div>}
       <div className="mt-3 flex gap-2">{!offer.negotiated && <Button size="sm" disabled={!!busy || negotiation.isPending} onClick={() => respond(offer.id, true)}>Accept</Button>}<Button size="sm" variant="outline" disabled={!!busy || negotiation.isPending} onClick={() => respond(offer.id, false)}>Decline</Button></div>

@@ -21,7 +21,7 @@ import { dispatchLog, SEARCHING_STATUSES, TERMINAL_RIDE_STATUSES } from "@/lib/r
 import { assignedDriverPhoto } from "@/lib/ride-driver.functions";
 import { RiderDriverOffers } from "@/components/RiderDriverOffers";
 import { Input } from "@/components/ui/input";
-import { adjustOfferFare, validOfferFare } from "@/lib/ride-negotiation";
+import { adjustOfferFare, fareBounds, validOfferFare } from "@/lib/ride-negotiation";
 
 const vehicleImages = { car: rideCar, scooty: rideScooty, bike: rideBike };
 
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_authenticated/book")({
   component: BookPage,
 });
 
-type Booked = { id: string; booking_code: string; pickup: string; destination: string; vehicle: Vehicle; fare: number; negotiated?: boolean; proposed_fare?: number | null; status: RideStatus; trip_pin: string; route_polyline: string | null; pickup_lat: number | null; pickup_lng: number | null; dest_lat: number | null; dest_lng: number | null; driver_id?: string | null; driver_name?: string | null; driver_phone?: string | null; driver_vehicle?: string | null; driver_plate?: string | null; driver_rating?: number | null; driver_photo_url?: string | null };
+type Booked = { id: string; booking_code: string; pickup: string; destination: string; vehicle: Vehicle; fare: number; recommended_fare?: number | null; negotiated?: boolean; proposed_fare?: number | null; status: RideStatus; trip_pin: string; route_polyline: string | null; pickup_lat: number | null; pickup_lng: number | null; dest_lat: number | null; dest_lng: number | null; driver_id?: string | null; driver_name?: string | null; driver_phone?: string | null; driver_vehicle?: string | null; driver_plate?: string | null; driver_rating?: number | null; driver_photo_url?: string | null };
 type RouteInfo = { distanceKm: number; durationMin: number; polyline: string };
 
 function BookPage() {
@@ -168,7 +168,8 @@ function BookPage() {
 
   const fareFor = (v: Vehicle) => info ? routeFare(fares.data?.find((x) => x.vehicle === v), info.distanceKm, info.durationMin) : null;
   const fare = fareFor(vehicle);
-  const minimum = Math.max(1, fares.data?.find((v) => v.vehicle === vehicle)?.min_fare ?? 1);
+  const configuredMinimum = Math.max(1, fares.data?.find((v) => v.vehicle === vehicle)?.min_fare ?? 1);
+  const { minimum, maximum } = fareBounds(fare ?? configuredMinimum, configuredMinimum);
   const proposal = offeredFare === null ? fare : Number(offeredFare);
   useEffect(() => { setOfferedFare(null); }, [vehicle, info?.distanceKm, info?.durationMin]);
   const vLabel = VEHICLES.find((v) => v.id === vehicle)?.label ?? "this vehicle";
@@ -179,7 +180,7 @@ function BookPage() {
   if (pickup && !inServiceArea(pickup)) missing.push("Pickup must be in Lahore, Gujranwala, Islamabad or Rawalpindi");
   if (drop && !inServiceArea(drop)) missing.push("Drop-off must be in Lahore, Gujranwala, Islamabad or Rawalpindi");
   if (info && !fares.isLoading && fare == null) missing.push(`Fare — prices for ${vLabel} haven't been set by Pink Wheel yet`);
-  if (fare != null && (proposal === null || !validOfferFare(proposal, minimum))) missing.push(`Your offer must be a whole rupee amount of at least ${pkr(minimum)}`);
+  if (fare != null && (proposal === null || !validOfferFare(proposal, minimum, maximum))) missing.push(`Your offer must be a whole rupee amount between ${pkr(minimum)} and ${pkr(maximum)} (20% limit)`);
   const ready = missing.length === 0 && !routing && !!info && fare != null && !!me.data && !activeRide.isPending && !activeRide.isError;
 
   async function submit(e: React.FormEvent) {
@@ -188,6 +189,7 @@ function BookPage() {
     if (!inServiceArea(pickup) || !inServiceArea(drop)) return toast.error("We currently serve Lahore, Gujranwala, Islamabad and Rawalpindi only.");
     if (!info) return toast.error("Waiting for the route…");
     if (fare == null) return toast.error("Fares for this vehicle are not set yet.");
+    if (proposal === null || !validOfferFare(proposal, minimum, maximum)) return toast.error(`Your offer must be between ${pkr(minimum)} and ${pkr(maximum)}.`);
     if (!me.data || busy) return;
     setBusy(true);
     const { data, error } = await supabase
@@ -262,7 +264,7 @@ function BookPage() {
           <div className="rider-booking-form">
             <section aria-live="polite" data-snap="full" className="rider-ride-sheet bg-card shadow-card">
               <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-border" />
-              {searching && booked.negotiated ? <RiderDriverOffers rideId={booked.id} pickup={booked.pickup} destination={booked.destination} proposedFare={booked.proposed_fare ?? booked.fare} minimum={minimum} onChanged={() => void refreshBooked()} /> : searching ? (
+              {searching && booked.negotiated ? <RiderDriverOffers rideId={booked.id} pickup={booked.pickup} destination={booked.destination} proposedFare={booked.proposed_fare ?? booked.fare} recommendedFare={booked.recommended_fare ?? booked.fare} minimum={Math.max(1, fares.data?.find((v) => v.vehicle === booked.vehicle)?.min_fare ?? 1)} onChanged={() => void refreshBooked()} /> : searching ? (
                 <div className="text-center">
                   <div className="relative mx-auto my-3 grid h-16 w-16 place-items-center"><span className="search-ring" /><span className="relative grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"><CarFront /></span></div>
                   <h2 className="font-sans text-lg font-bold">Finding your Pink Wheel driver…</h2>
@@ -347,15 +349,16 @@ function BookPage() {
             </div>
             {fare != null && <div className="mt-3 space-y-2">
               <div role="group" aria-label="Fare adjustment" className="grid grid-cols-[64px_minmax(0,1fr)_64px] items-center gap-2 rounded-3xl border border-border bg-secondary px-3 py-4">
-                <Button type="button" size="icon" variant="outline" aria-label="Decrease offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, -10, minimum)))}><Minus /></Button>
+                <Button type="button" size="icon" variant="outline" aria-label="Decrease offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={proposal === null || proposal <= minimum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, -10, minimum, maximum)))}><Minus /></Button>
                 <div className="min-w-0 text-center">
                   <label className="sr-only" htmlFor="rider-offer">Your offer in PKR</label>
-                  <div className="flex items-center justify-center"><span className="text-xl font-semibold">PKR</span><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 min-w-0 w-24 border-0 bg-transparent px-1 text-center text-2xl font-semibold shadow-none" /></div>
+                  <div className="flex items-center justify-center"><span className="text-xl font-semibold">PKR</span><Input id="rider-offer" type="number" inputMode="numeric" step="1" min={minimum} max={maximum} value={offeredFare ?? fare} onChange={(e) => setOfferedFare(e.target.value)} className="h-12 min-w-0 w-24 border-0 bg-transparent px-1 text-center text-2xl font-semibold shadow-none" /></div>
                   <p className="text-xs text-muted-foreground">{proposal === fare ? "Recommended fare" : "Your offer"}</p>
                   {proposal !== fare && <p className="mt-1 text-xs text-muted-foreground">Recommended · PKR {fare}</p>}
                 </div>
-                <Button type="button" size="icon" variant="outline" aria-label="Increase offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, 10, minimum)))}><Plus /></Button>
+                <Button type="button" size="icon" variant="outline" aria-label="Increase offer" className="size-16 rounded-full border-0 bg-card [&_svg]:size-7" disabled={proposal === null || proposal >= maximum} onClick={() => setOfferedFare(String(adjustOfferFare(proposal ?? fare, fare, 10, minimum, maximum)))}><Plus /></Button>
               </div>
+              <p className="text-center text-xs text-muted-foreground">20% limit · PKR {minimum}–{maximum}</p>
               <div className="flex items-center gap-3 rounded-2xl border border-primary/25 px-4 py-3"><Wallet className="size-5 text-primary" /><span>Cash</span></div>
             </div>}
             <div className="rider-booking-action mt-2">

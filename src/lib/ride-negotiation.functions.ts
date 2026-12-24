@@ -16,7 +16,9 @@ export const driverNegotiationOffers = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase.rpc("driver_negotiation_offers");
     if (error) throw new Error("Incoming offers couldn't load. Please try again.");
-    return data ?? [];
+    const { data: limits, error: limitsError } = await context.supabase.rpc("driver_offer_fare_limits");
+    if (limitsError) throw new Error("Fare limits couldn't load. Please try again.");
+    return (data ?? []).map((offer) => ({ ...offer, limits: limits?.find((limit) => limit.offer_id === offer.id) ?? null }));
   });
 
 export const negotiateOffer = createServerFn({ method: "POST" })

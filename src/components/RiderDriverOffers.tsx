@@ -6,14 +6,15 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { riderQuotes, negotiateOffer } from "@/lib/ride-negotiation.functions";
-import { canAcceptQuote, validOfferFare } from "@/lib/ride-negotiation";
+import { canAcceptQuote, fareBounds, validOfferFare } from "@/lib/ride-negotiation";
 import { offerSeconds } from "@/lib/ride-dispatch";
 import { pkr } from "@/lib/pink";
 import { supabase } from "@/integrations/supabase/client";
 
-export function RiderDriverOffers({ rideId, pickup, destination, proposedFare, minimum, onChanged }: {
-  rideId: string; pickup: string; destination: string; proposedFare: number; minimum: number; onChanged: () => void;
+export function RiderDriverOffers({ rideId, pickup, destination, proposedFare, recommendedFare, minimum, onChanged }: {
+  rideId: string; pickup: string; destination: string; proposedFare: number; recommendedFare: number; minimum: number; onChanged: () => void;
 }) {
+  const bounds = fareBounds(recommendedFare, minimum);
   const read = useServerFn(riderQuotes);
   const act = useServerFn(negotiateOffer);
   const qc = useQueryClient();
@@ -53,10 +54,10 @@ export function RiderDriverOffers({ rideId, pickup, destination, proposedFare, m
         <Button variant="secondary" className="rounded-full" disabled={mutation.isPending} onClick={() => { setEditing(q.id); setAmount(String(proposedFare)); }}>Counter</Button>
         <Button className="rounded-full" disabled={mutation.isPending || !canAcceptQuote(q.negotiation_state, q.expires_at, now)} onClick={() => mutation.mutate({ data: { offerId: q.id, action: "rider_accept", fare: q.quote_fare } })}>Accept</Button>
       </div>}
-      {editing === q.id && <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (validOfferFare(Number(amount), minimum)) mutation.mutate({ data: { offerId: q.id, action: "rider_counter", fare: Number(amount) } }); }}>
-        <label className="w-full text-xs text-muted-foreground" htmlFor={`counter-${q.id}`}>Your counter in Rs · minimum {pkr(minimum)}</label>
-        <Input id={`counter-${q.id}`} type="number" inputMode="numeric" min={Math.max(1, minimum)} step="1" value={amount} onChange={(e) => setAmount(e.target.value)} className="min-w-0 flex-1 text-base" />
-        <Button type="submit" disabled={mutation.isPending || !validOfferFare(Number(amount), minimum)}>Send counter</Button>
+      {editing === q.id && <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (validOfferFare(Number(amount), bounds.minimum, bounds.maximum)) mutation.mutate({ data: { offerId: q.id, action: "rider_counter", fare: Number(amount) } }); }}>
+        <label className="w-full text-xs text-muted-foreground" htmlFor={`counter-${q.id}`}>Your counter in Rs · 20% limit {pkr(bounds.minimum)}–{pkr(bounds.maximum)}</label>
+        <Input id={`counter-${q.id}`} type="number" inputMode="numeric" min={bounds.minimum} max={bounds.maximum} step="1" value={amount} onChange={(e) => setAmount(e.target.value)} className="min-w-0 flex-1 text-base" />
+        <Button type="submit" disabled={mutation.isPending || !validOfferFare(Number(amount), bounds.minimum, bounds.maximum)}>Send counter</Button>
       </form>}
     </article>)}
   </section>;

@@ -662,6 +662,7 @@ export type Database = {
           pickup_lng: number | null
           pickup_place_id: string | null
           proposed_fare: number | null
+          recommended_fare: number | null
           ride_date: string
           ride_time: string
           rider_id: string
@@ -699,6 +700,7 @@ export type Database = {
           pickup_lng?: number | null
           pickup_place_id?: string | null
           proposed_fare?: number | null
+          recommended_fare?: number | null
           ride_date: string
           ride_time: string
           rider_id: string
@@ -735,6 +737,7 @@ export type Database = {
           pickup_lng?: number | null
           pickup_place_id?: string | null
           proposed_fare?: number | null
+          recommended_fare?: number | null
           ride_date?: string
           ride_time?: string
           rider_id?: string
@@ -890,6 +893,15 @@ export type Database = {
           vehicle: Database["public"]["Enums"]["vehicle_kind"]
         }[]
       }
+      driver_offer_fare_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          maximum_fare: number
+          minimum_fare: number
+          offer_id: string
+          recommended_fare: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -927,6 +939,11 @@ export type Database = {
       negotiate_ride_offer: {
         Args: { _action: string; _fare?: number; _offer: string }
         Returns: string
+      }
+      negotiation_fare_max: { Args: { _recommended: number }; Returns: number }
+      negotiation_fare_min: {
+        Args: { _minimum: number; _recommended: number }
+        Returns: number
       }
       respond_ride_offer: {
         Args: { _accept: boolean; _offer: string }

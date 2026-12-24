@@ -127,6 +127,20 @@
       "when": 1798127912896,
       "tag": "0017_settings_read_requires_approved_driver",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798136160918,
+      "tag": "0018_negotiation_twenty_percent_bounds",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798136231482,
+      "tag": "0019_allow_terminal_offer_cleanup_with_fare_limits",
+      "breakpoints": true
     }
   ]
 }
