@@ -15,3 +15,6 @@
 - [x] Add iPhone safe-area spacing to shared page headers and the booking map layout.
 - [x] Verify the header with a simulated iPhone inset and normal browser spacing.- [x] Redesign only the mobile authentication screens with the approved open-wheel logo and Lahore artwork, preserving all auth logic.
 - [x] Verify sign-in, signup, password visibility, recovery navigation, keyboard-friendly fields and dark mode on phone-sized screens.
+- [x] Redesign the public homepage as a photographic hero carousel (4 slides, Get the App, menu), keeping the installed app home screen unchanged.
+- [x] Verify carousel timing, pause, swipe, buttons, install dialog and installed-app separation on phone and desktop.
+- [ ] Confirm the real install prompt on an Android phone and the home-screen app on a real iPhone after publishing; needs physical devices.

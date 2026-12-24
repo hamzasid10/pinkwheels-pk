@@ -106,6 +106,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children:
           'try{var t=localStorage.getItem("pw-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}',
       },
+      {
+        // Mark the installed app before first paint (so it never flashes the public website)
+        // and keep the browser's install prompt for the "Get the App" button.
+        children:
+          'try{var n=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();if(n||navigator.standalone===true||["standalone","fullscreen","minimal-ui"].some(function(m){return matchMedia("(display-mode: "+m+")").matches}))document.documentElement.classList.add("pw-app");window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwInstall=e})}catch(e){}',
+      },
     ],
   }),
   shellComponent: RootShell,
