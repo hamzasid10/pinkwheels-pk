@@ -8,6 +8,7 @@ import hero from "@/assets/hero.jpg";
 import { Logo } from "@/components/Brand";
 import { InfoFooter } from "@/components/InfoPage";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const steps = [
@@ -56,58 +57,23 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
   );
 }
 
-/** The home screen shown inside the installed Pink Wheel app; the public website uses PublicLanding. */
-export function AppLanding() {
+/** The verified-driver photograph from the original home screen. */
+export function DriverPhoto({ className }: { className?: string }) {
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-          <div className="flex min-w-0 items-center gap-1"><MobileMenu className="-ml-2" /><Logo /></div>
-          <nav className="hidden gap-6 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#how">How it works</a>
-            <a href="#safety">Safety</a>
-            <a href="#drive">Drive</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-          <Button size="sm" variant="outline" asChild>
-            <Link to="/auth">Sign in</Link>
-          </Button>
-        </div>
-      </header>
+    <div className={cn("relative", className)}>
+      <img src={hero} alt="A woman driver smiling with a woman passenger" width={1280} height={1024} className="aspect-[5/4] w-full rounded-[2rem] object-cover shadow-card" />
+      <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-card">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-success/15 text-success"><BadgeCheck className="h-5 w-5" /></span>
+        <div className="text-sm"><p className="font-semibold">Verified driver</p><p className="text-muted-foreground">Trip PIN 4 2 1 8</p></div>
+      </div>
+    </div>
+  );
+}
 
-      {/* Hero */}
-      <section className="bg-gradient-blush">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:grid-cols-2 md:pt-16">
-          <div>
-            <Logo variant="full" className="w-fit" />
-            <h1 className="mt-5 text-5xl font-semibold leading-[1.02] sm:text-6xl">
-              Safe Rides.<br />By Women.<br /><em className="text-primary">For Women.</em>
-            </h1>
-            <p className="mt-5 max-w-md text-lg text-muted-foreground">
-              Pink Wheel connects women riders with verified women drivers for safer and more comfortable everyday travel.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button variant="hero" size="lg" asChild>
-                <Link to="/book">Book Your Ride</Link>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/auth" search={{ role: "driver" }}>Drive With Pink Wheel</Link>
-              </Button>
-            </div>
-            <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-              <ShieldCheck className="h-4 w-4 text-primary" /> A safer ride platform created exclusively for women.
-            </p>
-          </div>
-          <div className="relative">
-            <img src={hero} alt="A woman driver smiling with a woman passenger" width={1280} height={1024} className="aspect-[5/4] w-full rounded-[2rem] object-cover shadow-card" />
-            <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-card">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-success/15 text-success"><BadgeCheck className="h-5 w-5" /></span>
-              <div className="text-sm"><p className="font-semibold">Verified driver</p><p className="text-muted-foreground">Trip PIN 4 2 1 8</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+/** Everything below the top of the original home screen: ride choices, how it works, safety, vehicles, driving, FAQ and footer. */
+export function LandingSections({ footerLogo }: { footerLogo: React.ReactNode }) {
+  return (
+    <>
       <section className="mx-auto max-w-6xl px-5 py-14">
         <h2 className="text-3xl font-semibold sm:text-4xl">Going Your Way? Share the Ride.</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">Offer your empty seat or find a verified woman already travelling in your direction. Save money, share the journey, and travel safely with Pink Wheel.</p>
@@ -213,9 +179,7 @@ export function AppLanding() {
 
       <footer id="contact" className="border-t bg-secondary/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:grid-cols-3">
-          <div>
-            <Logo variant="full" className="w-fit" />
-          </div>
+          <div>{footerLogo}</div>
           <div className="text-sm">
             <p className="font-semibold">Contact</p>
             <p className="mt-2 flex items-center gap-2 text-muted-foreground"><Mail className="h-4 w-4" /> Hamza.icaruss@gmail.com</p>
@@ -229,6 +193,57 @@ export function AppLanding() {
         <InfoFooter />
         <div className="pb-8" />
       </footer>
+    </>
+  );
+}
+
+/** The home screen shown inside the installed Pink Wheel app; the public website uses PublicLanding. */
+export function AppLanding() {
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+          <div className="flex min-w-0 items-center gap-1"><MobileMenu className="-ml-2" /><Logo /></div>
+          <nav className="hidden gap-6 text-sm font-medium text-muted-foreground md:flex">
+            <a href="#how">How it works</a>
+            <a href="#safety">Safety</a>
+            <a href="#drive">Drive</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <Button size="sm" variant="outline" asChild>
+            <Link to="/auth">Sign in</Link>
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-gradient-blush">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:grid-cols-2 md:pt-16">
+          <div>
+            <Logo variant="full" className="w-fit" />
+            <h1 className="mt-5 text-5xl font-semibold leading-[1.02] sm:text-6xl">
+              Safe Rides.<br />By Women.<br /><em className="text-primary">For Women.</em>
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-muted-foreground">
+              Pink Wheel connects women riders with verified women drivers for safer and more comfortable everyday travel.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button variant="hero" size="lg" asChild>
+                <Link to="/book">Book Your Ride</Link>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/auth" search={{ role: "driver" }}>Drive With Pink Wheel</Link>
+              </Button>
+            </div>
+            <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+              <ShieldCheck className="h-4 w-4 text-primary" /> A safer ride platform created exclusively for women.
+            </p>
+          </div>
+          <DriverPhoto />
+        </div>
+      </section>
+
+      <LandingSections footerLogo={<Logo variant="full" className="w-fit" />} />
     </div>
   );
 }
