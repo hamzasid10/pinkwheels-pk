@@ -465,7 +465,14 @@ export function createFixture() {
       if (lookup(t, b["id"])) return fakeError(409);
       r = seedRide({ ...b, status: "offered", recommended_fare: 750, driver_id: null });
       rows("ride_offers").push(
-        seedOffer(b["id"] === ids.ride ? ids.offer : ids.cancelOffer, String(b["id"])),
+        seedOffer(
+          b["id"] === ids.ride
+            ? ids.offer
+            : b["id"] === ids.cancelRide
+              ? ids.cancelOffer
+              : crypto.randomUUID(),
+          String(b["id"]),
+        ),
       );
     } else if (t === "drivers") {
       if (b["user_id"] !== user || ownDriver(user)) return fakeError(403);
@@ -549,21 +556,33 @@ export function createFixture() {
     if (u.pathname.endsWith(":autocomplete"))
       return response({
         suggestions: [
-          { placePrediction: { placeId: "fixture-place", text: { text: "Fixture place" } } },
+          { placePrediction: { placeId: "fixture-place", text: { text: "Fixture pickup" } } },
+          { placePrediction: { placeId: "fixture-dropoff", text: { text: "Fixture drop-off" } } },
         ],
       });
-    if (u.pathname.includes("/places/v1/places/"))
+    if (u.pathname.includes("/places/v1/places/")) {
+      const id = u.pathname.split("/").at(-1);
+      if (id !== "fixture-place" && id !== "fixture-dropoff") return fakeError(404);
+      const p = id === "fixture-place" ? pickup : dropoff;
       return response({
-        id: "fixture-place",
-        displayName: { text: "Fixture place" },
+        id,
+        displayName: { text: id === "fixture-place" ? "Fixture pickup" : "Fixture drop-off" },
         formattedAddress: "Fixture Lahore",
-        location: { latitude: pickup.lat, longitude: pickup.lng },
+        location: { latitude: p.lat, longitude: p.lng },
       });
-    if (u.pathname.endsWith("/geocode/json"))
+    }
+    if (u.pathname.endsWith("/geocode/json")) {
+      const destination = u.searchParams.get("latlng") === `${dropoff.lat},${dropoff.lng}`;
       return response({
         status: "OK",
-        results: [{ formatted_address: "Fixture address", place_id: "fixture-place" }],
+        results: [
+          {
+            formatted_address: destination ? "Fixture drop-off, Lahore" : "Fixture pickup, Lahore",
+            place_id: destination ? "fixture-dropoff" : "fixture-place",
+          },
+        ],
       });
+    }
     if (u.pathname.endsWith(":computeRoutes"))
       return response({
         routes: [
@@ -580,7 +599,9 @@ export function createFixture() {
     )
       throw Error("External network forbidden");
     calls.push({ kind: "sos", path: "/twilio/Messages.json", method: init?.method ?? "POST" });
-    sends.push({ saved: rows("complaints").some((r) => r["id"] === ids.alert) });
+    const message = new URLSearchParams(String(init?.body ?? "")).get("Body") ?? "";
+    const alertID = message.match(/\nAlert ID: ([0-9a-f-]{36})$/i)?.[1];
+    sends.push({ saved: !!alertID && rows("complaints").some((r) => r["id"] === alertID) });
     return response({ sid: "fixture" });
   };
   const handler = createApiV1Handler({

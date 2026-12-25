@@ -1,0 +1,1339 @@
+{
+  "health": {
+    "data": {
+      "status": "ok",
+      "version": "v1"
+    },
+    "requestId": "2c07bb80-0eb8-4730-8df2-058620065fba"
+  },
+  "login": {
+    "data": {
+      "accessToken": "fixture.rider.only",
+      "refreshToken": "fixture-refresh-rider",
+      "expiresIn": 3600,
+      "tokenType": "Bearer",
+      "userId": "11111111-1111-4111-8111-111111111111"
+    },
+    "requestId": "de97a211-e088-4735-96d0-d2efd71a9159"
+  },
+  "signup": {
+    "data": {
+      "accepted": true
+    },
+    "requestId": "c194e20a-d8f8-446d-b1dc-0be94897e03f"
+  },
+  "requestOtp": {
+    "data": {
+      "accepted": true
+    },
+    "requestId": "6d9c39ae-24a0-448c-b57a-eef8ebc6c309"
+  },
+  "verifyOtp": {
+    "data": {
+      "accessToken": "fixture.rider.only",
+      "refreshToken": "fixture-refresh-rider",
+      "expiresIn": 3600,
+      "tokenType": "Bearer",
+      "userId": "11111111-1111-4111-8111-111111111111"
+    },
+    "requestId": "dcf9ff2e-b191-4715-bfa4-982c806f7493"
+  },
+  "refreshSession": {
+    "data": {
+      "accessToken": "fixture.rider.only",
+      "refreshToken": "fixture-refresh-rider",
+      "expiresIn": 3600,
+      "tokenType": "Bearer",
+      "userId": "11111111-1111-4111-8111-111111111111"
+    },
+    "requestId": "3afbf6b4-9c30-4ca4-84a0-ed24bfeeca80"
+  },
+  "getMe": {
+    "data": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "roles": [
+        "rider"
+      ],
+      "profile": {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "fullName": "Fixture rider",
+        "phone": "+923000000000",
+        "city": "Lahore",
+        "locationSharing": false
+      }
+    },
+    "requestId": "e23bad39-4a0d-45e2-ae46-5ebaa8f3bdd8"
+  },
+  "editOwnProfile": {
+    "data": {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "fullName": "Fixture Rider",
+      "phone": "+923000000000",
+      "city": "Lahore"
+    },
+    "requestId": "af22c631-e854-4533-aaf9-8b40d1b7d6c3"
+  },
+  "registerDriver": {
+    "data": {
+      "userId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "status": "incomplete",
+      "mode": "passenger",
+      "online": false,
+      "fullName": "Fixture Applicant",
+      "phone": "+923000000000",
+      "email": "applicant@example.test",
+      "city": "Lahore",
+      "homeAddress": "Fixture address",
+      "emergencyContactName": "Fixture contact",
+      "emergencyContactPhone": "+923000000000",
+      "licenceExpiry": "2035-12-31",
+      "licenceCategory": "Car",
+      "cnicMasked": "•••••-0000",
+      "hasLicence": true,
+      "adminNote": null
+    },
+    "requestId": "5681e072-979d-4f58-a666-56f0130a2133"
+  },
+  "saveVehicle": {
+    "data": {
+      "id": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "kind": "car",
+      "make": "Example",
+      "model": "Car",
+      "name": "Example Car",
+      "modelYear": 2025,
+      "color": "Pink",
+      "registration": "TEST-123"
+    },
+    "requestId": "5a38d0f7-e820-4d3b-b9b8-dcaaf91edce0"
+  },
+  "submitDriver": {
+    "data": {
+      "userId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "status": "pending",
+      "mode": "passenger",
+      "online": false,
+      "fullName": "Fixture Applicant",
+      "phone": "+923000000000",
+      "email": "applicant@example.test",
+      "city": "Lahore",
+      "homeAddress": "Fixture address",
+      "emergencyContactName": "Fixture contact",
+      "emergencyContactPhone": "+923000000000",
+      "licenceExpiry": "2035-12-31",
+      "licenceCategory": "Car",
+      "cnicMasked": "•••••-0000",
+      "hasLicence": true,
+      "adminNote": null
+    },
+    "requestId": "6593dbd8-1b9d-4c1b-9bb9-6a0f1380a979"
+  },
+  "driverOverview": {
+    "data": {
+      "application": {
+        "userId": "22222222-2222-4222-8222-222222222222",
+        "status": "approved",
+        "mode": "driver",
+        "online": true,
+        "fullName": "Fixture Driver",
+        "phone": "+923000000000",
+        "email": "driver@example.test",
+        "city": "Lahore",
+        "homeAddress": "Fixture address",
+        "emergencyContactName": "Fixture contact",
+        "emergencyContactPhone": "+923000000000",
+        "licenceExpiry": "2035-12-31",
+        "licenceCategory": "Car",
+        "cnicMasked": "•••••-0000",
+        "hasLicence": true,
+        "adminNote": null
+      },
+      "vehicles": [
+        {
+          "id": "66666666-6666-4666-8666-666666666666",
+          "kind": "car",
+          "make": "Example",
+          "model": "Car",
+          "name": "Example Car",
+          "modelYear": 2025,
+          "color": "Pink",
+          "registration": "TEST-123"
+        }
+      ],
+      "documents": [],
+      "locationSharing": true
+    },
+    "requestId": "73874417-3714-4d70-b185-86168e92ffd1"
+  },
+  "driverMode": {
+    "data": {
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "status": "approved",
+      "mode": "driver",
+      "online": true,
+      "fullName": "Fixture Driver",
+      "phone": "+923000000000",
+      "email": "driver@example.test",
+      "city": "Lahore",
+      "homeAddress": "Fixture address",
+      "emergencyContactName": "Fixture contact",
+      "emergencyContactPhone": "+923000000000",
+      "licenceExpiry": "2035-12-31",
+      "licenceCategory": "Car",
+      "cnicMasked": "•••••-0000",
+      "hasLicence": true,
+      "adminNote": null
+    },
+    "requestId": "7c7db825-0802-4a53-aea1-c28420f8784a"
+  },
+  "locationConsent": {
+    "data": {
+      "locationSharing": true
+    },
+    "requestId": "3822a47c-495b-4e01-b33b-d9b18a25d1f9"
+  },
+  "driverAvailability": {
+    "data": {
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "status": "approved",
+      "mode": "driver",
+      "online": true,
+      "fullName": "Fixture Driver",
+      "phone": "+923000000000",
+      "email": "driver@example.test",
+      "city": "Lahore",
+      "homeAddress": "Fixture address",
+      "emergencyContactName": "Fixture contact",
+      "emergencyContactPhone": "+923000000000",
+      "licenceExpiry": "2035-12-31",
+      "licenceCategory": "Car",
+      "cnicMasked": "•••••-0000",
+      "hasLicence": true,
+      "adminNote": null
+    },
+    "requestId": "deca4e0d-e720-4649-81a6-bd218315381b"
+  },
+  "uploadDriverLocation": {
+    "data": {
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "df8691de-25b0-4b32-b138-5931874cca52"
+  },
+  "autocomplete": {
+    "data": {
+      "suggestions": [
+        {
+          "placeId": "fixture-place",
+          "main": "Fixture pickup",
+          "secondary": "",
+          "text": "Fixture pickup"
+        },
+        {
+          "placeId": "fixture-dropoff",
+          "main": "Fixture drop-off",
+          "secondary": "",
+          "text": "Fixture drop-off"
+        }
+      ]
+    },
+    "requestId": "c18e3c96-8510-4107-872f-055089e8f39e"
+  },
+  "placeDetails": {
+    "data": {
+      "placeId": "fixture-place",
+      "address": "Fixture pickup, Fixture Lahore",
+      "lat": 31.52,
+      "lng": 74.35
+    },
+    "requestId": "a4f4a276-b780-4818-9824-4c67825221d8"
+  },
+  "reverseGeocode": {
+    "data": {
+      "address": "Fixture pickup, Lahore",
+      "placeId": "fixture-place"
+    },
+    "requestId": "91d2420b-3d2a-406b-a49a-7289df8593a0"
+  },
+  "computeRoute": {
+    "data": {
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "routingMode": "DRIVE"
+    },
+    "requestId": "a7c05b3c-ecf3-4106-8f26-10f3af85ac0e"
+  },
+  "nearbyDrivers": {
+    "data": {
+      "drivers": [
+        {
+          "lat": 31.52,
+          "lng": 74.35,
+          "vehicle": "car"
+        }
+      ]
+    },
+    "requestId": "cca7b35a-0980-4a74-abf2-991e6ef383cb"
+  },
+  "getFares": {
+    "data": {
+      "currency": "PKR",
+      "fares": [
+        {
+          "vehicle": "car",
+          "baseFare": 300,
+          "perKm": 40,
+          "perMin": 5,
+          "minimumFare": 200
+        }
+      ]
+    },
+    "requestId": "cc242f0a-78fe-45f4-b7a0-7cd0b5e89784"
+  },
+  "estimateFare": {
+    "data": {
+      "currency": "PKR",
+      "vehicle": "car",
+      "recommendedFare": 750,
+      "minimumFare": 600,
+      "maximumFare": 900,
+      "route": {
+        "distanceKm": 10,
+        "durationMin": 10,
+        "polyline": "_gk_EonxdM_|BozD",
+        "routingMode": "DRIVE"
+      }
+    },
+    "requestId": "13ead692-6e71-4fa3-96c0-e4c659a612de"
+  },
+  "createRide": {
+    "data": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "bookingCode": "PW-FIXTURE",
+      "side": "rider",
+      "status": "offered",
+      "vehicle": "car",
+      "pickup": {
+        "address": "Fixture pickup, Lahore",
+        "coordinates": {
+          "lat": 31.52,
+          "lng": 74.35
+        }
+      },
+      "dropoff": {
+        "address": "Fixture drop-off, Lahore",
+        "coordinates": {
+          "lat": 31.54,
+          "lng": 74.38
+        }
+      },
+      "rideDate": "2030-01-01",
+      "rideTime": "09:00",
+      "fare": 750,
+      "recommendedFare": 750,
+      "proposedFare": 700,
+      "negotiated": true,
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "driver": null,
+      "rider": null,
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "c1a6dd42-4dfe-499f-966e-319a29daec05"
+  },
+  "riderRideHistory": {
+    "data": {
+      "rides": [
+        {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "bookingCode": "PW-FIXTURE",
+          "side": "rider",
+          "status": "offered",
+          "vehicle": "car",
+          "pickup": {
+            "address": "Fixture pickup, Lahore",
+            "coordinates": {
+              "lat": 31.52,
+              "lng": 74.35
+            }
+          },
+          "dropoff": {
+            "address": "Fixture drop-off, Lahore",
+            "coordinates": {
+              "lat": 31.54,
+              "lng": 74.38
+            }
+          },
+          "rideDate": "2030-01-01",
+          "rideTime": "09:00",
+          "fare": 750,
+          "recommendedFare": 750,
+          "proposedFare": 700,
+          "negotiated": true,
+          "distanceKm": 10,
+          "durationMin": 10,
+          "polyline": "_gk_EonxdM_|BozD",
+          "driver": null,
+          "rider": null,
+          "createdAt": "2030-01-01T04:00:00.000Z",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ]
+    },
+    "requestId": "cb1181ff-8142-4137-af26-af4f84621c43"
+  },
+  "activeRiderRide": {
+    "data": {
+      "ride": {
+        "id": "44444444-4444-4444-8444-444444444444",
+        "bookingCode": "PW-FIXTURE",
+        "side": "rider",
+        "status": "offered",
+        "vehicle": "car",
+        "pickup": {
+          "address": "Fixture pickup, Lahore",
+          "coordinates": {
+            "lat": 31.52,
+            "lng": 74.35
+          }
+        },
+        "dropoff": {
+          "address": "Fixture drop-off, Lahore",
+          "coordinates": {
+            "lat": 31.54,
+            "lng": 74.38
+          }
+        },
+        "rideDate": "2030-01-01",
+        "rideTime": "09:00",
+        "fare": 750,
+        "recommendedFare": 750,
+        "proposedFare": 700,
+        "negotiated": true,
+        "distanceKm": 10,
+        "durationMin": 10,
+        "polyline": "_gk_EonxdM_|BozD",
+        "driver": null,
+        "rider": null,
+        "createdAt": "2030-01-01T04:00:00.000Z",
+        "updatedAt": "2030-01-01T04:00:00.000Z"
+      }
+    },
+    "requestId": "d091b1dd-e392-4b18-8118-a28f5451a364"
+  },
+  "getRide": {
+    "data": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "bookingCode": "PW-FIXTURE",
+      "side": "rider",
+      "status": "offered",
+      "vehicle": "car",
+      "pickup": {
+        "address": "Fixture pickup, Lahore",
+        "coordinates": {
+          "lat": 31.52,
+          "lng": 74.35
+        }
+      },
+      "dropoff": {
+        "address": "Fixture drop-off, Lahore",
+        "coordinates": {
+          "lat": 31.54,
+          "lng": 74.38
+        }
+      },
+      "rideDate": "2030-01-01",
+      "rideTime": "09:00",
+      "fare": 750,
+      "recommendedFare": 750,
+      "proposedFare": 700,
+      "negotiated": true,
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "driver": null,
+      "rider": null,
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "b37c9195-fac3-46e6-8725-2e1e71543d14"
+  },
+  "refreshDispatch": {
+    "data": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "bookingCode": "PW-FIXTURE",
+      "side": "rider",
+      "status": "offered",
+      "vehicle": "car",
+      "pickup": {
+        "address": "Fixture pickup, Lahore",
+        "coordinates": {
+          "lat": 31.52,
+          "lng": 74.35
+        }
+      },
+      "dropoff": {
+        "address": "Fixture drop-off, Lahore",
+        "coordinates": {
+          "lat": 31.54,
+          "lng": 74.38
+        }
+      },
+      "rideDate": "2030-01-01",
+      "rideTime": "09:00",
+      "fare": 750,
+      "recommendedFare": 750,
+      "proposedFare": 700,
+      "negotiated": true,
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "driver": null,
+      "rider": null,
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "e93e17b9-57f8-47b7-8019-7181d7a2e7c8"
+  },
+  "driverDispatch": {
+    "data": {
+      "refreshed": true
+    },
+    "requestId": "71e22a4d-7da6-4ba5-814e-2e9e78ac66a9"
+  },
+  "driverOffers": {
+    "data": {
+      "offers": [
+        {
+          "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+          "rideId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "pickup": "Fixture start",
+          "dropoff": "Fixture finish",
+          "expiresAt": "2030-01-01T04:10:00.000Z",
+          "vehicle": "car",
+          "fare": 750,
+          "pickupDistanceKm": 1,
+          "distanceKm": 10,
+          "durationMin": 10,
+          "negotiated": false,
+          "quoteFare": null,
+          "counterFare": null,
+          "negotiationState": "awaiting_driver",
+          "limits": {
+            "recommendedFare": 750,
+            "minimumFare": 600,
+            "maximumFare": 900
+          }
+        },
+        {
+          "id": "55555555-5555-4555-8555-555555555555",
+          "rideId": "44444444-4444-4444-8444-444444444444",
+          "pickup": "Fixture pickup, Lahore",
+          "dropoff": "Fixture drop-off, Lahore",
+          "expiresAt": "2030-01-01T04:10:00.000Z",
+          "vehicle": "car",
+          "fare": 750,
+          "pickupDistanceKm": 1,
+          "distanceKm": 10,
+          "durationMin": 10,
+          "negotiated": true,
+          "quoteFare": null,
+          "counterFare": null,
+          "negotiationState": "awaiting_driver",
+          "limits": {
+            "recommendedFare": 750,
+            "minimumFare": 600,
+            "maximumFare": 900
+          }
+        }
+      ]
+    },
+    "requestId": "18dca686-a2c2-49bd-b6dd-007f22aaea17"
+  },
+  "negotiateOffer": {
+    "data": {
+      "rideId": "44444444-4444-4444-8444-444444444444"
+    },
+    "requestId": "e36c3909-6efb-4d8c-8c81-112f80c38f41"
+  },
+  "riderOffers": {
+    "data": {
+      "offers": [
+        {
+          "id": "55555555-5555-4555-8555-555555555555",
+          "driverId": "22222222-2222-4222-8222-222222222222",
+          "driverName": "Fixture driver",
+          "driverRating": 4.5,
+          "vehicleName": "Fixture car",
+          "pickupDistanceKm": 1,
+          "quoteFare": 750,
+          "counterFare": null,
+          "negotiationState": "driver_quoted",
+          "expiresAt": "2030-01-01T04:10:00.000Z"
+        }
+      ]
+    },
+    "requestId": "2da01d66-51a3-44b3-8dc6-b11e623c3480"
+  },
+  "driverRideHistory": {
+    "data": {
+      "rides": [
+        {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "bookingCode": "PW-FIXTURE",
+          "side": "driver",
+          "status": "accepted",
+          "vehicle": "car",
+          "pickup": {
+            "address": "Fixture pickup, Lahore",
+            "coordinates": {
+              "lat": 31.52,
+              "lng": 74.35
+            }
+          },
+          "dropoff": {
+            "address": "Fixture drop-off, Lahore",
+            "coordinates": {
+              "lat": 31.54,
+              "lng": 74.38
+            }
+          },
+          "rideDate": "2030-01-01",
+          "rideTime": "09:00",
+          "fare": 700,
+          "recommendedFare": 750,
+          "proposedFare": 700,
+          "negotiated": true,
+          "distanceKm": 10,
+          "durationMin": 10,
+          "polyline": "_gk_EonxdM_|BozD",
+          "driver": null,
+          "rider": {
+            "name": "Fixture Rider",
+            "phone": "+923000000000"
+          },
+          "createdAt": "2030-01-01T04:00:00.000Z",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ]
+    },
+    "requestId": "1612402d-e283-4702-afbf-144efe713d49"
+  },
+  "activeDriverRide": {
+    "data": {
+      "ride": {
+        "id": "44444444-4444-4444-8444-444444444444",
+        "bookingCode": "PW-FIXTURE",
+        "side": "driver",
+        "status": "accepted",
+        "vehicle": "car",
+        "pickup": {
+          "address": "Fixture pickup, Lahore",
+          "coordinates": {
+            "lat": 31.52,
+            "lng": 74.35
+          }
+        },
+        "dropoff": {
+          "address": "Fixture drop-off, Lahore",
+          "coordinates": {
+            "lat": 31.54,
+            "lng": 74.38
+          }
+        },
+        "rideDate": "2030-01-01",
+        "rideTime": "09:00",
+        "fare": 700,
+        "recommendedFare": 750,
+        "proposedFare": 700,
+        "negotiated": true,
+        "distanceKm": 10,
+        "durationMin": 10,
+        "polyline": "_gk_EonxdM_|BozD",
+        "driver": null,
+        "rider": {
+          "name": "Fixture Rider",
+          "phone": "+923000000000"
+        },
+        "createdAt": "2030-01-01T04:00:00.000Z",
+        "updatedAt": "2030-01-01T04:00:00.000Z"
+      }
+    },
+    "requestId": "1a6f9edd-1183-42b4-a46f-aa12fe7b36bb"
+  },
+  "getRiderPin": {
+    "data": {
+      "pin": "0123"
+    },
+    "requestId": "0fb15a32-01c8-4e1f-bdf3-9280cf0b1879"
+  },
+  "trackRide": {
+    "data": {
+      "rideId": "44444444-4444-4444-8444-444444444444",
+      "status": "accepted",
+      "driverId": "22222222-2222-4222-8222-222222222222",
+      "location": {
+        "lat": 31.52,
+        "lng": 74.35,
+        "heading": 90,
+        "updatedAt": "2030-01-01T04:00:00.000Z"
+      }
+    },
+    "requestId": "101be9b5-171e-42aa-a0ef-96427a771482"
+  },
+  "driverRideStatus": {
+    "data": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "bookingCode": "PW-FIXTURE",
+      "side": "driver",
+      "status": "driver_arriving",
+      "vehicle": "car",
+      "pickup": {
+        "address": "Fixture pickup, Lahore",
+        "coordinates": {
+          "lat": 31.52,
+          "lng": 74.35
+        }
+      },
+      "dropoff": {
+        "address": "Fixture drop-off, Lahore",
+        "coordinates": {
+          "lat": 31.54,
+          "lng": 74.38
+        }
+      },
+      "rideDate": "2030-01-01",
+      "rideTime": "09:00",
+      "fare": 700,
+      "recommendedFare": 750,
+      "proposedFare": 700,
+      "negotiated": true,
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "driver": null,
+      "rider": {
+        "name": "Fixture Rider",
+        "phone": "+923000000000"
+      },
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "cf17fe80-073e-44f6-abe1-0aa8dcf20f55"
+  },
+  "startRide": {
+    "data": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "bookingCode": "PW-FIXTURE",
+      "side": "driver",
+      "status": "in_progress",
+      "vehicle": "car",
+      "pickup": {
+        "address": "Fixture pickup, Lahore",
+        "coordinates": {
+          "lat": 31.52,
+          "lng": 74.35
+        }
+      },
+      "dropoff": {
+        "address": "Fixture drop-off, Lahore",
+        "coordinates": {
+          "lat": 31.54,
+          "lng": 74.38
+        }
+      },
+      "rideDate": "2030-01-01",
+      "rideTime": "09:00",
+      "fare": 700,
+      "recommendedFare": 750,
+      "proposedFare": 700,
+      "negotiated": true,
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "driver": null,
+      "rider": {
+        "name": "Fixture Rider",
+        "phone": "+923000000000"
+      },
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "c3733eb2-b197-4995-8d79-935270153fd6"
+  },
+  "rateRide": {
+    "data": {
+      "id": "185ea418-bb20-4555-ba5b-4c4a0163b159",
+      "kind": "ride",
+      "tripId": "44444444-4444-4444-8444-444444444444",
+      "stars": 5,
+      "comment": "Fixture review",
+      "createdAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "cc2381d8-c861-4b59-8e9f-ef39b488c762"
+  },
+  "myRideRating": {
+    "data": {
+      "rating": {
+        "id": "185ea418-bb20-4555-ba5b-4c4a0163b159",
+        "kind": "ride",
+        "tripId": "44444444-4444-4444-8444-444444444444",
+        "stars": 5,
+        "comment": "Fixture review",
+        "createdAt": "2030-01-01T04:00:00.000Z"
+      }
+    },
+    "requestId": "61bcf960-8afe-41e0-ab5c-82e332dee20c"
+  },
+  "cancelRide": {
+    "data": {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "bookingCode": "PW-FIXTURE",
+      "side": "rider",
+      "status": "cancelled",
+      "vehicle": "car",
+      "pickup": {
+        "address": "Fixture pickup, Lahore",
+        "coordinates": {
+          "lat": 31.52,
+          "lng": 74.35
+        }
+      },
+      "dropoff": {
+        "address": "Fixture drop-off, Lahore",
+        "coordinates": {
+          "lat": 31.54,
+          "lng": 74.38
+        }
+      },
+      "rideDate": "2030-01-01",
+      "rideTime": "09:00",
+      "fare": 750,
+      "recommendedFare": 750,
+      "proposedFare": 700,
+      "negotiated": true,
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "driver": null,
+      "rider": null,
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "7c1de20f-7bac-4cd4-a86b-8e24fd27a876"
+  },
+  "respondLegacyOffer": {
+    "data": {
+      "rideId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+    },
+    "requestId": "2cc331bd-c63e-4dff-8d97-de5b28246378"
+  },
+  "createPoolRoute": {
+    "data": {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "driverFirstName": "Fixture",
+      "driverRating": 4.5,
+      "vehicle": "car",
+      "vehicleLabel": "Example Car",
+      "startAddress": "Fixture pickup, Lahore",
+      "destinationAddress": "Fixture drop-off, Lahore",
+      "start": {
+        "lat": 31.52,
+        "lng": 74.35
+      },
+      "destination": {
+        "lat": 31.54,
+        "lng": 74.38
+      },
+      "startCity": "Lahore",
+      "departureDate": "2030-01-01",
+      "departureTime": "13:00:00",
+      "flexibleMinutes": 10,
+      "totalSeats": 3,
+      "availableSeats": 3,
+      "pricePerSeat": 300,
+      "maxRouteDeviationKm": 2,
+      "notes": null,
+      "status": "open",
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "bcd3d967-0345-4584-a9dc-fbf5d15a1941"
+  },
+  "listPoolRoutes": {
+    "data": {
+      "routes": [
+        {
+          "id": "77777777-7777-4777-8777-777777777777",
+          "driverFirstName": "Fixture",
+          "driverRating": 4.5,
+          "vehicle": "car",
+          "vehicleLabel": "Example Car",
+          "startAddress": "Fixture pickup, Lahore",
+          "destinationAddress": "Fixture drop-off, Lahore",
+          "start": {
+            "lat": 31.52,
+            "lng": 74.35
+          },
+          "destination": {
+            "lat": 31.54,
+            "lng": 74.38
+          },
+          "startCity": "Lahore",
+          "departureDate": "2030-01-01",
+          "departureTime": "13:00:00",
+          "flexibleMinutes": 10,
+          "totalSeats": 3,
+          "availableSeats": 3,
+          "pricePerSeat": 300,
+          "maxRouteDeviationKm": 2,
+          "notes": null,
+          "status": "open",
+          "distanceKm": 10,
+          "durationMin": 10,
+          "polyline": "_gk_EonxdM_|BozD",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ],
+      "truncated": false
+    },
+    "requestId": "4d98d829-759a-403e-bb25-b462beb28671"
+  },
+  "searchPoolRoutes": {
+    "data": {
+      "matches": [
+        {
+          "route": {
+            "id": "77777777-7777-4777-8777-777777777777",
+            "driverFirstName": "Fixture",
+            "driverRating": 4.5,
+            "vehicle": "car",
+            "vehicleLabel": "Example Car",
+            "startAddress": "Fixture pickup, Lahore",
+            "destinationAddress": "Fixture drop-off, Lahore",
+            "start": {
+              "lat": 31.52,
+              "lng": 74.35
+            },
+            "destination": {
+              "lat": 31.54,
+              "lng": 74.38
+            },
+            "startCity": "Lahore",
+            "departureDate": "2030-01-01",
+            "departureTime": "13:00:00",
+            "flexibleMinutes": 10,
+            "totalSeats": 3,
+            "availableSeats": 3,
+            "pricePerSeat": 300,
+            "maxRouteDeviationKm": 2,
+            "notes": null,
+            "status": "open",
+            "distanceKm": 10,
+            "durationMin": 10,
+            "polyline": "_gk_EonxdM_|BozD",
+            "updatedAt": "2030-01-01T04:00:00.000Z"
+          },
+          "deviationKm": 0
+        }
+      ],
+      "truncated": false
+    },
+    "requestId": "ac6d8e97-c882-4e66-aba9-7712612c4787"
+  },
+  "poolDetail": {
+    "data": {
+      "route": {
+        "id": "77777777-7777-4777-8777-777777777777",
+        "driverFirstName": "Fixture",
+        "driverRating": 4.5,
+        "vehicle": "car",
+        "vehicleLabel": "Example Car",
+        "startAddress": "Fixture pickup, Lahore",
+        "destinationAddress": "Fixture drop-off, Lahore",
+        "start": {
+          "lat": 31.52,
+          "lng": 74.35
+        },
+        "destination": {
+          "lat": 31.54,
+          "lng": 74.38
+        },
+        "startCity": "Lahore",
+        "departureDate": "2030-01-01",
+        "departureTime": "13:00:00",
+        "flexibleMinutes": 10,
+        "totalSeats": 3,
+        "availableSeats": 3,
+        "pricePerSeat": 300,
+        "maxRouteDeviationKm": 2,
+        "notes": null,
+        "status": "open",
+        "distanceKm": 10,
+        "durationMin": 10,
+        "polyline": "_gk_EonxdM_|BozD",
+        "updatedAt": "2030-01-01T04:00:00.000Z"
+      },
+      "isOwner": false,
+      "mySeats": []
+    },
+    "requestId": "c1c3f45e-bb8e-4cf5-a701-b71668dcd3bf"
+  },
+  "editPoolRoute": {
+    "data": {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "driverFirstName": "Fixture",
+      "driverRating": 4.5,
+      "vehicle": "car",
+      "vehicleLabel": "Example Car",
+      "startAddress": "Fixture pickup, Lahore",
+      "destinationAddress": "Fixture drop-off, Lahore",
+      "start": {
+        "lat": 31.52,
+        "lng": 74.35
+      },
+      "destination": {
+        "lat": 31.54,
+        "lng": 74.38
+      },
+      "startCity": "Lahore",
+      "departureDate": "2030-01-01",
+      "departureTime": "14:00",
+      "flexibleMinutes": 10,
+      "totalSeats": 3,
+      "availableSeats": 3,
+      "pricePerSeat": 300,
+      "maxRouteDeviationKm": 2,
+      "notes": null,
+      "status": "open",
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "7ade59da-9734-44b7-9d1b-c59c449c1ee9"
+  },
+  "requestPoolSeats": {
+    "data": {
+      "id": "88888888-8888-4888-8888-888888888888",
+      "routeId": "77777777-7777-4777-8777-777777777777",
+      "riderFirstName": "Fixture",
+      "pickupAddress": "Fixture pickup, Lahore",
+      "dropoffAddress": "Fixture drop-off, Lahore",
+      "pickup": {
+        "lat": 31.52,
+        "lng": 74.35
+      },
+      "dropoff": {
+        "lat": 31.54,
+        "lng": 74.38
+      },
+      "seats": 2,
+      "fare": 600,
+      "deviationKm": 0,
+      "status": "pending",
+      "updatedAt": "2030-01-01T04:00:00.000Z",
+      "fareChanged": false
+    },
+    "requestId": "8456693e-dbe7-474c-9cb9-807a089438d3"
+  },
+  "myPoolRoutes": {
+    "data": {
+      "routes": [
+        {
+          "id": "77777777-7777-4777-8777-777777777777",
+          "driverFirstName": "Fixture",
+          "driverRating": 4.5,
+          "vehicle": "car",
+          "vehicleLabel": "Example Car",
+          "startAddress": "Fixture pickup, Lahore",
+          "destinationAddress": "Fixture drop-off, Lahore",
+          "start": {
+            "lat": 31.52,
+            "lng": 74.35
+          },
+          "destination": {
+            "lat": 31.54,
+            "lng": 74.38
+          },
+          "startCity": "Lahore",
+          "departureDate": "2030-01-01",
+          "departureTime": "14:00",
+          "flexibleMinutes": 10,
+          "totalSeats": 3,
+          "availableSeats": 3,
+          "pricePerSeat": 300,
+          "maxRouteDeviationKm": 2,
+          "notes": null,
+          "status": "open",
+          "distanceKm": 10,
+          "durationMin": 10,
+          "polyline": "_gk_EonxdM_|BozD",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ],
+      "truncated": false
+    },
+    "requestId": "2171642d-3bc7-4306-b2f3-8d83cb032bd2"
+  },
+  "myPoolSeats": {
+    "data": {
+      "seats": [
+        {
+          "id": "88888888-8888-4888-8888-888888888888",
+          "routeId": "77777777-7777-4777-8777-777777777777",
+          "riderFirstName": "Fixture",
+          "pickupAddress": "Fixture pickup, Lahore",
+          "dropoffAddress": "Fixture drop-off, Lahore",
+          "pickup": {
+            "lat": 31.52,
+            "lng": 74.35
+          },
+          "dropoff": {
+            "lat": 31.54,
+            "lng": 74.38
+          },
+          "seats": 2,
+          "fare": 600,
+          "deviationKm": 0,
+          "status": "pending",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ],
+      "truncated": false
+    },
+    "requestId": "8fc52e83-9615-4dcc-a4e8-da73ca63b8ac"
+  },
+  "poolRequests": {
+    "data": {
+      "seats": [
+        {
+          "id": "88888888-8888-4888-8888-888888888888",
+          "routeId": "77777777-7777-4777-8777-777777777777",
+          "riderFirstName": "Fixture",
+          "pickupAddress": "Fixture pickup, Lahore",
+          "dropoffAddress": "Fixture drop-off, Lahore",
+          "pickup": {
+            "lat": 31.52,
+            "lng": 74.35
+          },
+          "dropoff": {
+            "lat": 31.54,
+            "lng": 74.38
+          },
+          "seats": 2,
+          "fare": 600,
+          "deviationKm": 0,
+          "status": "pending",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ],
+      "truncated": false
+    },
+    "requestId": "079b5429-cb31-4310-b29c-e6a409a84e60"
+  },
+  "respondPoolSeat": {
+    "data": {
+      "id": "88888888-8888-4888-8888-888888888888",
+      "routeId": "77777777-7777-4777-8777-777777777777",
+      "riderFirstName": "Fixture",
+      "pickupAddress": "Fixture pickup, Lahore",
+      "dropoffAddress": "Fixture drop-off, Lahore",
+      "pickup": {
+        "lat": 31.52,
+        "lng": 74.35
+      },
+      "dropoff": {
+        "lat": 31.54,
+        "lng": 74.38
+      },
+      "seats": 2,
+      "fare": 600,
+      "deviationKm": 0,
+      "status": "accepted",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "b6b9c8c5-fbd4-4049-accc-cefb9421837f"
+  },
+  "poolSeatPin": {
+    "data": {
+      "pin": "1234"
+    },
+    "requestId": "44de9576-500c-4a58-bb4e-4a9c8158afcf"
+  },
+  "poolStatus": {
+    "data": {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "driverFirstName": "Fixture",
+      "driverRating": 4.5,
+      "vehicle": "car",
+      "vehicleLabel": "Example Car",
+      "startAddress": "Fixture pickup, Lahore",
+      "destinationAddress": "Fixture drop-off, Lahore",
+      "start": {
+        "lat": 31.52,
+        "lng": 74.35
+      },
+      "destination": {
+        "lat": 31.54,
+        "lng": 74.38
+      },
+      "startCity": "Lahore",
+      "departureDate": "2030-01-01",
+      "departureTime": "14:00",
+      "flexibleMinutes": 10,
+      "totalSeats": 3,
+      "availableSeats": 1,
+      "pricePerSeat": 300,
+      "maxRouteDeviationKm": 2,
+      "notes": null,
+      "status": "started",
+      "distanceKm": 10,
+      "durationMin": 10,
+      "polyline": "_gk_EonxdM_|BozD",
+      "updatedAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "0001a535-109b-4aa0-b39e-26f71071ca2c"
+  },
+  "ratePool": {
+    "data": {
+      "id": "5d732a90-247b-4584-8724-a3796de4a625",
+      "kind": "pool",
+      "tripId": "88888888-8888-4888-8888-888888888888",
+      "stars": 3,
+      "comment": "Fixture pool review",
+      "createdAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "f9bdcec5-6cb1-441e-9741-7abb0ccf4dee"
+  },
+  "myPoolRating": {
+    "data": {
+      "rating": {
+        "id": "5d732a90-247b-4584-8724-a3796de4a625",
+        "kind": "pool",
+        "tripId": "88888888-8888-4888-8888-888888888888",
+        "stars": 3,
+        "comment": "Fixture pool review",
+        "createdAt": "2030-01-01T04:00:00.000Z"
+      }
+    },
+    "requestId": "4934b600-abed-4e6c-ab81-5ea899b57e26"
+  },
+  "driverReviews": {
+    "data": {
+      "ratingCount": 2,
+      "average": 4,
+      "reviews": [
+        {
+          "id": "185ea418-bb20-4555-ba5b-4c4a0163b159",
+          "kind": "ride",
+          "tripId": "44444444-4444-4444-8444-444444444444",
+          "stars": 5,
+          "comment": "Fixture review",
+          "createdAt": "2030-01-01T04:00:00.000Z"
+        },
+        {
+          "id": "5d732a90-247b-4584-8724-a3796de4a625",
+          "kind": "pool",
+          "tripId": "88888888-8888-4888-8888-888888888888",
+          "stars": 3,
+          "comment": "Fixture pool review",
+          "createdAt": "2030-01-01T04:00:00.000Z"
+        }
+      ],
+      "truncated": false
+    },
+    "requestId": "48935c03-469e-4b2b-8972-2f7e83188590"
+  },
+  "driverEarnings": {
+    "data": {
+      "currency": "PKR",
+      "completedRides": 2,
+      "rideEarnings": 700,
+      "poolEarnings": 600,
+      "totalEarnings": 1300,
+      "basis": "gross_completed_fares",
+      "isPayoutRecord": false
+    },
+    "requestId": "43abd1ee-7dd2-4c70-9d2d-f9edeb65470c"
+  },
+  "sendSOS": {
+    "data": {
+      "id": "99999999-9999-4999-8999-999999999999",
+      "rideId": "44444444-4444-4444-8444-444444444444",
+      "saved": true,
+      "resolved": false,
+      "createdAt": "2030-01-01T04:00:00.000Z",
+      "whatsapp": "sent"
+    },
+    "requestId": "cdf465f9-9f75-485d-907f-75c22645eb0d"
+  },
+  "sosStatus": {
+    "data": {
+      "id": "99999999-9999-4999-8999-999999999999",
+      "rideId": "44444444-4444-4444-8444-444444444444",
+      "saved": true,
+      "resolved": false,
+      "createdAt": "2030-01-01T04:00:00.000Z"
+    },
+    "requestId": "120adbe5-f90a-414b-a6c7-2773f563e413"
+  },
+  "notificationsFeed": {
+    "data": {
+      "items": [
+        {
+          "id": "pool_seat_rider:88888888-8888-4888-8888-888888888888:completed:2030-01-01T04:00:00.000Z",
+          "kind": "pool_seat_rider",
+          "resourceId": "88888888-8888-4888-8888-888888888888",
+          "state": "completed",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        },
+        {
+          "id": "ride_rider:44444444-4444-4444-8444-444444444444:completed:2030-01-01T04:00:00.000Z",
+          "kind": "ride_rider",
+          "resourceId": "44444444-4444-4444-8444-444444444444",
+          "state": "completed",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        },
+        {
+          "id": "ride_rider:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb:cancelled:2030-01-01T04:00:00.000Z",
+          "kind": "ride_rider",
+          "resourceId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "state": "cancelled",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        },
+        {
+          "id": "sos:99999999-9999-4999-8999-999999999999:saved:2030-01-01T04:00:00.000Z",
+          "kind": "sos",
+          "resourceId": "99999999-9999-4999-8999-999999999999",
+          "state": "saved",
+          "updatedAt": "2030-01-01T04:00:00.000Z"
+        }
+      ],
+      "mode": "snapshot",
+      "serverTime": "2030-01-01T04:00:00.000Z",
+      "remotePush": false
+    },
+    "requestId": "08f58666-2a77-4f89-bc42-247641eea777"
+  },
+  "notificationCapabilities": {
+    "data": {
+      "inAppFeed": true,
+      "remotePush": false,
+      "deviceRegistration": false,
+      "deliveryProvider": null,
+      "reason": "APNS_PROVIDER_AND_DEVICE_REGISTRY_REQUIRED"
+    },
+    "requestId": "3886c015-957e-4575-af92-2d3515374ba9"
+  },
+  "logout": {
+    "data": {
+      "signedOut": true
+    },
+    "requestId": "a581e176-c880-49b9-bd3b-3b311b6574cd"
+  }
+}
