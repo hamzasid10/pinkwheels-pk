@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { handleApiV1, isApiV1Path } from "./lib/api-v1/handler.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +47,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // REST owns only /api/v1; keep the existing SSR and server-function paths unchanged.
+    if (isApiV1Path(new URL(request.url).pathname)) return handleApiV1(request);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "test:api": "node --test tests/api-v1.test.ts",
     "test:watch": "vitest"
   },
   "overrides": {
