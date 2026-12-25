@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Pink Wheel Mobile REST API",
-    "version": "1.0.0-phase1",
-    "description": "Phase 1 branch contract; not deployed. Only listed operations are implemented. Do not use production credentials for development or testing."
+    "version": "1.0.0-phase2",
+    "description": "Phase 1 + 2 development-branch contract; not deployed. Only listed operations are implemented. Do not use production credentials for development or testing."
   },
   "servers": [
     {
@@ -20,6 +20,21 @@
     },
     {
       "name": "Account"
+    },
+    {
+      "name": "Maps"
+    },
+    {
+      "name": "Fares"
+    },
+    {
+      "name": "Rides"
+    },
+    {
+      "name": "Drivers"
+    },
+    {
+      "name": "Offers"
     }
   ],
   "paths": {
@@ -580,6 +595,2818 @@
           }
         }
       }
+    },
+    "/maps/autocomplete": {
+      "post": {
+        "operationId": "autocomplete",
+        "tags": ["Maps"],
+        "summary": "Pakistan-biased autocomplete",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutocompleteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutocompleteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/place-details": {
+      "post": {
+        "operationId": "placeDetails",
+        "tags": ["Maps"],
+        "summary": "Resolve a place",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceDetailsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceDetailsRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/reverse-geocode": {
+      "post": {
+        "operationId": "reverseGeocode",
+        "tags": ["Maps"],
+        "summary": "Resolve a point to address",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReverseGeocodeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Point"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/route": {
+      "post": {
+        "operationId": "computeRoute",
+        "tags": ["Maps"],
+        "summary": "Compute trusted route for vehicle",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/maps/nearby-drivers": {
+      "post": {
+        "operationId": "nearbyDrivers",
+        "tags": ["Maps"],
+        "summary": "Approximate nearby driver dots",
+        "description": "Existing RPC returns rounded coordinates, no driver identities.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NearbyDriversResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Point"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fares": {
+      "get": {
+        "operationId": "getFares",
+        "tags": ["Fares"],
+        "summary": "Admin-configured fare settings",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FareSettingsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/fares/estimate": {
+      "post": {
+        "operationId": "estimateFare",
+        "tags": ["Fares"],
+        "summary": "Calculate fresh recommended fare",
+        "description": "Server obtains route; returns configured minimum and \u00b120% bounds.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/profile": {
+      "patch": {
+        "operationId": "editOwnProfile",
+        "tags": ["Account"],
+        "summary": "Update own contact details",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatedProfileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rides": {
+      "get": {
+        "operationId": "riderRideHistory",
+        "tags": ["Rides"],
+        "summary": "Most recent 50 rider bookings",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideHistoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createRide",
+        "tags": ["Rides"],
+        "summary": "Create negotiated immediate ride",
+        "description": "Server recomputes route and fare, reverse geocodes addresses and uses verified caller identity. Review new fare on 409; retrieve by stable UUID after ambiguous network failures.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "New ride created; retry with same rideId returns 200.",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rides/active": {
+      "get": {
+        "operationId": "activeRiderRide",
+        "tags": ["Rides"],
+        "summary": "Retrieve active rider booking",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveRideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/rides/{id}": {
+      "get": {
+        "operationId": "getRide",
+        "tags": ["Rides"],
+        "summary": "Participant-scoped ride details",
+        "description": "PIN excluded; contact details only during assigned active ride.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/cancel": {
+      "post": {
+        "operationId": "cancelRide",
+        "tags": ["Rides"],
+        "summary": "Cancel own pre-start ride",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/dispatch": {
+      "post": {
+        "operationId": "refreshDispatch",
+        "tags": ["Rides"],
+        "summary": "Reconcile own ride dispatch",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/pin": {
+      "get": {
+        "operationId": "getRiderPin",
+        "tags": ["Rides"],
+        "summary": "Get rider-only active trip PIN",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripPinResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/status": {
+      "post": {
+        "operationId": "driverRideStatus",
+        "tags": ["Rides"],
+        "summary": "Assigned driver marks arrival or completes ride",
+        "description": "Cannot directly set in_progress; use PIN start.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriverRideStatus"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/start": {
+      "post": {
+        "operationId": "startRide",
+        "tags": ["Rides"],
+        "summary": "Start arrived ride with PIN",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartRide"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/tracking": {
+      "get": {
+        "operationId": "trackRide",
+        "tags": ["Rides"],
+        "summary": "Read participant-scoped latest driver position",
+        "description": "Poll every 5\u201310 seconds while active. No location after terminal state or when older than 30 seconds.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/rides/{id}/offers": {
+      "get": {
+        "operationId": "riderOffers",
+        "tags": ["Offers"],
+        "summary": "Get current quotes for own searching ride",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiderOffersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/drivers/me": {
+      "get": {
+        "operationId": "driverOverview",
+        "tags": ["Drivers"],
+        "summary": "Own driver application, vehicles and document statuses",
+        "description": "CNIC masked; no document paths. Use current private document-upload flow.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverOverviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/drivers/register": {
+      "post": {
+        "operationId": "registerDriver",
+        "tags": ["Drivers"],
+        "summary": "Create or edit own driver application draft",
+        "description": "New status is incomplete. Pending/approved/suspended identities cannot be edited here.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverApplicationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDriver"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/vehicles": {
+      "post": {
+        "operationId": "saveVehicle",
+        "tags": ["Drivers"],
+        "summary": "Save own vehicle in editable application",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/submit": {
+      "post": {
+        "operationId": "submitDriver",
+        "tags": ["Drivers"],
+        "summary": "Submit complete application for admin verification",
+        "description": "Requires seven documents uploaded via existing onboarding and all agreements.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverApplicationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitDriver"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/mode": {
+      "post": {
+        "operationId": "driverMode",
+        "tags": ["Drivers"],
+        "summary": "Switch driver/passenger mode",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverApplicationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriverMode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/availability": {
+      "post": {
+        "operationId": "driverAvailability",
+        "tags": ["Drivers"],
+        "summary": "Go online or offline",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverApplicationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Availability"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/location-consent": {
+      "post": {
+        "operationId": "locationConsent",
+        "tags": ["Drivers"],
+        "summary": "Enable or revoke location consent",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationConsent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/location": {
+      "post": {
+        "operationId": "uploadDriverLocation",
+        "tags": ["Drivers"],
+        "summary": "Update own driver GPS",
+        "description": "Approved, online driver mode and consent required; timestamp assigned server-side.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationReceiptResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/rides": {
+      "get": {
+        "operationId": "driverRideHistory",
+        "tags": ["Drivers"],
+        "summary": "Most recent 50 assigned rides",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RideHistoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/drivers/rides/active": {
+      "get": {
+        "operationId": "activeDriverRide",
+        "tags": ["Drivers"],
+        "summary": "Current assigned ride",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveRideResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/drivers/offers": {
+      "get": {
+        "operationId": "driverOffers",
+        "tags": ["Offers"],
+        "summary": "Current driver offers and fare limits",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverOffersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/drivers/dispatch": {
+      "post": {
+        "operationId": "driverDispatch",
+        "tags": ["Drivers"],
+        "summary": "Reconcile waiting offers for eligible driver",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DispatchResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/offers/{id}/negotiate": {
+      "post": {
+        "operationId": "negotiateOffer",
+        "tags": ["Offers"],
+        "summary": "Quote, counter, accept or decline",
+        "description": "Existing RPC locks and validates current offer and eligibility; accept sends the displayed fare.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NegotiateRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/offers/{id}/respond": {
+      "post": {
+        "operationId": "respondLegacyOffer",
+        "tags": ["Offers"],
+        "summary": "Accept or decline legacy non-negotiated offer",
+        "description": "",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["no-store"]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RespondRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -907,6 +3734,1925 @@
             "format": "uuid"
           }
         }
+      },
+      "Point": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lat", "lng"],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        }
+      },
+      "RouteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pickup", "dropoff", "vehicle"],
+        "properties": {
+          "pickup": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "vehicle": {
+            "type": "string",
+            "enum": ["car", "scooty", "bike"]
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["distanceKm", "durationMin", "polyline", "routingMode"],
+        "properties": {
+          "distanceKm": {
+            "type": "number",
+            "minimum": 0.1
+          },
+          "durationMin": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2880
+          },
+          "polyline": {
+            "type": "string"
+          },
+          "routingMode": {
+            "type": "string",
+            "enum": ["DRIVE", "TWO_WHEELER"],
+            "description": "TWO_WHEELER may fall back to DRIVE if unavailable."
+          }
+        }
+      },
+      "Estimate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "currency",
+          "vehicle",
+          "recommendedFare",
+          "minimumFare",
+          "maximumFare",
+          "route"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "enum": ["PKR"]
+          },
+          "vehicle": {
+            "type": "string",
+            "enum": ["car", "scooty", "bike"]
+          },
+          "recommendedFare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "minimumFare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "maximumFare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "route": {
+            "$ref": "#/components/schemas/Route"
+          }
+        }
+      },
+      "FareSettings": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["currency", "fares"],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "enum": ["PKR"]
+          },
+          "fares": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["vehicle", "baseFare", "perKm", "perMin", "minimumFare"],
+              "properties": {
+                "vehicle": {
+                  "type": "string",
+                  "enum": ["car", "scooty", "bike"]
+                },
+                "baseFare": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "perKm": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "perMin": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minimumFare": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              }
+            }
+          }
+        }
+      },
+      "AutocompleteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["input", "sessionToken", "near"],
+        "properties": {
+          "input": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "sessionToken": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "near": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lat", "lng"],
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lng": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "nullable": true
+          }
+        }
+      },
+      "Autocomplete": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["suggestions"],
+        "properties": {
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["placeId", "main", "secondary", "text"],
+              "properties": {
+                "placeId": {
+                  "type": "string"
+                },
+                "main": {
+                  "type": "string"
+                },
+                "secondary": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "PlaceDetailsRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["placeId", "sessionToken"],
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{5,300}$"
+          },
+          "sessionToken": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "PlaceDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["placeId", "address", "lat", "lng"],
+        "properties": {
+          "placeId": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        }
+      },
+      "ReverseGeocode": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["address", "placeId"],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "placeId": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "NearbyDrivers": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["drivers"],
+        "properties": {
+          "drivers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lat", "lng", "vehicle"],
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lng": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "vehicle": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "ProfileUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fullName", "phone", "city"],
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 20
+          },
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          }
+        }
+      },
+      "UpdatedProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "fullName", "phone", "city"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          }
+        }
+      },
+      "BookingRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rideId",
+          "pickup",
+          "dropoff",
+          "vehicle",
+          "expectedRecommendedFare",
+          "proposedFare"
+        ],
+        "properties": {
+          "rideId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Client-generated stable UUID; reuse on retry of the identical request."
+          },
+          "pickup": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "vehicle": {
+            "type": "string",
+            "enum": ["car", "scooty", "bike"]
+          },
+          "expectedRecommendedFare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "proposedFare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      },
+      "Ride": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "bookingCode",
+          "side",
+          "status",
+          "vehicle",
+          "pickup",
+          "dropoff",
+          "rideDate",
+          "rideTime",
+          "fare",
+          "recommendedFare",
+          "proposedFare",
+          "negotiated",
+          "distanceKm",
+          "durationMin",
+          "polyline",
+          "driver",
+          "rider",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bookingCode": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": ["rider", "driver"]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "searching",
+              "offered",
+              "driver_assigned",
+              "accepted",
+              "driver_arriving",
+              "arrived",
+              "ride_started",
+              "in_progress",
+              "completed",
+              "cancelled",
+              "expired"
+            ]
+          },
+          "vehicle": {
+            "type": "string",
+            "enum": ["car", "scooty", "bike"]
+          },
+          "pickup": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["address", "coordinates"],
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "coordinates": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["lat", "lng"],
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lng": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "nullable": true
+              }
+            }
+          },
+          "dropoff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["address", "coordinates"],
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "coordinates": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["lat", "lng"],
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lng": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "nullable": true
+              }
+            }
+          },
+          "rideDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "rideTime": {
+            "type": "string"
+          },
+          "fare": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "recommendedFare": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "nullable": true
+          },
+          "proposedFare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true
+          },
+          "negotiated": {
+            "type": "boolean"
+          },
+          "distanceKm": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true
+          },
+          "durationMin": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true
+          },
+          "polyline": {
+            "type": "string",
+            "nullable": true
+          },
+          "driver": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "phone", "vehicle", "plate", "rating"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "phone": {
+                "type": "string",
+                "nullable": true
+              },
+              "vehicle": {
+                "type": "string",
+                "nullable": true
+              },
+              "plate": {
+                "type": "string",
+                "nullable": true
+              },
+              "rating": {
+                "type": "number",
+                "nullable": true
+              }
+            },
+            "nullable": true
+          },
+          "rider": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "phone"],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              }
+            },
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RideHistory": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rides"],
+        "properties": {
+          "rides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ride"
+            }
+          }
+        }
+      },
+      "ActiveRide": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ride"],
+        "properties": {
+          "ride": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "bookingCode",
+              "side",
+              "status",
+              "vehicle",
+              "pickup",
+              "dropoff",
+              "rideDate",
+              "rideTime",
+              "fare",
+              "recommendedFare",
+              "proposedFare",
+              "negotiated",
+              "distanceKm",
+              "durationMin",
+              "polyline",
+              "driver",
+              "rider",
+              "createdAt",
+              "updatedAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "bookingCode": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string",
+                "enum": ["rider", "driver"]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "requested",
+                  "searching",
+                  "offered",
+                  "driver_assigned",
+                  "accepted",
+                  "driver_arriving",
+                  "arrived",
+                  "ride_started",
+                  "in_progress",
+                  "completed",
+                  "cancelled",
+                  "expired"
+                ]
+              },
+              "vehicle": {
+                "type": "string",
+                "enum": ["car", "scooty", "bike"]
+              },
+              "pickup": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["address", "coordinates"],
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "coordinates": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["lat", "lng"],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "lng": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "nullable": true
+                  }
+                }
+              },
+              "dropoff": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["address", "coordinates"],
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "coordinates": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["lat", "lng"],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "lng": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "nullable": true
+                  }
+                }
+              },
+              "rideDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "rideTime": {
+                "type": "string"
+              },
+              "fare": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "recommendedFare": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647,
+                "nullable": true
+              },
+              "proposedFare": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647,
+                "nullable": true
+              },
+              "negotiated": {
+                "type": "boolean"
+              },
+              "distanceKm": {
+                "type": "number",
+                "minimum": 0,
+                "nullable": true
+              },
+              "durationMin": {
+                "type": "number",
+                "minimum": 0,
+                "nullable": true
+              },
+              "polyline": {
+                "type": "string",
+                "nullable": true
+              },
+              "driver": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "name", "phone", "vehicle", "plate", "rating"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "phone": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "vehicle": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "plate": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "rating": {
+                    "type": "number",
+                    "nullable": true
+                  }
+                },
+                "nullable": true
+              },
+              "rider": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "phone"],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  }
+                },
+                "nullable": true
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "nullable": true
+          }
+        }
+      },
+      "TripPin": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pin"],
+        "properties": {
+          "pin": {
+            "type": "string",
+            "pattern": "^\\d{4}$",
+            "description": "Rider-only PIN. Never log or disclose to the driver before pickup."
+          }
+        }
+      },
+      "StartRide": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pin"],
+        "properties": {
+          "pin": {
+            "type": "string",
+            "pattern": "^\\d{4}$",
+            "writeOnly": true
+          }
+        }
+      },
+      "DriverRideStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["arriving", "arrived", "complete"]
+          }
+        }
+      },
+      "Tracking": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rideId", "status", "driverId", "location"],
+        "properties": {
+          "rideId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "searching",
+              "offered",
+              "driver_assigned",
+              "accepted",
+              "driver_arriving",
+              "arrived",
+              "ride_started",
+              "in_progress",
+              "completed",
+              "cancelled",
+              "expired"
+            ]
+          },
+          "driverId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lat", "lng", "heading", "updatedAt"],
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lng": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "heading": {
+                "type": "number",
+                "nullable": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "nullable": true
+          }
+        }
+      },
+      "LocationUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lat", "lng", "heading"],
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "heading": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 359.999999,
+            "nullable": true
+          }
+        }
+      },
+      "LocationReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["updatedAt"],
+        "properties": {
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RiderOffers": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["offers"],
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "driverId",
+                "driverName",
+                "driverRating",
+                "vehicleName",
+                "pickupDistanceKm",
+                "quoteFare",
+                "counterFare",
+                "negotiationState",
+                "expiresAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "driverId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "driverName": {
+                  "type": "string"
+                },
+                "driverRating": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "vehicleName": {
+                  "type": "string"
+                },
+                "pickupDistanceKm": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "quoteFare": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "counterFare": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "negotiationState": {
+                  "type": "string"
+                },
+                "expiresAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DriverOffers": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["offers"],
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "rideId",
+                "pickup",
+                "dropoff",
+                "expiresAt",
+                "vehicle",
+                "fare",
+                "pickupDistanceKm",
+                "distanceKm",
+                "durationMin",
+                "negotiated",
+                "quoteFare",
+                "counterFare",
+                "negotiationState",
+                "limits"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "rideId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "pickup": {
+                  "type": "string"
+                },
+                "dropoff": {
+                  "type": "string"
+                },
+                "expiresAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "vehicle": {
+                  "type": "string",
+                  "enum": ["car", "scooty", "bike"]
+                },
+                "fare": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "pickupDistanceKm": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "distanceKm": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "durationMin": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "negotiated": {
+                  "type": "boolean"
+                },
+                "quoteFare": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "counterFare": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "negotiationState": {
+                  "type": "string"
+                },
+                "limits": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["recommendedFare", "minimumFare", "maximumFare"],
+                  "properties": {
+                    "recommendedFare": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "minimumFare": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "maximumFare": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "NegotiateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rideId", "action", "fare"],
+        "properties": {
+          "rideId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "driver_quote",
+              "rider_counter",
+              "rider_accept",
+              "driver_accept_counter",
+              "decline"
+            ]
+          },
+          "fare": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true,
+            "description": "Whole PKR; required for quote/counter/accept, null for decline."
+          }
+        }
+      },
+      "RespondRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rideId", "accept"],
+        "properties": {
+          "rideId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accept": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OfferResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rideId"],
+        "properties": {
+          "rideId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DispatchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["refreshed"],
+        "properties": {
+          "refreshed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DriverApplication": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "status",
+          "mode",
+          "online",
+          "fullName",
+          "phone",
+          "email",
+          "city",
+          "homeAddress",
+          "emergencyContactName",
+          "emergencyContactPhone",
+          "licenceExpiry",
+          "licenceCategory",
+          "cnicMasked",
+          "hasLicence",
+          "adminNote"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["incomplete", "pending", "approved", "rejected", "suspended", "info_requested"]
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["driver", "passenger"]
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "homeAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "emergencyContactName": {
+            "type": "string",
+            "nullable": true
+          },
+          "emergencyContactPhone": {
+            "type": "string",
+            "nullable": true
+          },
+          "licenceExpiry": {
+            "type": "string",
+            "nullable": true
+          },
+          "licenceCategory": {
+            "type": "string",
+            "nullable": true
+          },
+          "cnicMasked": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasLicence": {
+            "type": "boolean"
+          },
+          "adminNote": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Vehicle": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "make", "model", "name", "modelYear", "color", "registration"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["car", "scooty", "bike"]
+          },
+          "make": {
+            "type": "string",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "modelYear": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2200,
+            "nullable": true
+          },
+          "color": {
+            "type": "string",
+            "nullable": true
+          },
+          "registration": {
+            "type": "string"
+          }
+        }
+      },
+      "DriverOverview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["application", "vehicles", "documents", "locationSharing"],
+        "properties": {
+          "application": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "userId",
+              "status",
+              "mode",
+              "online",
+              "fullName",
+              "phone",
+              "email",
+              "city",
+              "homeAddress",
+              "emergencyContactName",
+              "emergencyContactPhone",
+              "licenceExpiry",
+              "licenceCategory",
+              "cnicMasked",
+              "hasLicence",
+              "adminNote"
+            ],
+            "properties": {
+              "userId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "incomplete",
+                  "pending",
+                  "approved",
+                  "rejected",
+                  "suspended",
+                  "info_requested"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": ["driver", "passenger"]
+              },
+              "online": {
+                "type": "boolean"
+              },
+              "fullName": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "homeAddress": {
+                "type": "string",
+                "nullable": true
+              },
+              "emergencyContactName": {
+                "type": "string",
+                "nullable": true
+              },
+              "emergencyContactPhone": {
+                "type": "string",
+                "nullable": true
+              },
+              "licenceExpiry": {
+                "type": "string",
+                "nullable": true
+              },
+              "licenceCategory": {
+                "type": "string",
+                "nullable": true
+              },
+              "cnicMasked": {
+                "type": "string",
+                "nullable": true
+              },
+              "hasLicence": {
+                "type": "boolean"
+              },
+              "adminNote": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "nullable": true
+          },
+          "vehicles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vehicle"
+            }
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "type", "verified"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "verified": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "locationSharing": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RegisterDriver": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fullName",
+          "guardianName",
+          "dateOfBirth",
+          "gender",
+          "phone",
+          "email",
+          "homeAddress",
+          "city",
+          "emergencyContactName",
+          "emergencyContactPhone",
+          "cnic",
+          "licenceNo",
+          "licenceExpiry",
+          "licenceCategory"
+        ],
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "guardianName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date"
+          },
+          "gender": {
+            "type": "string",
+            "enum": ["female"]
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "homeAddress": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 300
+          },
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "emergencyContactName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "emergencyContactPhone": {
+            "type": "string"
+          },
+          "cnic": {
+            "type": "string",
+            "pattern": "^\\d{5}-?\\d{7}-?\\d$",
+            "writeOnly": true
+          },
+          "licenceNo": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 40,
+            "writeOnly": true
+          },
+          "licenceExpiry": {
+            "type": "string",
+            "format": "date"
+          },
+          "licenceCategory": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      },
+      "VehicleRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vehicleId", "kind", "make", "model", "modelYear", "color", "registration"],
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["car", "scooty", "bike"]
+          },
+          "make": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "modelYear": {
+            "type": "integer",
+            "minimum": 1990,
+            "maximum": 2200
+          },
+          "color": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+          },
+          "registration": {
+            "type": "string"
+          }
+        }
+      },
+      "SubmitDriver": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["correct", "terms", "background", "guidelines"],
+        "properties": {
+          "correct": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "terms": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "background": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "guidelines": {
+            "type": "boolean",
+            "enum": [true]
+          }
+        }
+      },
+      "DriverMode": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode"],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": ["driver", "passenger"]
+          }
+        }
+      },
+      "Availability": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["online"],
+        "properties": {
+          "online": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LocationConsent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["enabled"],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ConsentResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["locationSharing"],
+        "properties": {
+          "locationSharing": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AutocompleteResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Autocomplete"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "PlaceDetailsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlaceDetails"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ReverseGeocodeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReverseGeocode"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "RouteResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Route"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "NearbyDriversResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/NearbyDrivers"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "FareSettingsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/FareSettings"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "EstimateResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "UpdatedProfileResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdatedProfile"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "RideHistoryResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RideHistory"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "RideResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Ride"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ActiveRideResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ActiveRide"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TripPinResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TripPin"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TrackingResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Tracking"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "RiderOffersResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RiderOffers"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DriverOverviewResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DriverOverview"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DriverApplicationResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DriverApplication"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VehicleResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Vehicle"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ConsentResultResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ConsentResult"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "LocationReceiptResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationReceipt"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DriverOffersResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DriverOffers"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DispatchResultResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DispatchResult"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "OfferResultResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "requestId"],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/OfferResult"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
       }
     },
     "responses": {
@@ -1180,6 +5926,36 @@
             "description": "Responses must not be cached."
           }
         },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Resource absent or not owned by caller",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Ride, fare, application, action or availability conflicts with current state",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "No usable route found",
         "content": {
           "application/json": {
             "schema": {

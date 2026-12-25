@@ -23,23 +23,14 @@ import {
   stringValue,
 } from "./validation.ts";
 
+import { createMaps, type Maps } from "./maps.server.ts";
+import { handlePhase2, matchPhase2 } from "./phase2.server.ts";
+import type { Actor, Role } from "./ride-types.ts";
+
 const base = "/api/v1";
 export function isApiV1Path(path: string): boolean {
   return path === base || path.startsWith(base + "/");
 }
-
-type Role = "rider" | "driver" | "admin";
-type Actor = {
-  userId: string;
-  roles: Role[];
-  profile: {
-    id: string;
-    fullName: string;
-    phone: string | null;
-    city: string | null;
-    locationSharing: boolean;
-  };
-};
 
 function isRole(value: unknown): value is Role {
   return value === "rider" || value === "driver" || value === "admin";
@@ -166,6 +157,8 @@ function json(requestId: string, status: number, payload: JsonObject, extra?: He
 interface ApiOptions {
   backend?: Backend;
   limiter?: RateLimiter;
+  maps?: Maps;
+  now?: () => Date;
 }
 const routes = {
   "/health": "GET",
@@ -190,6 +183,8 @@ export function createApiV1Handler(options: ApiOptions = {}) {
       key: process.env["SUPABASE_PUBLISHABLE_KEY"],
     }));
   const limit = options.limiter ?? new RateLimiter();
+  const maps = options.maps ?? createMaps();
+  const now = options.now ?? (() => new Date());
 
   const byIdentity = async (kind: string, value: string, max: number, window: number) => {
     limit.take(`${kind}:${await fingerprint(value)}`, max, window);
@@ -200,16 +195,18 @@ export function createApiV1Handler(options: ApiOptions = {}) {
     try {
       const url = new URL(request.url);
       const path = url.pathname.slice(base.length);
-      if (!isApiV1Path(url.pathname) || !isRoute(path)) {
+      const phase2 = matchPhase2(path);
+      const methods = isRoute(path) ? routes[path] : phase2?.methods;
+      if (!isApiV1Path(url.pathname) || !methods) {
         throw new ApiError(404, "NOT_FOUND", "API endpoint not found.");
       }
-      if (request.method !== routes[path]) {
+      if (!methods.split(", ").includes(request.method)) {
         return json(
           requestId,
           405,
           { error: { code: "METHOD_NOT_ALLOWED", message: "Method not allowed." } },
           {
-            Allow: routes[path],
+            Allow: methods,
           },
         );
       }
@@ -227,6 +224,20 @@ export function createApiV1Handler(options: ApiOptions = {}) {
 
       // Instance-wide budget caps upstream work. No spoofable forwarded-IP header is trusted.
       limit.take("global:api", 600, minute);
+      if (phase2) {
+        const token = bearerToken(request);
+        await byIdentity("session", token, 60, minute);
+        const actor = await authenticate(backend, token);
+        await byIdentity("user", actor.userId, 60, minute);
+        requireRole(actor, "rider", "driver", "admin");
+        const result = await handlePhase2(
+          { backend, token, actor, now, limit: byIdentity },
+          maps,
+          phase2,
+          request,
+        );
+        return success(result.data, result.status);
+      }
       if (path === "/me" || path === "/auth/logout") {
         const token = bearerToken(request);
         await byIdentity("session", token, 60, minute);

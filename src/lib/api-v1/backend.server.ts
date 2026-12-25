@@ -5,6 +5,40 @@ export interface BackendReply {
   status: number;
   data: unknown;
 }
+export const readTables = [
+  "profiles",
+  "user_roles",
+  "drivers",
+  "vehicles",
+  "driver_documents",
+  "fare_settings",
+  "app_settings",
+  "ride_requests",
+  "ride_offers",
+  "driver_locations",
+  "emergency_contacts",
+  "pool_routes",
+] as const;
+export type ReadTable = (typeof readTables)[number];
+export const writeTables = [
+  "profiles",
+  "drivers",
+  "vehicles",
+  "ride_requests",
+  "driver_locations",
+] as const;
+export type WriteTable = (typeof writeTables)[number];
+export const rideRpcs = [
+  "nearby_drivers",
+  "dispatch_tick",
+  "rider_driver_quotes",
+  "driver_negotiation_offers",
+  "driver_offer_fare_limits",
+  "negotiate_ride_offer",
+  "respond_ride_offer",
+  "start_assigned_ride",
+] as const;
+export type RideRpc = (typeof rideRpcs)[number];
 export interface Backend {
   auth(
     path: string,
@@ -12,11 +46,16 @@ export interface Backend {
     body?: JsonObject,
     token?: string,
   ): Promise<BackendReply>;
-  read(
-    table: "profiles" | "user_roles",
+  read(table: ReadTable, parameters: URLSearchParams, token: string): Promise<BackendReply>;
+  write(
+    table: WriteTable,
+    method: "POST" | "PATCH",
     parameters: URLSearchParams,
+    body: JsonObject,
     token: string,
+    upsert?: boolean,
   ): Promise<BackendReply>;
+  rpc(name: RideRpc, body: JsonObject, token: string): Promise<BackendReply>;
 }
 
 export interface BackendConfig {
@@ -48,9 +87,10 @@ export function createSupabaseBackend(
 ): Backend {
   async function call(
     path: string,
-    method: "GET" | "POST",
+    method: "GET" | "POST" | "PATCH",
     body?: JsonObject,
     token?: string,
+    prefer?: string,
   ): Promise<BackendReply> {
     const { url, key } = getConfig();
     if (!url || !key || !isPublishableKey(key)) throw unavailable();
@@ -78,6 +118,7 @@ export function createSupabaseBackend(
     if (token) headers.set("Authorization", `Bearer ${token}`);
     else if (!key.startsWith("sb_publishable_")) headers.set("Authorization", `Bearer ${key}`);
     if (body !== undefined) headers.set("Content-Type", "application/json");
+    if (prefer) headers.set("Prefer", prefer);
 
     let response: Response;
     try {
@@ -130,9 +171,31 @@ export function createSupabaseBackend(
       return call(`/auth/v1${path}`, method, body, token);
     },
     read(table, parameters, token) {
-      if (table !== "profiles" && table !== "user_roles") throw upstreamInvalid();
+      if (!readTables.includes(table)) throw upstreamInvalid();
       if (!token) throw unavailable();
       return call(`/rest/v1/${table}?${parameters.toString()}`, "GET", undefined, token);
+    },
+    write(table, method, parameters, body, token, upsert = false) {
+      if (!writeTables.includes(table) || !token || (method !== "POST" && method !== "PATCH"))
+        throw upstreamInvalid();
+      if (upsert && (method !== "POST" || table !== "driver_locations")) throw upstreamInvalid();
+      // PATCH must always be explicitly scoped; controllers additionally check ownership.
+      if (
+        method === "PATCH" &&
+        !["id", "user_id"].some((k) => parameters.get(k)?.startsWith("eq."))
+      )
+        throw upstreamInvalid();
+      return call(
+        `/rest/v1/${table}?${parameters.toString()}`,
+        method,
+        body,
+        token,
+        upsert ? "resolution=merge-duplicates,return=representation" : "return=representation",
+      );
+    },
+    rpc(name, body, token) {
+      if (!rideRpcs.includes(name) || !token) throw upstreamInvalid();
+      return call(`/rest/v1/rpc/${name}`, "POST", body, token);
     },
   };
 }

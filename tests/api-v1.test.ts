@@ -98,7 +98,7 @@ test("health is local liveness, with no Supabase call or cache", async () => {
 });
 test("unknown endpoints and wrong methods are JSON errors", async () => {
   const { request, calls } = setup();
-  assert.equal((await request("/rides")).status, 404);
+  assert.equal((await request("/not-a-route")).status, 404);
   const wrong = await request("/auth/login");
   assert.equal(wrong.status, 405);
   assert.equal(wrong.headers.get("allow"), "POST");
@@ -448,7 +448,7 @@ test("OTP guesses share a normalized email quota across purposes", async () => {
   assert.equal(blocked.status, 429);
   assert.equal(calls.length, 10);
 });
-test("OpenAPI lists the eight implemented routes and their actual auth requirements", async () => {
+test("OpenAPI retains the eight foundation routes and their actual auth requirements", async () => {
   const spec = JSON.parse(
     readFileSync(new URL("../docs/api-v1.openapi.json", import.meta.url), "utf8"),
   );
@@ -463,7 +463,7 @@ test("OpenAPI lists the eight implemented routes and their actual auth requireme
     "/auth/logout": "post",
     "/me": "get",
   };
-  assert.deepEqual(Object.keys(spec.paths).sort(), Object.keys(methods).sort());
+  assert.ok(Object.keys(methods).every((path) => Object.hasOwn(spec.paths, path)));
   for (const [path, method] of Object.entries(methods)) {
     const op = spec.paths[path][method];
     assert.deepEqual(
