@@ -11,8 +11,11 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:api": "node --test tests/api-v1.test.ts tests/api-v1-phase2.test.ts tests/api-v1-phase3.test.ts",
-    "test:watch": "vitest"
+    "test:api": "node --test tests/api-v1.test.ts tests/api-v1-phase2.test.ts tests/api-v1-phase3.test.ts tests/api-v1-phase4.integration.test.ts",
+    "test:watch": "vitest",
+    "test:api:integration": "node --test tests/api-v1-phase4.integration.test.ts",
+    "api:mock": "node scripts/api-v1-mock.ts",
+    "api:postman": "node scripts/generate-api-v1-postman.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

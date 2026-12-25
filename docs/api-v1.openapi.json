@@ -2,13 +2,13 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Pink Wheel Mobile REST API",
-    "version": "1.0.0-phase3",
-    "description": "Phase 1\u20133 development-branch contract; not deployed. APNs remote delivery and device registration are explicitly unavailable pending infrastructure approval. Only listed working operations are implemented. Never use production credentials for development or testing."
+    "version": "1.0.0-phase4",
+    "description": "Phase 1–4 development-branch contract; not deployed. Phase 4 adds isolated tests, audit and Postman documentation; no new API operations. APNs remote delivery and device registration are explicitly unavailable pending infrastructure approval. Only listed working operations are implemented. Never use production credentials for development or testing."
   },
   "servers": [
     {
-      "url": "http://localhost:3000/api/v1",
-      "description": "Example local development server; configure a non-production backend."
+      "url": "http://127.0.0.1:8787/api/v1",
+      "description": "Isolated in-memory fixture only; start npm run api:mock. No production service is contacted."
     }
   ],
   "tags": [

@@ -1,4 +1,4 @@
-# Pink Wheel REST API v1 — phases 1–3
+# Pink Wheel REST API v1 — phases 1–4
 
 This is the **development-branch contract**, not a published endpoint. It adds a
 native-client API without changing the web UI, database schema, migration records,
@@ -21,8 +21,21 @@ MCP routes retain their existing paths. The proposed production base URL is
 | GET    | /me                        | User access JWT; own profile and server-resolved roles |
 
 Full request/response schemas: [api-v1.openapi.json](api-v1.openapi.json).
-The OpenAPI document can be imported into Swagger tools or Postman. No production
-URL is enabled as a default server in the spec.
+The OpenAPI document can be imported into Swagger tools or Postman. Its default
+is a loopback-only fixture, not a deployed backend.
+
+## Phase 4 — isolated verification and release gate
+
+- [Postman collection](api-v1.postman_collection.json) and [local runner instructions](api-v1-postman.md)
+- [Source security audit](api-v1-security-audit.md)
+- [APNs requirements](api-v1-apns-readiness.md)
+- [Deployment readiness and approvals](api-v1-deployment-readiness.md)
+
+Use Node 24+ to run `npm run test:api`, `npm run api:mock` and `npm run api:postman`.
+The 65-operation contract includes two explicitly unavailable APNs operations.
+The isolated fixture is appropriate for native client development, not real trips.
+Production release is **NO-GO** until the documented security and staging gates
+are closed. Phase 4 changes no application runtime code, schema or credentials.
 
 ## Reusing existing infrastructure
 
