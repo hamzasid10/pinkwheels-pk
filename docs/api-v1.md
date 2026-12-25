@@ -1,4 +1,4 @@
-# Pink Wheel REST API v1 — phases 1 and 2
+# Pink Wheel REST API v1 — phases 1–3
 
 This is the **development-branch contract**, not a published endpoint. It adds a
 native-client API without changing the web UI, database schema, migration records,
@@ -151,8 +151,8 @@ defined in the OpenAPI contract.
 ### Explicitly out of scope / future work
 
 Native document upload/verification, Apple/Google native OAuth, SMS OTP,
-password reset/account deletion, Pink Pool operations, ratings, earnings,
-SOS, push delivery, true native Realtime subscription integration and SwiftUI
+password reset/account deletion, remote push delivery and device registration,
+true native Realtime subscription integration and SwiftUI
 application work. Existing website implementations remain untouched.
 The pre-existing DB allows participant-level ride selection; the new API
 redacts Trip PINs, but does not change direct Supabase permissions. Direct web
@@ -179,7 +179,7 @@ environment values, accepts modern/legacy keys, and supports the Auth endpoints,
 email templates and OTP types in a controlled test project. Confirm session
 refresh/logout behavior, RLS, suspension and role permissions end-to-end. No live
 signup, OTP, logout, map request, profile access, booking, offer, location or
-other production operation should be used for phase 1/2 testing. Run the full existing website suite and build before any merge or
+other production operation should be used for phase 1–3 testing. Run the full existing website suite and build before any merge or
 deployment. Do not modify database policies, credentials or hosting settings
 without separate approval.
 
@@ -198,7 +198,7 @@ npm run test:api
 ```
 
 These Node tests use built-in fetch/Response objects and injected fake Auth,
-PostgREST and Maps gateway responses. They verify request/response contracts and
+PostgREST, Maps gateway and SOS transport responses. They verify request/response contracts and
 API validation; mocked database triggers do not prove real SQL concurrency,
 RLS or credential configuration. No npm packages are needed for this isolated suite, and it makes no
 real network calls. The existing `npm test` (Vitest) and `npm run build` remain
@@ -207,3 +207,115 @@ do not need alteration.
 
 Reference: [Supabase Auth HTTP API](https://supabase.com/docs/reference/self-hosting-auth)
 and [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys).
+
+## Phase 3 — Pink Pool, safety, ratings, earnings and notification snapshots
+
+All Phase 3 endpoints use the existing authenticated caller JWT, with explicit
+ownership checks and existing RLS. No service-role key, new DB table, schema
+migration, Lovable AI call or modification to the web/Capacitor routes is included.
+
+| Module                    | Methods and paths (relative to /api/v1)                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Pink Pool browse & search | GET /pool/routes; POST /pool/search                                                                                                |
+| Publish & manage          | POST /pool/routes; GET/PATCH /pool/routes/{id}; GET /pool/my-routes; GET /pool/routes/{id}/requests; POST /pool/routes/{id}/status |
+| Seats                     | POST /pool/routes/{id}/seats; GET /pool/my-seats; POST /pool/seats/{id}/respond; GET /pool/seats/{id}/pin                          |
+| Ratings                   | GET/POST /rides/{id}/rating; GET/POST /pool/seats/{id}/rating; GET /drivers/reviews                                                |
+| Earnings                  | GET /drivers/earnings                                                                                                              |
+| SOS                       | POST /sos; GET /sos/{id}                                                                                                           |
+| Notifications             | GET /notifications; GET /notifications/capabilities                                                                                |
+| Reserved push endpoints   | POST /notifications/devices; DELETE /notifications/devices/{id} (both 503 PUSH_NOT_CONFIGURED; no token storage or delivery)       |
+
+### Pink Pool
+
+- Driver publishes an owned registered vehicle route using a stable client routeId,
+  pickup and drop-off coordinates, departure date/time in Pakistan local time,
+  price per seat, flexible minutes, total seats (1–6 car, 1 two-wheeler), maximum
+  route deviation (1–3 km) and notes. Existing Maps gateway resolves addresses
+  and computes route distance, duration and polyline. No client supplied driver
+  ID, distance, route geometry, available seats or status is accepted.
+- Browse lists up to 100 upcoming routes. Search supplies departureDate, pickup,
+  dropoff and seats. It matches direction and estimated perpendicular distance
+  to the stored route polyline, not actual driving detour distance. Legacy routes
+  without valid polyline remain browsable but cannot be matched/booked through
+  this API; use existing web flow for those. No AI matcher is invoked.
+- Rider reviews price and uses stable seatId and expectedFare, coordinates and
+  emergencyPhone. The API validates route proximity and direction, then inserts a
+  pending request. Existing SQL locks enforce duplicate and capacity restrictions
+  and calculate fare from current route price. If a price edit races insertion,
+  actual saved fare is returned with fareChanged=true; rider may cancel pending
+  request and must review the actual fare before proceeding. Retries of the same
+  existing ID return the existing record, never create another seat.
+- Owner sees own route requests, accepts/declines pending, or cancels accepted
+  seats; rider cancels own pending/accepted seats before route starts. Route edits
+  are blocked after confirmed seats. Start requires all accepted passengers' PINs,
+  verified on the server (five attempts per 15 minutes per user), and checks no
+  existing active assigned ride or started pool. Complete/cancel uses existing
+  DB status cascade to update passengers. No PIN or emergency contact appears
+  in seat lists; only accepted rider gets own PIN before start.
+- Production release gate: seat capacity/duplicate triggers use row locks, but
+  existing schema does not atomically tie pool PIN confirmation to route start or
+  prevent every cross-interface lifecycle race. The API uses scoped conditional
+  updates, including route updated_at, but the legacy web client's direct
+  Supabase permissions remain; DB-level PIN/start/seat transitions and route
+  concurrency need separately approved hardening and staging tests. Pool route
+  location sharing is not implemented; existing driver_locations RLS only
+  permits assigned single-ride tracking.
+
+### Ratings and earnings
+
+Ratings share existing ratings/pool_ratings validation and driver-rating refresh
+triggers. One review per completed trip; rider and driver IDs are derived from
+the trip and authenticated caller. Driver reviews include both sources and omit
+rater IDs; no reviews means null average. Earnings reuse driverTotals from the
+existing driver profile: completed ride fares plus completed owned pool seat
+fares, with each completed route counted once. These are **gross PKR fares**, not
+payouts, balances, commissions or net income. History scans are bounded (5,000
+rows per source / seat total, paginated in batches); oversized histories fail
+rather than silently return a partial total. No live transactional snapshot is
+guaranteed across concurrent updates.
+
+### SOS
+
+POST /sos saves an emergency complaint in the existing admin emergency queue
+before any delivery attempt. Supply alertId (client UUID), rideId (own ride or
+null), location (lat/lng or null) and note (max 500 chars or null). Pool riders
+can send unlinked alerts, as in the existing web flow. Never link a stranger's
+ride. GET /sos/{id} returns only your alert status and admin resolved flag.
+Retries of the same alertId do not resend WhatsApp. If persistence succeeded but
+delivery failed or runtime stopped before sending, no automatic retry exists.
+Delivery is best-effort using the same Twilio connector endpoint and existing
+environment variable names as the website; native API requires explicit
+SOS_WHATSAPP_TO and TWILIO_WHATSAPP_FROM, as well as the existing connector
+keys. Unlike the web function, it does not fall back to a hardcoded recipient.
+It does not read, reveal or change secrets during development. "sent" means
+provider accepted the request, not verified delivery or emergency response.
+No guarantee anyone is monitoring the admin queue; the app must show local
+emergency contact options, inability to save, and delivery status distinctly.
+Current shared API auth/profile suspension and rate limits apply; safety flow
+availability, durable delivery retry, correct monitored destination and failure
+handling must be verified before release. Do not test using real emergency alerts.
+
+### Notification preparation and missing push infrastructure
+
+GET /notifications returns a private, bounded current-state snapshot of own ride,
+offer, seat, owned route and SOS status. IDs combine resource ID, state and
+timestamp; native UI may poll every 5–15 seconds while foregrounded, deduplicate
+IDs locally and refresh the appropriate detail. This is not a durable event
+history or unread counter; intermediate states may be missed. Offer notifications
+are scoped to the driver, and rider quote updates can change ride updated_at.
+No PIN, GPS, emergency message, device token, contact phone or other rider
+identity is returned. There is no remote, background or lock-screen delivery.
+
+Repository audit found no persistent private APNs device registry, APNs sender
+or background dispatch/outbox worker. The Capacitor AppDelegate has registration
+callbacks, which do not establish server delivery. GET /notifications/capabilities
+reports the current disabled status. Reserved registration/unregistration routes
+fail closed with 503 PUSH_NOT_CONFIGURED, never parsing or storing APNs tokens.
+To enable remote push, separately authorize a protected device-token registry
+with ownership, token rotation/revocation and account deletion handling, APNs
+topic and server-side provider credentials or a connected push provider,
+a trusted event delivery worker with idempotency/outbox and retry handling,
+appropriate Apple entitlements, and staging/sandbox-device tests. Do not put
+tokens in public profile data or user metadata. No provider credentials, Apple
+team settings or existing TestFlight application are changed. No remote push
+implementation or delivery is claimed until that work is approved and tested.

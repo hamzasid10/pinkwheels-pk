@@ -18,6 +18,10 @@ export const readTables = [
   "driver_locations",
   "emergency_contacts",
   "pool_routes",
+  "pool_seat_requests",
+  "ratings",
+  "pool_ratings",
+  "complaints",
 ] as const;
 export type ReadTable = (typeof readTables)[number];
 export const writeTables = [
@@ -26,6 +30,11 @@ export const writeTables = [
   "vehicles",
   "ride_requests",
   "driver_locations",
+  "pool_routes",
+  "pool_seat_requests",
+  "ratings",
+  "pool_ratings",
+  "complaints",
 ] as const;
 export type WriteTable = (typeof writeTables)[number];
 export const rideRpcs = [
@@ -179,6 +188,9 @@ export function createSupabaseBackend(
       if (!writeTables.includes(table) || !token || (method !== "POST" && method !== "PATCH"))
         throw upstreamInvalid();
       if (upsert && (method !== "POST" || table !== "driver_locations")) throw upstreamInvalid();
+      // Ratings and safety alerts are append-only for mobile clients.
+      if (method !== "POST" && ["ratings", "pool_ratings", "complaints"].includes(table))
+        throw upstreamInvalid();
       // PATCH must always be explicitly scoped; controllers additionally check ownership.
       if (
         method === "PATCH" &&

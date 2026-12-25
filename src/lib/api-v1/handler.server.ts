@@ -25,6 +25,8 @@ import {
 
 import { createMaps, type Maps } from "./maps.server.ts";
 import { handlePhase2, matchPhase2 } from "./phase2.server.ts";
+import { handlePhase3, matchPhase3 } from "./phase3.server.ts";
+import { createSosTransport, type SosTransport } from "./safety.server.ts";
 import type { Actor, Role } from "./ride-types.ts";
 
 const base = "/api/v1";
@@ -151,13 +153,17 @@ function json(requestId: string, status: number, payload: JsonObject, extra?: He
   headers.set("Cache-Control", "no-store");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Request-Id", requestId);
-  return new Response(JSON.stringify({ ...payload, requestId }), { status, headers });
+  return new Response(JSON.stringify({ ...payload, requestId }), {
+    status,
+    headers,
+  });
 }
 
 interface ApiOptions {
   backend?: Backend;
   limiter?: RateLimiter;
   maps?: Maps;
+  sos?: SosTransport;
   now?: () => Date;
 }
 const routes = {
@@ -184,6 +190,7 @@ export function createApiV1Handler(options: ApiOptions = {}) {
     }));
   const limit = options.limiter ?? new RateLimiter();
   const maps = options.maps ?? createMaps();
+  const sos = options.sos ?? createSosTransport();
   const now = options.now ?? (() => new Date());
 
   const byIdentity = async (kind: string, value: string, max: number, window: number) => {
@@ -196,7 +203,8 @@ export function createApiV1Handler(options: ApiOptions = {}) {
       const url = new URL(request.url);
       const path = url.pathname.slice(base.length);
       const phase2 = matchPhase2(path);
-      const methods = isRoute(path) ? routes[path] : phase2?.methods;
+      const phase3 = matchPhase3(path);
+      const methods = isRoute(path) ? routes[path] : (phase2?.methods ?? phase3?.methods);
       if (!isApiV1Path(url.pathname) || !methods) {
         throw new ApiError(404, "NOT_FOUND", "API endpoint not found.");
       }
@@ -204,7 +212,12 @@ export function createApiV1Handler(options: ApiOptions = {}) {
         return json(
           requestId,
           405,
-          { error: { code: "METHOD_NOT_ALLOWED", message: "Method not allowed." } },
+          {
+            error: {
+              code: "METHOD_NOT_ALLOWED",
+              message: "Method not allowed.",
+            },
+          },
           {
             Allow: methods,
           },
@@ -224,18 +237,16 @@ export function createApiV1Handler(options: ApiOptions = {}) {
 
       // Instance-wide budget caps upstream work. No spoofable forwarded-IP header is trusted.
       limit.take("global:api", 600, minute);
-      if (phase2) {
+      if (phase2 || phase3) {
         const token = bearerToken(request);
         await byIdentity("session", token, 60, minute);
         const actor = await authenticate(backend, token);
         await byIdentity("user", actor.userId, 60, minute);
         requireRole(actor, "rider", "driver", "admin");
-        const result = await handlePhase2(
-          { backend, token, actor, now, limit: byIdentity },
-          maps,
-          phase2,
-          request,
-        );
+        const context = { backend, token, actor, now, limit: byIdentity };
+        const result = phase2
+          ? await handlePhase2(context, maps, phase2, request)
+          : await handlePhase3(context, maps, sos, phase3!, request);
         return success(result.data, result.status);
       }
       if (path === "/me" || path === "/auth/logout") {
@@ -278,7 +289,12 @@ export function createApiV1Handler(options: ApiOptions = {}) {
         const password = stringValue(body["password"], 1, 1024);
         await byIdentity("login", email, 8, quarterHour);
         return success(
-          session(await backend.auth("/token?grant_type=password", "POST", { email, password })),
+          session(
+            await backend.auth("/token?grant_type=password", "POST", {
+              email,
+              password,
+            }),
+          ),
         );
       }
 
