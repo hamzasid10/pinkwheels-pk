@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
+import { signInWithSocial, socialErrorMessage, type SocialProvider } from "@/lib/social-auth";
 import { cn } from "@/lib/utils";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { COUNTRY_CODES, OtpVerify, otpErrorMessage, toE164 } from "@/components/OtpVerify";
@@ -60,6 +60,19 @@ function AuthPage() {
   const lock = useRef(false);
 
   useEffect(() => {
+    // OAuth errors may arrive in the callback URL after the page reloads.
+    const callback = new URL(window.location.href);
+    const hash = new URLSearchParams(callback.hash.slice(1));
+    if (hash.has("error") || callback.searchParams.has("error")) {
+      const description = hash.get("error_description") ?? callback.searchParams.get("error_description") ?? "";
+      const cancelled = /access_denied|cancel/i.test(hash.get("error") ?? callback.searchParams.get("error") ?? "");
+      toast.error(cancelled ? "Sign-in was cancelled." : /provider.*(not supported|not enabled|disabled)/i.test(description)
+        ? "This sign-in method is not available yet. Please use email."
+        : "Sign-in could not be completed. Please try again or use email.");
+      if (hash.has("error")) callback.hash = "";
+      for (const key of ["error", "error_code", "error_description", "state"]) callback.searchParams.delete(key);
+      window.history.replaceState(window.history.state, "", callback.pathname + callback.search + callback.hash);
+    }
     supabase.auth.getSession().then(({ data }) => {
       if (data.session && step === "form") goNext();
     });
@@ -154,24 +167,17 @@ function AuthPage() {
     navigate({ to: "/dashboard" });
   }
 
-  async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""), extraParams: { prompt: "select_account" } });
-    if (r.error) return toast.error("Google sign-in failed");
-    if (r.redirected) return;
-    goNext();
-  }
-
-  async function apple() {
+  async function social(provider: SocialProvider) {
     if (lock.current) return;
     lock.current = true;
     setBusy(true);
     try {
-      const r = await lovable.auth.signInWithOAuth("apple", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : "") });
-      if (r.error) return toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
-      if (r.redirected) return;
-      goNext();
-    } catch {
-      toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
+      const callback = new URL("/auth", window.location.origin);
+      if (next) callback.searchParams.set("next", next);
+      const result = await signInWithSocial(provider, callback.href);
+      if (result === "signed-in") goNext();
+    } catch (err) {
+      toast.error(socialErrorMessage(provider, err));
     } finally {
       lock.current = false;
       setBusy(false);
@@ -382,8 +388,8 @@ function AuthPage() {
                     <>
                       <div className="my-5 flex items-center gap-3 text-xs font-normal text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
                       <div className="space-y-3">
-                        <AppleSignInButton onContinue={apple} disabled={busy} />
-                        <GoogleSignInButton onContinue={google} disabled={busy} />
+                        <AppleSignInButton onContinue={() => social("apple")} disabled={busy} />
+                        <GoogleSignInButton onContinue={() => social("google")} disabled={busy} />
                       </div>
                       {mode === "signup" && role === "driver" && (
                         <p className="mt-3 text-center text-xs font-normal leading-5 text-muted-foreground">Apple and Google sign-up create a rider account. Use email to register as a driver.</p>
