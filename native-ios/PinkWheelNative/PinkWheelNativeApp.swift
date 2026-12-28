@@ -171,16 +171,22 @@ struct Dashboard: View {
             if model.isDriver {
                 shell("Drive") { DriverScreen() }
                     .tabItem { Label("Drive", systemImage: "steeringwheel") }
+                shell("Trips") { DriverTrips() }
+                    .tabItem { Label("Trips", systemImage: "clock") }
+                shell("Earnings") { DriverEarnings() }
+                    .tabItem { Label("Earnings", systemImage: "banknote") }
+                shell("Account") { DriverAccount() }
+                    .tabItem { Label("Account", systemImage: "person.crop.circle") }
             } else {
                 shell("Pink Wheel") { RiderScreen() }
                     .tabItem { Label("Ride", systemImage: "map") }
+                shell("Pink Pool") { PoolScreen() }
+                    .tabItem { Label("Pool", systemImage: "person.2") }
+                shell("Activity") { ActivityScreen() }
+                    .tabItem { Label("Activity", systemImage: "clock") }
+                shell("Account") { AccountScreen() }
+                    .tabItem { Label("Account", systemImage: "person.crop.circle") }
             }
-            shell("Pink Pool") { PoolScreen() }
-                .tabItem { Label("Pool", systemImage: "person.2") }
-            shell("Activity") { ActivityScreen() }
-                .tabItem { Label("Activity", systemImage: "clock") }
-            shell("Account") { AccountScreen() }
-                .tabItem { Label("Account", systemImage: "person.crop.circle") }
         }
         .sheet(isPresented: $safety) { NavigationStack { SafetyScreen() } }
     }
@@ -190,6 +196,15 @@ struct Dashboard: View {
                 .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
+                        if title == "Pink Wheel" && !model.isDriver {
+                            Menu {
+                                NavigationLink("Driver Mode") { DriverApplicationScreen() }
+                                NavigationLink("My rides") { ActivityScreen() }
+                                NavigationLink("Pink Pool") { PoolScreen() }
+                                NavigationLink("My profile") { AccountScreen() }
+                                Button("Safety") { safety = true }
+                            } label: { Image(systemName: "line.3.horizontal").accessibilityLabel("Account menu") }
+                        }
                         Text("FIXTURE").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
                     }
                     ToolbarItem(placement: .topBarTrailing) {
