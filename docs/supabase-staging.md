@@ -1,0 +1,18 @@
+# Pink Wheel Supabase staging
+
+Branch `migration/pink-wheel-supabase-auth` keeps the existing default build. Use an isolated deployment for the new backend. Do not overwrite the credentials in the live Lovable environment.
+
+## Configuration
+
+- Build with `npm run build -- --mode pinkwheel`. Set both public Vite variables and runtime variables listed in `.env.pinkwheel` on the isolated host. Existing host variables can override mode files.
+- Set `SUPABASE_SERVICE_ROLE_KEY` to the personal project's server-only sb_secret_ key through the deployment secret manager. Never put it in VITE_ variables or commit it.
+- Configure GOOGLE_API_KEY (domain-restricted browser map key), GOOGLE_MAPS_API_KEY, TWILIO_API_KEY and LOVABLE_API_KEY in the server environment. The gateway integrations still require Lovable. Confirm SOS_WHATSAPP_TO and TWILIO_WHATSAPP_FROM with the operator before testing any outbound message.
+- In Google and Apple developer settings register https://vdvigmaqvjtxvtttldwf.supabase.co/auth/v1/callback for the web OAuth flow. Enter provider secrets directly in the new project's Auth dashboard. Allow only intended app redirects. Native Swift builds require separate confirmation of bundle ID, client and callback handling.
+- Node 22+ from the repo root can run `node scripts/check-pink-wheel.test.mjs` without live credentials. Run `node --env-file=.env.pinkwheel scripts/check-pink-wheel.mjs` in the staging server environment with real server secrets. This read-only check tests project configuration, privileged Auth access, enabled providers, private storage and fares. It does not exercise live Maps, Twilio, Apple or Google.
+
+## Release gates
+
+1. Check role grants separately from RLS. Client table grants were withheld for migration. Verify a rider cannot read unrelated trips, documents or precise driver locations. Dashboard uploads rely on driver folder paths, not owner_id.
+2. With test accounts verify email signup, recovery, Google and Apple login, private document access, a nearby matching driver receiving a request, quote, counter, acceptance, location tracking and completion. Test realtime reconnect, cancellation and declined requests. Use a controlled recipient for SOS.
+3. Freeze new writes at the original backend during a planned cutover. Verify no active trips, reconcile new or changed rows, Auth identities and documents. Keep old sessions and stale GPS out. Confirm counts and integrity again.
+4. Switch only after checks pass. Retain the previous deployment and backend. If rollback is necessary, stop writes and reconcile any post-switch changes before reverting. Do not allow two independent writable dispatch systems.
