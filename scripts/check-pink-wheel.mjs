@@ -5,6 +5,7 @@ import { parseEnv } from 'node:util';
 
 const expected = parseEnv(readFileSync(new URL('../.env.pinkwheel', import.meta.url), 'utf8'));
 const env = process.env;
+const backendOnly = process.argv.includes('--backend-only');
 const missing = [];
 for (const [name, value] of Object.entries(expected)) {
   if (env[name] !== value) missing.push(name);
@@ -32,7 +33,9 @@ const bucket = await (await check('/storage/v1/bucket/driver-docs', secret)).jso
 if (bucket.public !== false || bucket.file_size_limit !== 10485760) throw Error('Check private driver-docs settings');
 const fares = await (await check('/rest/v1/fare_settings?select=vehicle',secret)).json();
 if (!['car','bike','scooty'].every(kind => fares.some(row=>row.vehicle===kind))) throw Error('Missing fare settings');
-for (const provider of ['email','google','apple']) {
+for (const provider of (backendOnly ? ['email'] : ['email','google','apple'])) {
   if (!settings.external?.[provider]) throw Error('Provider not enabled: ' + provider);
 }
-console.log('Project, Auth providers, admin credentials, driver bucket and fares checked. Run sign-in and device tests before publishing.');
+console.log(backendOnly
+  ? 'Backend checks passed. Google and Apple sign-in excluded. No release approval.'
+  : 'Project, Auth providers, admin credentials, driver bucket and fares checked. Run sign-in and device tests before publishing.');
