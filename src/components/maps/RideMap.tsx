@@ -56,14 +56,19 @@ export function RideMap({ ride, className = "h-60", track = true }: { ride: Ride
 }
 
 /** Driver side: while enabled, sends her GPS position every ~10s. */
-export function useShareLocation(driverId: string | undefined, enabled: boolean) {
+export function useShareLocation(driverId: string | undefined, enabled: boolean, onPosition?: (point:LatLng|null)=>void) {
   const last = useRef(0);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (!enabled || !driverId || !("geolocation" in navigator)) return;
+    onPosition?.(null);
+    setError(null);
+    if (!enabled || !driverId) return;
+    if (!navigator.geolocation) {setError("Location unavailable on this device.");return}
+    let live=true;
     last.current = 0;
     let latest: GeolocationPosition | null = null;
     const send = async (pos: GeolocationPosition) => {
+      if(!live) return;
       const now = Date.now();
       if (now - last.current < 10000) return;
       last.current = now;
@@ -71,9 +76,12 @@ export function useShareLocation(driverId: string | undefined, enabled: boolean)
         driver_id: driverId, lat: pos.coords.latitude, lng: pos.coords.longitude,
         heading: pos.coords.heading, updated_at: new Date().toISOString(),
       });
+      if(!live)return;
+      onPosition?.({lat:pos.coords.latitude,lng:pos.coords.longitude});
       setError(e ? e.message : null);
     };
     const watch = navigator.geolocation.watchPosition((pos) => { latest = pos; void send(pos); }, (e) => {
+      if(!live)return;
       latest = null;
       const msg = e.code === 1 ? "Location permission denied — riders can't see you on the map." : "Couldn't read your location.";
       setError(msg); toast.error(msg);
@@ -83,7 +91,7 @@ export function useShareLocation(driverId: string | undefined, enabled: boolean)
         navigator.geolocation.getCurrentPosition((pos) => { latest = pos; void send(pos); }, () => { latest = null; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 8000 });
       } else void send(latest);
     }, 10000);
-    return () => { clearInterval(heartbeat); navigator.geolocation.clearWatch(watch); };
-  }, [enabled, driverId]);
+    return () => { live=false; clearInterval(heartbeat); navigator.geolocation.clearWatch(watch); };
+  }, [enabled, driverId,onPosition]);
   return error;
 }
