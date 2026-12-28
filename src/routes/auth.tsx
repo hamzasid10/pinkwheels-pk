@@ -15,6 +15,23 @@ import { cn } from "@/lib/utils";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { COUNTRY_CODES, OtpVerify, otpErrorMessage, toE164 } from "@/components/OtpVerify";
 
+async function startSocialLogin(provider: "google" | "apple", redirectTo: string) {
+  const queryParams = provider === "google" ? { prompt: "select_account" } : undefined;
+  const url = import.meta.env["VITE_SUPABASE_URL"];
+  if (url?.replace(/\/+$/, "") === "https://vdvigmaqvjtxvtttldwf.supabase.co") {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo, queryParams },
+    });
+    return { error: error ?? (data?.url ? null : new Error("Missing OAuth URL")), redirected: !!data?.url };
+  }
+  const result = await lovable.auth.signInWithOAuth(provider, {
+    redirect_uri: redirectTo,
+    extraParams: queryParams,
+  });
+  return { error: result.error, redirected: result.redirected };
+}
+
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { role?: "driver"; next?: string } => {
     const next = oauthReturnPath(s["next"]);
@@ -155,7 +172,7 @@ function AuthPage() {
   }
 
   async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""), extraParams: { prompt: "select_account" } });
+    const r = await startSocialLogin("google", window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""));
     if (r.error) return toast.error("Google sign-in failed");
     if (r.redirected) return;
     goNext();
@@ -166,7 +183,7 @@ function AuthPage() {
     lock.current = true;
     setBusy(true);
     try {
-      const r = await lovable.auth.signInWithOAuth("apple", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : "") });
+      const r = await startSocialLogin("apple", window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""));
       if (r.error) return toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
       if (r.redirected) return;
       goNext();
