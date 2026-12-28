@@ -1,3 +1,4 @@
+import { signInOnIOS } from "@/lib/ios-google";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
@@ -155,10 +156,25 @@ function AuthPage() {
   }
 
   async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""), extraParams: { prompt: "select_account" } });
-    if (r.error) return toast.error("Google sign-in failed");
-    if (r.redirected) return;
-    goNext();
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    try {
+      const result = await signInOnIOS((input) => supabase.auth.signInWithIdToken(input));
+      if (result === "signed-in") return goNext();
+      if (result === "update") {
+        setMode("signin");
+        return toast.info("Google sign-in needs a newer iOS build. Enter your Google email to receive a sign-in code.");
+      }
+      const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""), extraParams: { prompt: "select_account" } });
+      if (r.error) return toast.error("Google sign-in failed");
+      if (!r.redirected) goNext();
+    } catch {
+      toast.error("Google sign-in didn’t finish. Try again or use an email code.");
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
   }
 
   async function apple() {
