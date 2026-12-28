@@ -10,6 +10,16 @@ Branch `migration/pink-wheel-supabase-auth` keeps the existing default build. Us
 - In Google and Apple developer settings register https://vdvigmaqvjtxvtttldwf.supabase.co/auth/v1/callback for the web OAuth flow. Enter provider secrets directly in the new project's Auth dashboard. Allow only intended app redirects. Native Swift builds require separate confirmation of bundle ID, client and callback handling.
 - Node 22+ from the repo root can run `node scripts/check-pink-wheel.test.mjs` without live credentials. Run `node --env-file=.env.pinkwheel scripts/check-pink-wheel.mjs` in the staging server environment with real server secrets. This read-only check tests project configuration, privileged Auth access, enabled providers, private storage and fares. It does not exercise live Maps, Twilio, Apple or Google.
 
+## Backend verification without social login
+
+For an isolated deployment with the server keys supplied through the host, run
+
+```sh
+node --env-file=.env.pinkwheel scripts/check-pink-wheel.mjs --backend-only
+```
+
+This checks email, project identity settings, access to the admin endpoint, private storage and fare data. It checks only the presence of external gateway credentials. Run the default check again after the developer enables Google and Apple. The limited check cannot establish release readiness.
+
 ## Release gates
 
 1. Check role grants separately from RLS. Client table grants were withheld for migration. Verify a rider cannot read unrelated trips, documents or precise driver locations. Dashboard uploads rely on driver folder paths, not owner_id.
