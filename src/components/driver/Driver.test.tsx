@@ -31,20 +31,32 @@ const props = {
   items: [offer],
 };
 describe("Driver PWA", () => {
-  it("only enables the installed web app", () => {
+  it("enables the Home Screen app while keeping browser mode unchanged", () => {
     const standalone = vi
       .spyOn(window, "matchMedia")
       .mockImplementation((q) => ({ matches: q.includes("standalone") }) as MediaQueryList);
     try {
       expect(renderHook(useDriverPwa).result.current).toBe(true);
-      vi.stubGlobal("Capacitor", { isNativePlatform: () => true });
-      expect(renderHook(useDriverPwa).result.current).toBe(false);
-      vi.unstubAllGlobals();
       standalone.mockImplementation(() => ({ matches: false }) as MediaQueryList);
       expect(renderHook(useDriverPwa).result.current).toBe(false);
     } finally {
       vi.unstubAllGlobals();
       standalone.mockRestore();
+    }
+  });
+  it.each([
+    ["ios", true],
+    ["android", false],
+    ["unknown", false],
+  ] as const)("selects the correct driver UI in the %s shell", (platform, expected) => {
+    try {
+      vi.stubGlobal("Capacitor", {
+        isNativePlatform: () => true,
+        getPlatform: () => platform,
+      });
+      expect(renderHook(useDriverPwa).result.current).toBe(expected);
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
   it("enforces server limits before quoting", () => {
