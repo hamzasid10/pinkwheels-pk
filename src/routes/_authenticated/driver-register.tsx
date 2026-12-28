@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import {Application, ApplicationStatus, Introduction} from "@/components/driver/Application";
+import {useDriverPwa} from "@/components/driver/useDriverPwa";
+import {useNavigate} from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -65,6 +68,10 @@ type Form = typeof EMPTY;
 type FK = keyof Form;
 
 function DriverRegister() {
+  const mobile = useDriverPwa();
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const [intro, setIntro] = useState(true);
   const me = useMe();
   const uid = me.data?.user.id;
   const data = useQuery({
@@ -75,6 +82,7 @@ function DriverRegister() {
         supabase.from("vehicles").select("*").eq("driver_id", uid!).order("created_at").limit(1).maybeSingle(),
         supabase.from("driver_documents").select("doc_type, file_path").eq("driver_id", uid!),
       ]);
+      if (d.error || v.error || docs.error) throw d.error || v.error || docs.error;
       return { driver: d.data, vehicle: v.data, docs: docs.data ?? [] };
     },
   });
@@ -103,14 +111,20 @@ function DriverRegister() {
     if (d) {
       const has = new Set(data.data.docs.map((x) => x.doc_type));
       const s = !d.cnic || !has.has("cnic_front") ? 1 : !d.licence_no || !d.licence_expiry ? 2 : !v?.make ? 3 : 4;
-      setStep(s);
+      const missing = [1,2,3].find(i => DOCS[i]?.some(doc => !doc.optional && !has.has(doc.key)));
+      setStep(Math.min(s, missing ?? 4));
     }
     setLoaded(true);
   }, [data.data, me.data, loaded]);
 
+  useEffect(() => { if (mobile) window.scrollTo(0,0); }, [mobile,step]);
+  if (me.isError || data.isError) return <AppShell title="Driver application"><p role="alert">Unable to load your application.</p><Button onClick={()=>{void me.refetch(); if(uid) void data.refetch()}}>Retry</Button></AppShell>;
   if (me.isLoading || data.isLoading || !loaded) return <AppShell title="Become a driver"><p className="text-muted-foreground">Loading…</p></AppShell>;
   const status = data.data?.driver?.status;
+  if (mobile && me.data?.profile?.suspended) return <ApplicationStatus status="suspended"/>;
+  if (mobile && !status && intro) return <Introduction start={()=>setIntro(false)}/>;
   if (done || status === "pending" || status === "approved" || status === "suspended") {
+    if (mobile) return <ApplicationStatus status={done && status!=="approved" && status!=="suspended" ? "pending" : status ?? "pending"}/>;
     return (
       <AppShell title="Driver application">
         <Panel className="mx-auto max-w-lg text-center">
@@ -203,18 +217,29 @@ function DriverRegister() {
     setBusy(false);
     if (error) return toast.error(error.message);
     setDone(true);
+    for (const key of ["driver-app","mode-driver","driver","menu-driver"]) void qc.invalidateQueries({queryKey:[key,uid]});
   }
 
   const note = data.data?.driver?.admin_note;
-  return (
-    <AppShell title="Become a Pink Wheel driver">
+  async function saveAndExit() {
+    setBusy(true);
+    try {
+      if (step < 4 && !(await saveStep(step))) return;
+      await data.refetch();
+      await navigate({to:"/book"});
+    } finally { setBusy(false); }
+  }
+  const content = <>
       {(status === "rejected" || status === "info_requested") && (
         <div className="mb-4 rounded-2xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
           <b>{status === "rejected" ? "Application not approved" : "More information required"}</b>{note && <> — {note}</>}
           <p className="mt-1 text-muted-foreground">Update your details or documents below and submit again.</p>
         </div>
       )}
-      <ol className="mb-5 flex gap-1 overflow-x-auto">
+      {mobile ? <div>
+        <div className="pw-row"><small>STEP {step+1} OF 6</small><button className="text-primary" disabled={busy || !!uploading} onClick={saveAndExit}>{step<4?"Save and exit":"Exit"}</button></div>
+        <div className="flex gap-1">{STEPS.map((name,i)=><span key={name} className={cn("h-1 flex-1 rounded", i<=step?"bg-primary":"bg-muted")}/>)}</div>
+      </div> : <ol className="mb-5 flex gap-1 overflow-x-auto">
         {STEPS.map((s, i) => (
           <li key={s} className="flex-1 min-w-[64px]">
             <button type="button" onClick={() => i < step && setStep(i)} className={cn("w-full rounded-full px-2 py-1.5 text-xs font-semibold", i === step ? "bg-primary text-primary-foreground" : i < step ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground")}>
@@ -222,10 +247,10 @@ function DriverRegister() {
             </button>
           </li>
         ))}
-      </ol>
+      </ol>}
 
       {step === 0 && (
-        <Panel title="Step 1 — Basic information">
+        <Panel title={mobile ? "Confirm your details" : "Step 1 — Basic information"}>
           <div className="grid gap-3 sm:grid-cols-2">
             {field("full_name", "Full legal name")}
             {field("guardian_name", "Father / husband name", { optional: true })}
@@ -233,6 +258,7 @@ function DriverRegister() {
             <div><Label>Gender</Label><Input value="Female" disabled /><p className="mt-1 text-xs text-muted-foreground">Pink Wheel is a women-only platform.</p></div>
             {field("phone", "Phone number", { ph: "0300 1234567" })}
             {field("email", "Email address", { type: "email" })}
+            {mobile && <h2 className="mt-3 col-span-full">Address & emergency contact</h2>}
             {field("home_address", "Home address")}
             {field("city", "City", { ph: "Lahore" })}
             {field("emergency_contact_name", "Emergency contact name")}
@@ -241,13 +267,13 @@ function DriverRegister() {
         </Panel>
       )}
       {step === 1 && (
-        <Panel title="Step 2 — Identity verification">
+        <Panel title={mobile ? "Identity verification" : "Step 2 — Identity verification"}>
           <div className="mb-3 max-w-sm">{field("cnic", "CNIC number", { ph: "12345-1234567-1" })}</div>
           <DocGrid items={DOCS[1]!} hasDoc={hasDoc} uploading={uploading} onFile={upload} />
         </Panel>
       )}
       {step === 2 && (
-        <Panel title="Step 3 — Driving information">
+        <Panel title={mobile ? "Driving licence" : "Step 3 — Driving information"}>
           <div className="mb-3 grid gap-3 sm:grid-cols-3">
             {field("licence_no", "Driving licence number")}
             {field("licence_expiry", "Licence expiry date", { type: "date" })}
@@ -261,7 +287,7 @@ function DriverRegister() {
         </Panel>
       )}
       {step === 3 && (
-        <Panel title="Step 4 — Vehicle information">
+        <Panel title={mobile ? "Your vehicle" : "Step 4 — Vehicle information"}>
           <div className="mb-3 grid grid-cols-3 gap-2">
             {VEHICLES.map((v) => (
               <button type="button" key={v.id} onClick={() => setKind(v.id)} className={cn("rounded-2xl border-2 p-3 font-semibold", kind === v.id ? "border-primary bg-accent" : "border-border")}>{v.label}</button>
@@ -278,7 +304,7 @@ function DriverRegister() {
         </Panel>
       )}
       {step === 4 && (
-        <Panel title="Step 5 — Safety & agreements">
+        <Panel title={mobile ? "Safety & agreements" : "Step 5 — Safety & agreements"}>
           <div className="space-y-3 text-sm">
             {([
               ["correct", "I confirm all the information I submitted is correct."],
@@ -295,11 +321,12 @@ function DriverRegister() {
         </Panel>
       )}
       {step === 5 && (
-        <Panel title="Step 6 — Review & submit">
+        <Panel title={mobile ? "Review & submit" : "Step 6 — Review & submit"}>
+          {mobile && <button className="text-primary mb-3" disabled={busy} onClick={()=>setStep(0)}>Edit details</button>}
           <ul className="space-y-1 text-sm">
             <li><b>Name:</b> {f.full_name} · {f.phone} · {f.city}</li>
-            <li><b>CNIC:</b> {f.cnic}</li>
-            <li><b>Licence:</b> {f.licence_no} · {f.licence_category} · expires {f.licence_expiry}</li>
+            <li><b>CNIC:</b> {mobile ? "•••• "+f.cnic.slice(-4) : f.cnic}</li>
+            <li><b>Licence:</b> {mobile ? "•••• "+f.licence_no.slice(-4) : f.licence_no} · {f.licence_category} · expires {f.licence_expiry}</li>
             <li><b>Vehicle:</b> <span className="capitalize">{kind}</span> · {f.make} {f.model} {f.model_year} · {f.color} · {f.reg_no.toUpperCase()}</li>
             <li><b>Documents uploaded:</b> {new Set(docs.map((d) => d.doc_type)).size}</li>
           </ul>
@@ -307,15 +334,15 @@ function DriverRegister() {
         </Panel>
       )}
 
-      <div className="mt-5 flex gap-3">
-        {step > 0 && <Button variant="outline" onClick={() => setStep(step - 1)} disabled={busy}>Back</Button>}
+      <div className={cn("mt-5 flex gap-3", mobile && "pw-buttons")}>
+        {step > 0 && <Button variant="outline" onClick={() => setStep(step - 1)} disabled={busy || !!uploading}>Back</Button>}
         {step < 4 && <Button variant="hero" onClick={next} disabled={busy || !!uploading}>{busy ? "Saving…" : "Save & continue"}</Button>}
         {step === 4 && <Button variant="hero" onClick={() => Object.values(agree).every(Boolean) ? setStep(5) : toast.error("Please tick all the agreements")}>Continue</Button>}
         {step === 5 && <Button variant="hero" onClick={submit} disabled={busy}>{busy ? "Submitting…" : "Submit for approval"}</Button>}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">Your progress is saved after each step — you can come back later. Documents are stored privately and only Pink Wheel admins can view them.</p>
-    </AppShell>
-  );
+    </>;
+  return mobile ? <Application>{content}</Application> : <AppShell title="Become a Pink Wheel driver">{content}</AppShell>;
 }
 
 function DocGrid({ items, hasDoc, uploading, onFile }: { items: { key: DocKey; label: string; optional?: boolean }[]; hasDoc: (k: string) => boolean; uploading: string | null; onFile: (k: DocKey, f?: File) => void }) {

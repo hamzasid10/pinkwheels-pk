@@ -1,0 +1,335 @@
+.pw-driver {
+  --primary: #b34e76;
+  --pw-blush: color-mix(in srgb, #cc648e 11%, var(--card));
+  background: var(--card);
+  max-width: 600px;
+  margin: auto;
+  min-height: 100dvh;
+  font:
+    400 15px/1.5 Manrope,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.pw-driver :is(h1, h2, h3) {
+  font-family: inherit;
+  letter-spacing: -0.032em;
+  font-weight: 650;
+}
+.pw-driver h1 {
+  font-size: clamp(22px, 6vw, 27px);
+  line-height: 1.22;
+  margin: 6px 0;
+}
+.pw-driver h2 {
+  font-size: 18px;
+}
+.pw-driver > header,
+.pw-row,
+.pw-actions,
+.pw-tabs,
+.pw-chip,
+.pw-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pw-row,
+.pw-driver > header {
+  justify-content: space-between;
+}
+.pw-driver > header {
+  top: 0;
+  z-index: 30;
+  padding: calc(var(--safe-area-top) + 6px) 14px 6px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.pw-driver > header button,
+.pw-driver > header a,
+.pw-driver .pw-row > button,
+.pw-driver .pw-row > a,
+.pw-driver .pw-body > button,
+.pw-driver .pw-card button:not(.pw-price) {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.pw-driver > header :is(a, button),
+.pw-driver .pw-row > button {
+  min-width: 40px;
+}
+.pw-driver > header > :last-child {
+  color: var(--primary);
+}
+.pw-body {
+  padding: 12px 18px calc(96px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+}
+.pw-body > [hidden] {
+  display: none;
+}
+.pw-body > div:empty {
+  display: none;
+}
+.pw-driver small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.pw-driver .pw-map,
+.pw-driver .pw-trip-map {
+  border-radius: 0;
+  margin: 10px -18px 0;
+  height: clamp(
+    230px,
+    calc(100dvh - 400px - var(--safe-area-top) - env(safe-area-inset-bottom)),
+    630px
+  );
+}
+.pw-driver .pw-trip-map {
+  height: clamp(170px, 31dvh, 340px);
+  margin-top: -12px;
+}
+.pw-sheet {
+  padding: 20px 18px 0;
+  margin: 0 -18px;
+  border-top: 1px solid var(--border);
+}
+.pw-sheet > .pw-row,
+.pw-card > .pw-row {
+  margin: 6px 0;
+}
+.pw-driver .pw-sheet .pw-row {
+  margin: 12px 0;
+}
+.pw-card,
+.pw-note {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  padding: 16px;
+  background: var(--card);
+}
+.pw-driver article.pw-card {
+  margin: 12px 0;
+  box-shadow: 0 5px 22px #8e3f6110;
+  padding: 12px 16px 4px;
+}
+.pw-driver article.pw-card > .pw-row {
+  margin: 0;
+}
+.pw-driver :is(.pw-chip, .pw-note, .pw-blush) {
+  background: var(--pw-blush);
+  border: none;
+}
+.pw-driver .pw-note {
+  font-size: 13px;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 14px;
+}
+.pw-driver .pw-chip {
+  border-radius: 32px;
+  justify-content: center;
+  font-size: 13px;
+  padding: 6px 12px;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.pw-driver [data-online="true"] {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--card));
+}
+.pw-driver .pw-price {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+.pw-driver .pw-primary,
+.pw-driver .pw-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 14px;
+  min-height: 48px;
+  width: 100%;
+  padding: 9px;
+  margin: 12px 0;
+  font-size: 15px;
+}
+.pw-driver .pw-primary {
+  color: white;
+  background: #b34e76;
+}
+.pw-driver .pw-outline {
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.pw-driver button:disabled {
+  opacity: 0.46;
+}
+.pw-driver .pw-actions > * {
+  min-width: 0;
+  flex: 1;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.pw-stops {
+  display: grid;
+  position: relative;
+  gap: 12px;
+  margin: 14px 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+}
+.pw-stops:before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 15px;
+  border-left: 1px dashed var(--border);
+}
+.pw-stops div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pw-stops svg,
+.pw-stops i {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.pw-stops i {
+  margin: 5px 2px 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cf648d;
+}
+.pw-driver nav[aria-label="Driver tabs"] {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 600px);
+  z-index: 25;
+  background: var(--card);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  display: flex;
+}
+.pw-driver nav[aria-label="Driver tabs"] button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  flex: 1;
+  font-size: 12px;
+  padding: 6px 0;
+  color: var(--muted-foreground);
+}
+.pw-driver nav [aria-current="page"] {
+  color: var(--primary) !important;
+  font-weight: 600;
+  background: var(--pw-blush);
+  border-radius: 14px;
+}
+.pw-tabs {
+  background: var(--pw-blush);
+  border-radius: 15px;
+  padding: 4px;
+  gap: 2px;
+}
+.pw-tabs button {
+  flex: 1;
+  font-size: 13px;
+  min-height: 42px;
+}
+.pw-tabs button[aria-pressed="true"] {
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: 0 2px 6px #84305012;
+}
+.pw-pin {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  text-align: center;
+  letter-spacing: 0.6em;
+  font-size: 22px;
+}
+.pw-driver .driver-profile [aria-label="Driver profile"] {
+  padding: 8px 0 18px;
+}
+.pw-driver .driver-profile .text-2xl {
+  font-size: 20px;
+}
+.pw-driver .driver-profile .text-xs {
+  overflow-wrap: anywhere;
+}
+.pw-card button > .pw-stops {
+  width: 100%;
+}
+.pw-driver .driver-profile .text-lg {
+  font-size: 15px;
+}
+.pw-driver .driver-profile button {
+  white-space: normal;
+}
+.pw-form input:not([type="file"]) {
+  font-size: 16px;
+  min-height: 48px;
+  margin-top: 6px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 13px;
+}
+.pw-form > section {
+  padding: 0;
+  box-shadow: none;
+  border: none;
+}
+.pw-form > section h2 {
+  font-size: 23px;
+}
+.pw-form label.border-dashed {
+  border: 1px solid var(--border);
+  font-weight: 400;
+}
+.pw-form label b {
+  font-weight: 550;
+}
+.pw-form .pw-buttons {
+  position: sticky;
+  bottom: 0;
+  background: var(--card);
+  padding: 10px 0 calc(12px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+.pw-form .pw-buttons button {
+  min-height: 48px;
+  border-radius: 14px;
+}
+.pw-form .pw-buttons button:last-child {
+  flex: 1;
+  background: #b34e76;
+  color: white;
+}
+.pw-form > section h2 {
+  text-transform: none;
+  color: var(--foreground);
+}

@@ -1,3 +1,6 @@
+import {Workspace} from "@/components/driver/Workspace";
+import {useDriverPwa} from "@/components/driver/useDriverPwa";
+import type {LatLng} from "@/lib/maps/cities";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -22,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/driver")({
 });
 
 function DriverDashboard() {
+  const mobile=useDriverPwa();
+  const [position,setPosition]=useState<LatLng|null>(null);
   const me = useMe();
   const { mode } = useMode();
   const uid = me.data?.user.id;
@@ -47,11 +52,12 @@ function DriverDashboard() {
       .subscribe();
     return () => { void supabase.removeChannel(ch); };
   }, [uid, mode]);
-  const locErr = useShareLocation(uid, !!driver.data?.online && mode === "driver" && driver.data?.status === "approved" && !!me.data?.profile?.location_sharing);
+  const locErr = useShareLocation(uid, !!driver.data?.online && mode === "driver" && driver.data?.status === "approved" && !!me.data?.profile?.location_sharing && !me.data?.profile?.suspended, mobile?setPosition:undefined);
 
   if (driver.isLoading || me.isLoading || rides.isLoading || docs.isLoading) return <AppShell title="Driver profile"><p className="text-muted-foreground">Loading…</p></AppShell>;
   if (driver.isError || rides.isError || docs.isError) return <AppShell title="Driver profile"><p role="alert">Your driver information couldn't load.</p><Button onClick={() => { driver.refetch(); rides.refetch(); docs.refetch(); }}>Try again</Button></AppShell>;
   if (!driver.data || !uid) {
+    if(mobile)return <div className="pw-driver"><main className="pw-body"><Link className="pw-primary" to="/driver-register">Become a driver</Link><Link to="/book">Back to passenger mode</Link></main></div>;
     return <AppShell title="Driver dashboard"><Panel><p>You haven't applied yet.</p><Button className="mt-3" variant="hero" asChild><Link to="/driver-register">Start application</Link></Button></Panel></AppShell>;
   }
   const d = driver.data;
@@ -81,6 +87,7 @@ function DriverDashboard() {
     } finally { setOnlineBusy(false); }
   }
 
+  if(mobile) return <Workspace key={uid} driver={d} rides={all} docs={docs.data??[]} sharing={!!sharing} suspended={!!me.data?.profile?.suspended} onOnline={toggleOnline} onlineBusy={onlineBusy} error={locErr} position={position} refresh={async()=>{await Promise.all([driver.refetch(),rides.refetch()])}}/>;
   return (
     <AppShell title="Driver profile">
       <ModeCard className="mx-auto mb-5 max-w-3xl" />
