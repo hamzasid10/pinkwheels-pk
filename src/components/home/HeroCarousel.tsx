@@ -1,3 +1,4 @@
+import { GetAppButton } from "./GetAppButton";
 import { useEffect, useRef, useState } from "react";
 import carPortrait from "@/assets/home/women-car-ride-portrait.webp.asset.json";
 import carWide from "@/assets/home/women-car-ride-wide-v2.webp.asset.json";
@@ -77,7 +78,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Pink Wheel highlights"
-      className="relative isolate h-dvh touch-pan-y overflow-hidden bg-hero text-hero-foreground"
+      className="relative isolate min-h-dvh touch-pan-y overflow-hidden bg-hero text-hero-foreground"
       onTouchStart={(e) => {
         const t = e.touches[0];
         touch.current = t ? { x: t.clientX, y: t.clientY } : null;
@@ -115,8 +116,8 @@ export function HeroCarousel() {
       )}
       <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
 
-      <div className="mx-auto flex h-full max-w-6xl flex-col px-5 pb-24 pt-[calc(var(--safe-area-top)+6.625rem)]">
-        <div className="grid">
+      <div className="mx-auto flex max-w-6xl flex-col px-5 pb-16 pt-[calc(var(--safe-area-top)+6.625rem)]">
+        <div className="grid text-[clamp(34px,9.6vw,48px)] md:text-[clamp(48px,min(5.5vw,10dvh),84px)] [@media(max-height:480px)]:text-[32px]">
           {HERO_SLIDES.map((s, i) => {
             const Heading = i === 0 ? "h1" : "p";
             return (
@@ -124,11 +125,11 @@ export function HeroCarousel() {
                 key={s.portrait}
                 aria-hidden={i !== index}
                 className={cn(
-                  "col-start-1 row-start-1 max-w-xl transition-opacity duration-[100ms] ease-in-out",
+                  "col-start-1 row-start-1 max-w-[8.5em] transition-opacity duration-[100ms] ease-in-out",
                   i === index ? "opacity-100" : "pointer-events-none opacity-0",
                 )}
               >
-                <Heading className="font-sans text-[clamp(34px,9vw,46px)] font-[650] leading-[1.08] tracking-tight">
+                <Heading className={cn("font-sans font-[650] leading-[1.05] tracking-tight", s.lines.length === 2 && "text-[0.8em] md:text-[max(46px,0.8em)] text-balance [@media(max-height:480px)]:text-[28px]")}>
                   {s.lines.map((line, n) => (
                     <span key={line} className={cn("block", n === 0 && "text-hero-pink")}>{line}</span>
                   ))}
@@ -137,6 +138,10 @@ export function HeroCarousel() {
             );
           })}
         </div>
+        <GetAppButton
+          label="Download App"
+          className="mt-6 h-12 self-start rounded-2xl border-0 bg-hero-pink px-6 text-base text-hero hover:brightness-105 focus-visible:ring-hero-foreground md:mt-8 md:h-14 md:px-8 md:text-lg"
+        />
       </div>
 
       <div className="absolute inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))]">
