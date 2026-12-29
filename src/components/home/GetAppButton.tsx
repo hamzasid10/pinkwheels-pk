@@ -6,7 +6,7 @@ type InstallPrompt = Event & { prompt: () => Promise<void> };
 type InstallWindow = Window & { __pwInstall?: InstallPrompt | null };
 
 /** Opens the browser's own install prompt when it offers one, otherwise explains how to add the app. */
-export function GetAppButton({ className }: { className?: string }) {
+export function GetAppButton({ className, label = "Get the App" }: { className?: string; label?: string }) {
   const [open, setOpen] = useState(false);
 
   async function getApp() {
@@ -24,7 +24,7 @@ export function GetAppButton({ className }: { className?: string }) {
   return (
     <>
       <button type="button" onClick={getApp} className={cn("inline-flex h-10 items-center rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring", className)}>
-        Get the App
+        {label}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-sm rounded-3xl">
