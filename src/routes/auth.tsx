@@ -11,6 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { isAppleSignInCancelled, isNativeAppleSignInAvailable, signInWithApple } from "@/lib/native/apple-sign-in";
+import { isGoogleSignInCancelled, isNativeGoogleSignInAvailable, isNativeIOS, signInWithGoogle } from "@/lib/native/google-sign-in";
 import { cn } from "@/lib/utils";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { COUNTRY_CODES, OtpVerify, otpErrorMessage, toE164 } from "@/components/OtpVerify";
@@ -154,29 +156,46 @@ function AuthPage() {
     navigate({ to: "/dashboard" });
   }
 
-  async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""), extraParams: { prompt: "select_account" } });
-    if (r.error) return toast.error("Google sign-in failed");
-    if (r.redirected) return;
-    goNext();
-  }
-
-  async function apple() {
+  async function socialSignIn(provider: "google" | "apple") {
     if (lock.current) return;
     lock.current = true;
     setBusy(true);
+    const googleProvider = provider === "google";
     try {
-      const r = await lovable.auth.signInWithOAuth("apple", { redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : "") });
-      if (r.error) return toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
-      if (r.redirected) return;
-      goNext();
-    } catch {
-      toast.error("Apple sign-in is unavailable. Please use Google or email for now.");
+      if (isNativeIOS()) {
+        if (googleProvider) {
+          if (!isNativeGoogleSignInAvailable()) {
+            toast.info("Please update Pink Wheel to use Google sign-in.");
+            return;
+          }
+          await signInWithGoogle();
+        } else {
+          if (!isNativeAppleSignInAvailable()) {
+            toast.info("Please update Pink Wheel to use Apple sign-in.");
+            return;
+          }
+          await signInWithApple();
+        }
+      } else {
+        const r = await lovable.auth.signInWithOAuth(provider, {
+          redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""),
+          ...(googleProvider ? { extraParams: { prompt: "select_account" } } : {}),
+        });
+        if (r.error) throw r.error;
+        if (r.redirected) return;
+      }
+      return goNext();
+    } catch (error) {
+      if (googleProvider ? isGoogleSignInCancelled(error) : isAppleSignInCancelled(error)) return;
+      toast.error(googleProvider ? "Google sign-in failed" : "Apple sign-in is unavailable. Please use Google or email for now.");
     } finally {
       lock.current = false;
       setBusy(false);
     }
   }
+
+  const google = () => socialSignIn("google");
+  const apple = () => socialSignIn("apple");
 
   const title = { signin: "Sign in with a code", signup: "Create account", password: "Welcome", forgot: "Reset password" }[mode];
 
