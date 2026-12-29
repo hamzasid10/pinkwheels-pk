@@ -44,9 +44,28 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// A build for the personal project must never use Lovable's original runtime credentials.
+function backendMatchesBuild() {
+  const target = "https://vdvigmaqvjtxvtttldwf.supabase.co";
+  const url = import.meta.env["VITE_SUPABASE_URL"]?.replace(/\/+$/, "");
+  const serverUrl = process.env["SUPABASE_URL"]?.replace(/\/+$/, "");
+  if (url !== target && serverUrl !== target && import.meta.env.MODE !== "pinkwheel") return true;
+  const publishable = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  return url === target && serverUrl === target &&
+    import.meta.env["VITE_SUPABASE_PROJECT_ID"] === "vdvigmaqvjtxvtttldwf" &&
+    !!publishable?.startsWith("sb_publishable_") &&
+    publishable === process.env["SUPABASE_PUBLISHABLE_KEY"] &&
+    !!process.env["PW_SUPABASE_SECRET_KEY"]?.startsWith("sb_secret_");
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (!backendMatchesBuild()) {
+        return new Response("Backend configuration unavailable", {
+          status: 503, headers: { "Cache-Control": "no-store" },
+        });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

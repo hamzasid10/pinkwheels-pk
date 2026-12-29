@@ -17,6 +17,23 @@ import { cn } from "@/lib/utils";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { COUNTRY_CODES, OtpVerify, otpErrorMessage, toE164 } from "@/components/OtpVerify";
 
+async function startSocialLogin(provider: "google" | "apple", redirectTo: string) {
+  const queryParams = provider === "google" ? { prompt: "select_account" } : undefined;
+  const url = import.meta.env["VITE_SUPABASE_URL"];
+  if (url?.replace(/\/+$/, "") === "https://vdvigmaqvjtxvtttldwf.supabase.co") {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo, queryParams },
+    });
+    return { error: error ?? (data?.url ? null : new Error("Missing OAuth URL")), redirected: !!data?.url };
+  }
+  const result = await lovable.auth.signInWithOAuth(provider, {
+    redirect_uri: redirectTo,
+    extraParams: queryParams,
+  });
+  return { error: result.error, redirected: result.redirected };
+}
+
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { role?: "driver"; next?: string } => {
     const next = oauthReturnPath(s["next"]);
@@ -177,10 +194,8 @@ function AuthPage() {
           await signInWithApple();
         }
       } else {
-        const r = await lovable.auth.signInWithOAuth(provider, {
-          redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""),
-          ...(googleProvider ? { extraParams: { prompt: "select_account" } } : {}),
-        });
+        const redirectTo = window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : "");
+        const r = await startSocialLogin(provider, redirectTo);
         if (r.error) throw r.error;
         if (r.redirected) return;
       }

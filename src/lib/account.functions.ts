@@ -10,7 +10,7 @@ export const deleteMyAccount = createServerFn({ method: "POST" })
   })
   .handler(async ({ context }) => {
     const uid = context.userId;
-    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/pink-wheel-admin.server");
     const gone = "Deleted user";
 
     // Cancel anything still in progress
