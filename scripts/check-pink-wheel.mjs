@@ -13,8 +13,8 @@ for (const [name, value] of Object.entries(expected)) {
 for (const name of ['LOVABLE_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_MAPS_API_KEY', 'TWILIO_API_KEY']) {
   if (!env[name]?.trim()) missing.push(name);
 }
-const secret = env.SUPABASE_SERVICE_ROLE_KEY;
-if (!secret?.startsWith('sb_secret_')) missing.push('SUPABASE_SERVICE_ROLE_KEY');
+const secret = env.PW_SUPABASE_SECRET_KEY;
+if (!secret?.startsWith('sb_secret_')) missing.push('PW_SUPABASE_SECRET_KEY');
 if (Object.keys(env).some(k => k.startsWith('VITE_') && (env[k]?.startsWith('sb_secret_') || /SERVICE_ROLE|PRIVATE_KEY/.test(k)))) missing.push('unsafe public environment');
 if (missing.length) {
   console.error('Missing or inconsistent configuration', missing.join(', '));
