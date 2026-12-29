@@ -106,7 +106,6 @@ export function GoogleMap({
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<any>(null);
   const markers = useRef<Map<string, any>>(new Map());
-  const line = useRef<any>(null);
   const [ready, setReady] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const dragRef = useRef(onPinDrag); dragRef.current = onPinDrag;
@@ -194,17 +193,16 @@ export function GoogleMap({
   }, [ready, pins, me, emphasize]);
 
   useEffect(() => {
-    if (!ready) return;
-    const g = window.google;
-    (line.current as any[] | null)?.forEach((l) => l.setMap(null));
-    line.current = null;
-    if (polyline) {
-      const path = decodePolyline(polyline);
-      line.current = [
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ffffff", strokeOpacity: 0.9, strokeWeight: 7, zIndex: 1 }),
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#c6658a", strokeOpacity: 1, strokeWeight: 4.5, zIndex: 2 }),
-      ];
-    }
+    if (!ready || !polyline || !map.current) return;
+    const route = new window.google.maps.Polyline({
+      map: map.current,
+      path: decodePolyline(polyline),
+      strokeColor: "#cc7396",
+      strokeOpacity: 0.95,
+      strokeWeight: 3,
+      zIndex: 2,
+    });
+    return () => { route.setMap(null); };
   }, [ready, polyline]);
 
   useEffect(() => {
