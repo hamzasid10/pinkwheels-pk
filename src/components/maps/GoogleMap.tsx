@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CITIES, decodePolyline, type LatLng } from "@/lib/maps/cities";
 import { cn } from "@/lib/utils";
-import { LocateFixed, Minus, Plus, ShieldCheck } from "lucide-react";
+import { ChevronRight, LocateFixed, Minus, Navigation, Plus, ShieldCheck } from "lucide-react";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare global {
@@ -57,27 +57,6 @@ function svgIcon(g: any, kind: MapPin["kind"], dim: boolean) {
   return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new g.maps.Size(size, size), anchor: new g.maps.Point(size / 2, anchorY) };
 }
 
-const LIGHT_STYLES = [
-  { featureType: "poi.business", stylers: [{ visibility: "off" }] },
-  { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#f3f5f7" }] },
-  { featureType: "landscape.natural", elementType: "geometry", stylers: [{ color: "#e3f3e6" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#cdeed2" }] },
-  { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#2d6a3e" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#aadaff" }] },
-  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#4a7ca5" }] },
-  { featureType: "road.local", elementType: "geometry.fill", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road.local", elementType: "geometry.stroke", stylers: [{ color: "#dce2e8" }] },
-  { featureType: "road.arterial", elementType: "geometry.fill", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road.arterial", elementType: "geometry.stroke", stylers: [{ color: "#cbd5e1" }] },
-  { featureType: "road.highway", elementType: "geometry.fill", stylers: [{ color: "#b6d4fa" }] },
-  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#85b3f0" }] },
-  { featureType: "road.highway.controlled_access", elementType: "geometry.fill", stylers: [{ color: "#9ac2f8" }] },
-  { featureType: "road.highway.controlled_access", elementType: "geometry.stroke", stylers: [{ color: "#689ce8" }] },
-  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#3b4453" }] },
-  { featureType: "administrative", elementType: "labels.text.fill", stylers: [{ color: "#1f2937" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }, { weight: 3 }] },
-];
-
 const DARK_STYLES = [
   { elementType: "geometry", stylers: [{ color: "#1d222c" }] },
   { elementType: "labels.text.fill", stylers: [{ color: "#cbd5e1" }] },
@@ -91,20 +70,29 @@ const DARK_STYLES = [
   { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#2c3d5c" }] },
 ];
 
-const mapStyles = () => (document.documentElement.classList.contains("dark") ? DARK_STYLES : LIGHT_STYLES);
+const mapStyles = () => (document.documentElement.classList.contains("dark") ? DARK_STYLES : []);
 
 function isCredentialedPreview() {
   return /-devserver-/.test(window.location.hostname);
 }
 
+export type CenterPicker = {
+  label?: string | undefined;
+  address?: string | undefined;
+  loading?: boolean | undefined;
+  onPick: (pos: LatLng) => void;
+};
+
 export function GoogleMap({
-  pins = [], polyline, onPinDrag, onMapClick, className, fitKey, center, emphasize, controls, onLocate, children,
+  pins = [], polyline, onPinDrag, onMapClick, className, fitKey, center, emphasize, controls, onLocate, centerPicker, children,
 }: {
   /** Fade vehicle markers that aren't this kind. */
   emphasize?: string | undefined;
   /** Show floating zoom + locate controls. */
   controls?: boolean | undefined;
   onLocate?: ((pos: LatLng) => void) | undefined;
+  /** Show inDrive-style centered pickup pin + floating address bubble. */
+  centerPicker?: CenterPicker | undefined;
   children?: React.ReactNode;
   pins?: MapPin[] | undefined;
   polyline?: string | null | undefined;
@@ -123,6 +111,9 @@ export function GoogleMap({
   const [err, setErr] = useState<string | null>(null);
   const dragRef = useRef(onPinDrag); dragRef.current = onPinDrag;
   const clickRef = useRef(onMapClick); clickRef.current = onMapClick;
+  const pickerRef = useRef(centerPicker); pickerRef.current = centerPicker;
+  const userDragged = useRef(false);
+  const [dragging, setDragging] = useState(false);
   const [me, setMe] = useState<LatLng | null>(null);
   const [picked, setPicked] = useState<MapPin | null>(null);
   const pinsRef = useRef(pins); pinsRef.current = pins;
@@ -132,7 +123,7 @@ export function GoogleMap({
     navigator.geolocation.getCurrentPosition((p) => {
       const pos = { lat: p.coords.latitude, lng: p.coords.longitude };
       setMe(pos);
-      map.current?.panTo(pos); map.current?.setZoom(15);
+      map.current?.panTo(pos); map.current?.setZoom(17);
       onLocate?.(pos);
     }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
   }
@@ -145,11 +136,21 @@ export function GoogleMap({
       if (cancelled || !el.current) return;
       const c = center ?? { lat: CITIES[0].lat, lng: CITIES[0].lng };
       map.current = new g.maps.Map(el.current, {
-        center: c, zoom: 14, disableDefaultUI: true, zoomControl: false, clickableIcons: false,
+        center: c, zoom: 17, disableDefaultUI: true, zoomControl: false, clickableIcons: false,
         gestureHandling: "greedy", styles: mapStyles(),
         restriction: { latLngBounds: { north: 37.2, south: 23.5, west: 60.8, east: 77.9 }, strictBounds: false },
       });
       map.current.addListener("click", (e: any) => clickRef.current?.({ lat: e.latLng.lat(), lng: e.latLng.lng() }));
+      map.current.addListener("dragstart", () => {
+        if (pickerRef.current) { userDragged.current = true; setDragging(true); }
+      });
+      map.current.addListener("idle", () => {
+        if (!userDragged.current) return;
+        userDragged.current = false;
+        setDragging(false);
+        const c2 = map.current?.getCenter();
+        if (c2 && pickerRef.current) pickerRef.current.onPick({ lat: c2.lat(), lng: c2.lng() });
+      });
       setReady(true);
     }).catch((e) => setErr(e.message));
     const observer = new MutationObserver(() => map.current?.setOptions({ styles: mapStyles() }));
@@ -200,7 +201,7 @@ export function GoogleMap({
     if (!ready) return;
     const g = window.google;
     const pts: LatLng[] = [...pins.filter((p) => p.kind === "pickup" || p.kind === "dropoff" || p.kind === "driver").map((p) => p.pos), ...(polyline ? decodePolyline(polyline) : [])];
-    if (pts.length === 1) { map.current.panTo(pts[0]); map.current.setZoom(15); }
+    if (pts.length === 1) { map.current.panTo(pts[0]); map.current.setZoom(17); }
     else if (pts.length > 1) {
       const b = new g.maps.LatLngBounds();
       pts.forEach((p) => b.extend(p));
@@ -209,11 +210,48 @@ export function GoogleMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, fitKey]);
 
-  useEffect(() => { if (ready && center) map.current.panTo(center); }, [ready, center?.lat, center?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!ready || !center) return;
+    map.current.panTo(center);
+    if (centerPicker && (map.current.getZoom() ?? 14) < 16) map.current.setZoom(17);
+  }, [ready, center?.lat, center?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className={cn("relative overflow-hidden rounded-3xl bg-gradient-blush", className)}>
       <div ref={el} className="absolute inset-0" />
+      {ready && centerPicker && (
+        <>
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+            <div className="relative flex flex-col items-center">
+              <div className="absolute top-0 h-14 w-14 -translate-y-1/2 rounded-full bg-primary/15" />
+              <div className={cn("flex -translate-y-full flex-col items-center transition-transform duration-150", dragging && "-translate-y-[calc(100%+6px)]")}>
+                <div className="mb-2 max-w-[260px] rounded-2xl bg-card px-4 py-2 text-left text-card-foreground shadow-card">
+                  <span className="block text-[11px] font-medium text-muted-foreground">{centerPicker.label ?? "Pickup point"}</span>
+                  <span className="flex items-center gap-1 text-sm font-semibold leading-snug">
+                    <span className="truncate">{centerPicker.loading ? "Locating…" : centerPicker.address || "Move map to set pickup"}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  </span>
+                </div>
+                <div className="grid h-11 w-11 place-items-center rounded-2xl border-2 border-card bg-primary text-primary-foreground shadow-card">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+                    <circle cx="6.5" cy="17.5" r="2.3" />
+                    <circle cx="18" cy="17.5" r="2.3" />
+                    <path d="M5 14.5c.7-1.8 2-2.5 4.2-2.5h2v5.5H8.8" />
+                    <path d="M11.2 17.5h2.5l2.2-7.5c.3-1 .9-1.5 1.7-1.5H19" />
+                    <path d="M14.8 7h2.4" />
+                    <path d="M16.2 14.5c1.1-.2 2.2.3 2.8 1.1" />
+                  </svg>
+                </div>
+                <span className="h-3.5 w-0.5 rounded-full bg-foreground" />
+              </div>
+            </div>
+          </div>
+          <button type="button" aria-label="My location" onClick={locate}
+            className="absolute bottom-3 right-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-card text-foreground shadow-card transition-transform active:scale-95">
+            <Navigation className="h-5 w-5" />
+          </button>
+        </>
+      )}
       {ready && controls && (
         <div className="map-controls absolute right-3 z-10 flex flex-col gap-2">
           <button type="button" aria-label="My location" onClick={locate} className="map-fab"><LocateFixed className="h-4 w-4 text-primary" /></button>

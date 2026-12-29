@@ -68,13 +68,26 @@ function BookPage() {
   const [snap, setSnap] = useState<"collapsed" | "half" | "full">("half");
   const [safety, setSafety] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [locating, setLocating] = useState(false);
   const [offer, setOffer] = useState<{ key: string; value: string } | null>(null);
   function changePickup(p: Place | null) { ++pickupVersion.current; setPickup(p); setOffer(null); }
   function changeDrop(p: Place | null) { ++dropVersion.current; setDrop(p); setOffer(null); }
+  function pickPickupCoords(pos: { lat: number; lng: number }) {
+    const version = ++pickupVersion.current;
+    setOffer(null);
+    setLocating(true);
+    setPickup((current) => ({ ...pos, address: current?.address || "Current location", placeId: null }));
+    void rev({ data: pos }).then((address) => {
+      if (version === pickupVersion.current) setPickup({ ...pos, address: address.address, placeId: address.placeId });
+    }).catch(() => {}).finally(() => {
+      if (version === pickupVersion.current) setLocating(false);
+    });
+  }
   // Automatically pick up the rider's live location as pickup when opening Book.
   useEffect(() => {
     let live = true;
     if (typeof navigator === "undefined" || !navigator.geolocation || pickupVersion.current !== 0) return;
+    setLocating(true);
     navigator.geolocation.getCurrentPosition((position) => {
       if (!live || pickupVersion.current !== 0) return;
       const pos = { lat: position.coords.latitude, lng: position.coords.longitude };
@@ -83,8 +96,8 @@ function BookPage() {
         if (live && pickupVersion.current === 0) {
           setPickup({ ...pos, address: address.address, placeId: address.placeId });
         }
-      }).catch(() => {});
-    }, () => {}, { enableHighAccuracy: true, maximumAge: 30000, timeout: 12000 });
+      }).catch(() => {}).finally(() => { if (live) setLocating(false); });
+    }, () => { if (live) setLocating(false); }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 12000 });
     return () => { live = false; };
   }, [rev]);
   const sheetTouch = useRef<number | null>(null);
@@ -181,9 +194,9 @@ function BookPage() {
 
   const pins = useMemo<MapPin[]>(() => [
     ...dots.map((d, i) => ({ id: `d${i}`, pos: { lat: d.lat, lng: d.lng }, kind: (d.vehicle ?? "car") as MapPin["kind"], label: "Available driver" })),
-    ...(pickup ? [{ id: "pickup", pos: pickup, kind: "pickup" as const, draggable: true, label: "Pickup" }] : []),
+    ...(pickup && choosingRide ? [{ id: "pickup", pos: pickup, kind: "pickup" as const, draggable: true, label: "Pickup" }] : []),
     ...(drop ? [{ id: "dropoff", pos: drop, kind: "dropoff" as const, draggable: true, label: "Drop-off" }] : []),
-  ], [dots, pickup, drop]);
+  ], [dots, pickup, drop, choosingRide]);
 
   async function onDrag(id: string, pos: { lat: number; lng: number }) {
     if (submitLock.current || (id !== "pickup" && id !== "dropoff")) return;
@@ -331,6 +344,9 @@ function BookPage() {
       <main className="rider-map-main">
         <GoogleMap className="rider-live-map"
           pins={booked ? bookedPins : pins} polyline={booked ? booked.route_polyline : info?.polyline} onPinDrag={booked ? undefined : onDrag}
+          center={!booked && !choosingRide && pickup ? pickup : undefined}
+          centerPicker={!booked && !choosingRide ? { label: "Pickup point", address: pickup?.address, loading: locating, onPick: pickPickupCoords } : undefined}
+          onLocate={!booked && !choosingRide ? pickPickupCoords : undefined}
           emphasize={both ? vehicle : undefined}
           fitKey={booked ? `booked-${booked.id}` : `${pickup?.lat},${drop?.lat},${info?.polyline?.length}`} />
         {booked ? (
