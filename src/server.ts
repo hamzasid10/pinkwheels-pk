@@ -55,7 +55,7 @@ function backendMatchesBuild() {
     import.meta.env["VITE_SUPABASE_PROJECT_ID"] === "vdvigmaqvjtxvtttldwf" &&
     !!publishable?.startsWith("sb_publishable_") &&
     publishable === process.env["SUPABASE_PUBLISHABLE_KEY"] &&
-    !!process.env["SUPABASE_SERVICE_ROLE_KEY"]?.startsWith("sb_secret_");
+    !!process.env["PW_SUPABASE_SECRET_KEY"]?.startsWith("sb_secret_");
 }
 
 export default {
