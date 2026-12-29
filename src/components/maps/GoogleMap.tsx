@@ -15,12 +15,10 @@ export function loadGoogleMaps(): Promise<any> {
   if (loader) return loader;
   const env = import.meta.env as Record<string, string | undefined>;
   const channel = env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID"] ?? "";
-  const host = window.location.hostname;
-  const lovableHost = /(\.lovable\.app|\.lovableproject\.com|^localhost)$/.test(host) || host === "localhost";
-  const keyPromise: Promise<string | null | undefined> = lovableHost
-    ? Promise.resolve(env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"])
-    : import("@/lib/maps/browser-key.functions").then((m) => m.getMapsBrowserKey()).then((r) => r.key ?? env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"]);
-  loader = keyPromise.then((key) => new Promise((resolve, reject) => {
+  // The managed Google Maps connection serves its own browser key on the Lovable
+  // preview hosts and on the published custom domain, so one key covers every origin.
+  const key = env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"];
+  loader = new Promise((resolve, reject) => {
     if (!key) { loader = null; reject(new Error("Map key missing")); return; }
     window.__pwMapsInit = () => resolve(window.google);
     const s = document.createElement("script");
@@ -28,7 +26,7 @@ export function loadGoogleMaps(): Promise<any> {
     s.async = true;
     s.onerror = () => { loader = null; reject(new Error("Map failed to load")); };
     document.head.appendChild(s);
-  }));
+  });
   return loader;
 }
 

@@ -40,3 +40,5 @@
 - [x] Match Apple text size to Google and request the Google account chooser on sign-in.
 - [x] Verify equal 14px provider text locally and Google login page on the published website, without creating accounts or signing in.
 - [x] Reset the old saved dark setting to light once, retaining later menu choices.
+- [x] Switch the custom domain's map to the managed Google Maps connection and remove the own-key lookup.
+- [ ] Verify the "For development purposes only" watermark is gone on pinkwheelpk.com; needs republishing and a check on the live domain.
