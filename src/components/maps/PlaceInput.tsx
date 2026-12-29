@@ -96,8 +96,6 @@ export function PlaceInput({
 
   function locate() {
     if (!("geolocation" in navigator)) return toast.error("Your device can't share location.");
-    const ok = window.confirm("Pink Wheel would like to use your current location to set your pickup. Allow?");
-    if (!ok) return;
     const id = invalidate();
     editing.current = false;
     dirty.current = true;
@@ -124,7 +122,18 @@ export function PlaceInput({
 
   return (
     <div className="relative">
-      <span className={cn("absolute left-3 top-6 h-2.5 w-2.5 -translate-y-1/2 rounded-full", dot === "pickup" ? "bg-success" : "bg-primary-foreground ring-2 ring-primary")} />
+      {dot === "pickup" ? (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute left-2.5 top-6 h-5 w-5 -translate-y-1/2 text-primary">
+          <circle cx="6.5" cy="17.5" r="2.3" />
+          <circle cx="18" cy="17.5" r="2.3" />
+          <path d="M5 14.5c.7-1.8 2-2.5 4.2-2.5h2v5.5H8.8" />
+          <path d="M11.2 17.5h2.5l2.2-7.5c.3-1 .9-1.5 1.7-1.5H19" />
+          <path d="M14.8 7h2.4" />
+          <path d="M16.2 14.5c1.1-.2 2.2.3 2.8 1.1" />
+        </svg>
+      ) : (
+        <span className="absolute left-3 top-6 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-primary-foreground ring-2 ring-primary" />
+      )}
       <Input
         value={text}
         placeholder={placeholder}
@@ -132,7 +141,7 @@ export function PlaceInput({
         onChange={(e) => { invalidate(); dirty.current = true; editing.current = true; setText(e.target.value); onChange(null); }}
         onFocus={() => { focused.current = true; if (blurTimer.current) clearTimeout(blurTimer.current); if (sugs.length) setOpen(true); }}
         onBlur={() => { focused.current = false; blurTimer.current = setTimeout(() => setOpen(false), 150); }}
-        className={cn("h-12 rounded-2xl pl-8", allowGps ? "pr-20" : loading ? "pr-10" : "")}
+        className={cn("h-12 rounded-2xl", dot === "pickup" ? "pl-9" : "pl-8", allowGps ? "pr-20" : loading ? "pr-10" : "")}
       />
       {loading && <Loader2 className={cn("absolute top-6 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground", allowGps ? "right-12" : "right-3")} />}
       {allowGps && <button type="button" onClick={locate} disabled={gettingLocation} aria-label="Use my current location"

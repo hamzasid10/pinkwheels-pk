@@ -42,8 +42,8 @@ function svgIcon(g: any, kind: MapPin["kind"], dim: boolean) {
   let svg = "", size = 32;
   let anchorY = 16;
   if (kind === "pickup") {
-    size = 34; anchorY = 17;
-    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><circle cx="17" cy="17" r="14" fill="#18181b" fill-opacity=".16"/><circle cx="17" cy="17" r="10.5" fill="#18181b" stroke="#fff" stroke-width="3"/><circle cx="17" cy="17" r="3.8" fill="#fff"/></svg>`;
+    size = 44; anchorY = 40;
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><circle cx="22" cy="20" r="18" fill="#d9668f" fill-opacity=".22"/><path d="M22 40l-5-7h10Z" fill="#c6658a"/><circle cx="22" cy="20" r="14.5" fill="#c6658a" stroke="#fff" stroke-width="2.5"/><g transform="translate(11 9) scale(.92)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17.5" r="2.3"/><circle cx="18" cy="17.5" r="2.3"/><path d="M5 14.5c.7-1.8 2-2.5 4.2-2.5h2v5.5H8.8"/><path d="M11.2 17.5h2.5l2.2-7.5c.3-1 .9-1.5 1.7-1.5H19"/><path d="M14.8 7h2.4"/><path d="M16.2 14.5c1.1-.2 2.2.3 2.8 1.1"/></g></svg>`;
   } else if (kind === "dropoff") {
     size = 40; anchorY = 36;
     svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><path d="M20 36l-4.5-6h9Z" fill="#18181b"/><rect x="6" y="4" width="28" height="27" rx="8" fill="#18181b" stroke="#fff" stroke-width="2.5"/><path d="M15.5 11.5v13M15.5 12h9.5l-2 3.5 2 3.5h-9.5" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

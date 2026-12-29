@@ -71,18 +71,20 @@ function BookPage() {
   const [offer, setOffer] = useState<{ key: string; value: string } | null>(null);
   function changePickup(p: Place | null) { ++pickupVersion.current; setPickup(p); setOffer(null); }
   function changeDrop(p: Place | null) { ++dropVersion.current; setDrop(p); setOffer(null); }
-  // Reuse an already-granted location permission without prompting on launch.
+  // Automatically pick up the rider's live location as pickup when opening Book.
   useEffect(() => {
     let live = true;
-    if (!navigator.permissions || !navigator.geolocation) return;
-    void navigator.permissions.query({ name: "geolocation" }).then((permission) => {
-      if (!live || permission.state !== "granted") return;
-      navigator.geolocation.getCurrentPosition((position) => {
-        void rev({ data: { lat: position.coords.latitude, lng: position.coords.longitude } }).then((address) => {
-          if (live && pickupVersion.current === 0) setPickup((current) => pickupVersion.current !== 0 ? current : current ?? { lat: position.coords.latitude, lng: position.coords.longitude, address: address.address, placeId: address.placeId });
-        }).catch(() => {});
-      }, () => {}, { enableHighAccuracy: true, timeout: 12000 });
-    }).catch(() => {});
+    if (typeof navigator === "undefined" || !navigator.geolocation || pickupVersion.current !== 0) return;
+    navigator.geolocation.getCurrentPosition((position) => {
+      if (!live || pickupVersion.current !== 0) return;
+      const pos = { lat: position.coords.latitude, lng: position.coords.longitude };
+      setPickup((current) => pickupVersion.current !== 0 ? current : current ?? { ...pos, address: "Current location", placeId: null });
+      void rev({ data: pos }).then((address) => {
+        if (live && pickupVersion.current === 0) {
+          setPickup({ ...pos, address: address.address, placeId: address.placeId });
+        }
+      }).catch(() => {});
+    }, () => {}, { enableHighAccuracy: true, maximumAge: 30000, timeout: 12000 });
     return () => { live = false; };
   }, [rev]);
   const sheetTouch = useRef<number | null>(null);
