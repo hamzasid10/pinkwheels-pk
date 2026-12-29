@@ -3,8 +3,7 @@ import listMyRides from "./tools/list-my-rides";
 import listPoolRoutes from "./tools/list-pool-routes";
 import getFares from "./tools/get-fares";
 
-// Vite inlines the stable ref; the published SUPABASE_URL may be a proxy.
-const projectRef = import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
+import { projectRef } from "@/integrations/supabase/pink-wheel";
 
 export default defineMcp({
   name: "pink-wheels",

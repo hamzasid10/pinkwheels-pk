@@ -10,12 +10,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { isAppleSignInCancelled, isNativeAppleSignInAvailable, signInWithApple } from "@/lib/native/apple-sign-in";
 import { isGoogleSignInCancelled, isNativeGoogleSignInAvailable, isNativeIOS, signInWithGoogle } from "@/lib/native/google-sign-in";
 import { cn } from "@/lib/utils";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { COUNTRY_CODES, OtpVerify, otpErrorMessage, toE164 } from "@/components/OtpVerify";
+
+async function startSocialLogin(provider: "google" | "apple", redirectTo: string) {
+  const queryParams = provider === "google" ? { prompt: "select_account" } : undefined;
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo, queryParams },
+  });
+  return { error: error ?? (data?.url ? null : new Error("Missing OAuth URL")), redirected: !!data?.url };
+}
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { role?: "driver"; next?: string } => {
@@ -177,10 +185,8 @@ function AuthPage() {
           await signInWithApple();
         }
       } else {
-        const r = await lovable.auth.signInWithOAuth(provider, {
-          redirect_uri: window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : ""),
-          ...(googleProvider ? { extraParams: { prompt: "select_account" } } : {}),
-        });
+        const redirectTo = window.location.origin + "/auth" + (next ? `?next=${encodeURIComponent(next)}` : "");
+        const r = await startSocialLogin(provider, redirectTo);
         if (r.error) throw r.error;
         if (r.redirected) return;
       }
