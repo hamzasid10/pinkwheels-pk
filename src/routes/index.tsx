@@ -1,26 +1,62 @@
-// Temporary read-only verification in Lovable preview. Never merge or publish.
-import {createFileRoute} from '@tanstack/react-router'
-import {createServerFn} from '@tanstack/react-start'
+import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { HERO_SLIDES, WIDE_MEDIA } from "@/components/home/HeroCarousel";
+import { PublicLanding } from "@/components/home/PublicLanding";
+import { useInstalledApp } from "@/lib/installed-app";
 
-const verify = createServerFn({method:'GET'}).handler(async () => {
-  const key = process.env['PW_SUPABASE_SECRET_KEY']?.trim()
-  if (!key?.startsWith('sb_secret_')) return 'Server credential unavailable'
-  const base='https://vdvigmaqvjtxvtttldwf.supabase.co'
-  const options={headers:{apikey:key},redirect:'error' as const,signal:AbortSignal.timeout(12000)}
-  try {
-    const bucket=await fetch(base+'/storage/v1/bucket/driver-docs',options)
-    if(!bucket.ok) return 'Storage check HTTP '+bucket.status
-    const data=await bucket.json() as {public:boolean,file_size_limit:number}
-    if(data.public!==false || data.file_size_limit!==10485760) return 'Check storage configuration'
-    const fares=await fetch(base+'/rest/v1/fare_settings?select=vehicle',options)
-    if(!fares.ok) return 'Database check HTTP '+fares.status
-    const records=await fares.json() as Array<{vehicle:string}>
-    if(!['car','scooty','bike'].every(v=>records.some(row=>row.vehicle===v))) return 'Check fare settings'
-    return 'PASS - private storage and all three vehicle fares verified'
-  } catch {return 'Connection check incomplete'}
-})
-export const Route=createFileRoute('/')({loader:()=>verify(),component:Report})
-function Report(){
-  const status=Route.useLoaderData()
-  return <main style={{padding:32}}><h1>Pink Wheel migration check</h1><p>{status}</p></main>
+const firstSlide = HERO_SLIDES[0];
+
+const homeUrl = "https://pinkwheelpk.com/";
+const title = "Pink Wheel | Rides for Women in Lahore";
+const description =
+  "Book a car, scooty or bike with a verified woman driver in Lahore. Choose a private ride or share your journey with Pink Pool.";
+const previewImage = new URL(firstSlide.wide, homeUrl).href;
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:site_name", content: "Pink Wheel" },
+      { property: "og:url", content: homeUrl },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: previewImage },
+      { property: "og:image:alt", content: "A Pink Wheel driver with two women passengers" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: previewImage },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "WebSite", name: "Pink Wheel", url: homeUrl },
+            { "@type": "WebPage", url: homeUrl, name: title, description,
+              primaryImageOfPage: { "@type": "ImageObject", contentUrl: previewImage } },
+          ],
+        }).replace(/</g, "\\u003c"),
+      },
+    ],
+    links: [
+      { rel: "canonical", href: homeUrl },
+      // Preload only the first slide, in the shape this screen will show.
+      { rel: "preload", as: "image", href: firstSlide.wide, media: WIDE_MEDIA, fetchPriority: "high" },
+      { rel: "preload", as: "image", href: firstSlide.portrait, media: `not all and ${WIDE_MEDIA}`, fetchPriority: "high" },
+    ],
+  }),
+  component: Home,
+});
+
+// The installed app opens authentication; browsers get the public website.
+// The split is by how the app was opened (see the pre-paint script in __root), never by screen width.
+function Home() {
+  const installed = useInstalledApp();
+  if (installed) return <Navigate to="/auth" replace />;
+  return (
+    <div className="public-site">
+      <PublicLanding />
+    </div>
+  );
 }
