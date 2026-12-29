@@ -40,34 +40,58 @@ const GLYPH: Record<string, string> = {
 
 function svgIcon(g: any, kind: MapPin["kind"], dim: boolean) {
   let svg = "", size = 32;
-  if (kind === "pickup" || kind === "dropoff") {
-    const c = kind === "pickup" ? "#2f9e6e" : "#c2416b";
-    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="11" fill="${c}" stroke="#fff" stroke-width="4"/>${kind === "dropoff" ? '<rect x="12.5" y="12.5" width="7" height="7" fill="#fff"/>' : '<circle cx="16" cy="16" r="3.5" fill="#fff"/>'}</svg>`;
+  let anchorY = 16;
+  if (kind === "pickup") {
+    size = 34; anchorY = 17;
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><circle cx="17" cy="17" r="14" fill="#18181b" fill-opacity=".16"/><circle cx="17" cy="17" r="10.5" fill="#18181b" stroke="#fff" stroke-width="3"/><circle cx="17" cy="17" r="3.8" fill="#fff"/></svg>`;
+  } else if (kind === "dropoff") {
+    size = 40; anchorY = 36;
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><path d="M20 36l-4.5-6h9Z" fill="#18181b"/><rect x="6" y="4" width="28" height="27" rx="8" fill="#18181b" stroke="#fff" stroke-width="2.5"/><path d="M15.5 11.5v13M15.5 12h9.5l-2 3.5 2 3.5h-9.5" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   } else if (kind === "me") {
-    size = 40;
+    size = 40; anchorY = 20;
     svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="18" fill="#c6658a" fill-opacity=".18"/><circle cx="20" cy="20" r="9" fill="#fff" stroke="#c6658a" stroke-width="4"/></svg>`;
   } else {
     const v = kind === "driver" ? "car" : kind;
     svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" opacity="${dim ? 0.35 : 1}"><circle cx="16" cy="16" r="15" fill="#d9668f" fill-opacity=".22"/><circle cx="16" cy="16" r="11.5" fill="#c6658a" stroke="#fff" stroke-width="2"/><g transform="translate(16 16) scale(.62) translate(-16 -19)">${GLYPH[v]}</g></svg>`;
   }
-  return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new g.maps.Size(size, size), anchor: new g.maps.Point(size / 2, size / 2) };
+  return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new g.maps.Size(size, size), anchor: new g.maps.Point(size / 2, anchorY) };
 }
 
-const STYLES = [
-  { featureType: "poi", stylers: [{ visibility: "off" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#eef3ec" }] },
-  { featureType: "transit", stylers: [{ visibility: "off" }] },
-  { featureType: "administrative.land_parcel", stylers: [{ visibility: "off" }] },
-  { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#fbf8f9" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#f3dce6" }] },
-  { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road.local", elementType: "geometry", stylers: [{ color: "#f1eef0" }] },
-  { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#fbe4ec" }] },
-  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#7d7177" }] },
-  { featureType: "road", elementType: "labels.icon", stylers: [{ visibility: "off" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
+const LIGHT_STYLES = [
+  { featureType: "poi.business", stylers: [{ visibility: "off" }] },
+  { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#f3f5f7" }] },
+  { featureType: "landscape.natural", elementType: "geometry", stylers: [{ color: "#e3f3e6" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#cdeed2" }] },
+  { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#2d6a3e" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#aadaff" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#4a7ca5" }] },
+  { featureType: "road.local", elementType: "geometry.fill", stylers: [{ color: "#ffffff" }] },
+  { featureType: "road.local", elementType: "geometry.stroke", stylers: [{ color: "#dce2e8" }] },
+  { featureType: "road.arterial", elementType: "geometry.fill", stylers: [{ color: "#ffffff" }] },
+  { featureType: "road.arterial", elementType: "geometry.stroke", stylers: [{ color: "#cbd5e1" }] },
+  { featureType: "road.highway", elementType: "geometry.fill", stylers: [{ color: "#b6d4fa" }] },
+  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#85b3f0" }] },
+  { featureType: "road.highway.controlled_access", elementType: "geometry.fill", stylers: [{ color: "#9ac2f8" }] },
+  { featureType: "road.highway.controlled_access", elementType: "geometry.stroke", stylers: [{ color: "#689ce8" }] },
+  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#3b4453" }] },
+  { featureType: "administrative", elementType: "labels.text.fill", stylers: [{ color: "#1f2937" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }, { weight: 3 }] },
 ];
+
+const DARK_STYLES = [
+  { elementType: "geometry", stylers: [{ color: "#1d222c" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#cbd5e1" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#181d26" }] },
+  { featureType: "poi.business", stylers: [{ visibility: "off" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#1c3329" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#162a45" }] },
+  { featureType: "road", elementType: "geometry.fill", stylers: [{ color: "#2b3342" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#1f2633" }] },
+  { featureType: "road.highway", elementType: "geometry.fill", stylers: [{ color: "#3b4f73" }] },
+  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#2c3d5c" }] },
+];
+
+const mapStyles = () => (document.documentElement.classList.contains("dark") ? DARK_STYLES : LIGHT_STYLES);
 
 function isCredentialedPreview() {
   return /-devserver-/.test(window.location.hostname);
@@ -121,14 +145,16 @@ export function GoogleMap({
       if (cancelled || !el.current) return;
       const c = center ?? { lat: CITIES[0].lat, lng: CITIES[0].lng };
       map.current = new g.maps.Map(el.current, {
-        center: c, zoom: 12, disableDefaultUI: true, zoomControl: true, clickableIcons: false,
-        gestureHandling: "greedy", styles: STYLES,
+        center: c, zoom: 14, disableDefaultUI: true, zoomControl: false, clickableIcons: false,
+        gestureHandling: "greedy", styles: mapStyles(),
         restriction: { latLngBounds: { north: 37.2, south: 23.5, west: 60.8, east: 77.9 }, strictBounds: false },
       });
       map.current.addListener("click", (e: any) => clickRef.current?.({ lat: e.latLng.lat(), lng: e.latLng.lng() }));
       setReady(true);
     }).catch((e) => setErr(e.message));
-    return () => { cancelled = true; };
+    const observer = new MutationObserver(() => map.current?.setOptions({ styles: mapStyles() }));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => { cancelled = true; observer.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -164,8 +190,8 @@ export function GoogleMap({
     if (polyline) {
       const path = decodePolyline(polyline);
       line.current = [
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ffffff", strokeOpacity: 1, strokeWeight: 9, zIndex: 1 }),
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#c6658a", strokeOpacity: 1, strokeWeight: 5, zIndex: 2 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#18181b", strokeOpacity: 1, strokeWeight: 8, zIndex: 1 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ffffff", strokeOpacity: 0.95, strokeWeight: 3, zIndex: 2 }),
       ];
     }
   }, [ready, polyline]);
