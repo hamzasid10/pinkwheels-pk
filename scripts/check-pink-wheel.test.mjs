@@ -9,8 +9,8 @@ globalThis.fetch = async (url,opts) => {
 };
 await import("./scripts/check-pink-wheel.mjs");
 `;
-const env={LOVABLE_API_KEY:"fixture",GOOGLE_API_KEY:"fixture",GOOGLE_MAPS_API_KEY:"fixture",TWILIO_API_KEY:"fixture",SUPABASE_SERVICE_ROLE_KEY:"sb_secret_test_fixture"};
-for (const changes of [{},{SUPABASE_URL:'https://example.invalid'},{SUPABASE_SERVICE_ROLE_KEY:''},{VITE_SERVICE_ROLE_KEY:"unsafe"},{NOADMIN:'1'},{PUBLIC_BUCKET:'1'},{NOAPPLE:'1'},{TWILIO_API_KEY:''},{NOGOOGLE:'1'},{NOAPPLE:'1',NOGOOGLE:'1',BACKEND:'1'},{NOEMAIL:'1',BACKEND:'1'},{NOADMIN:'1',BACKEND:'1'},{PUBLIC_BUCKET:'1',BACKEND:'1'}]){
+const env={LOVABLE_API_KEY:"fixture",GOOGLE_API_KEY:"fixture",GOOGLE_MAPS_API_KEY:"fixture",TWILIO_API_KEY:"fixture",PW_SUPABASE_SECRET_KEY:"sb_secret_test_fixture"};
+for (const changes of [{},{SUPABASE_URL:'https://example.invalid'},{PW_SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:'sb_secret_old_fixture'},{VITE_SERVICE_ROLE_KEY:"unsafe"},{NOADMIN:'1'},{PUBLIC_BUCKET:'1'},{NOAPPLE:'1'},{TWILIO_API_KEY:''},{NOGOOGLE:'1'},{NOAPPLE:'1',NOGOOGLE:'1',BACKEND:'1'},{NOEMAIL:'1',BACKEND:'1'},{NOADMIN:'1',BACKEND:'1'},{PUBLIC_BUCKET:'1',BACKEND:'1'}]){
  const result=spawnSync(process.execPath,['--env-file=.env.pinkwheel','--input-type=module','-e',mock],{env:{...env,...changes},encoding:"utf8"});
  const ok = !Object.keys(changes).length || (changes.BACKEND && changes.NOAPPLE && changes.NOGOOGLE);
  assert.equal(result.status,ok?0:1,result.stderr);
