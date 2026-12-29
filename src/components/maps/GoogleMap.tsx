@@ -49,7 +49,7 @@ function svgIcon(g: any, kind: MapPin["kind"], dim: boolean) {
     svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><path d="M20 36l-4.5-6h9Z" fill="#18181b"/><rect x="6" y="4" width="28" height="27" rx="8" fill="#18181b" stroke="#fff" stroke-width="2.5"/><path d="M15.5 11.5v13M15.5 12h9.5l-2 3.5 2 3.5h-9.5" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   } else if (kind === "me") {
     size = 40; anchorY = 20;
-    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="18" fill="#c6658a" fill-opacity=".18"/><circle cx="20" cy="20" r="9" fill="#fff" stroke="#c6658a" stroke-width="4"/></svg>`;
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="18" fill="#3b82f6" fill-opacity=".22"/><circle cx="20" cy="20" r="8.5" fill="#2563eb" stroke="#fff" stroke-width="3.5"/></svg>`;
   } else {
     const v = kind === "driver" ? "car" : kind;
     svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" opacity="${dim ? 0.35 : 1}"><circle cx="16" cy="16" r="15" fill="#d9668f" fill-opacity=".22"/><circle cx="16" cy="16" r="11.5" fill="#c6658a" stroke="#fff" stroke-width="2"/><g transform="translate(16 16) scale(.62) translate(-16 -19)">${GLYPH[v]}</g></svg>`;
@@ -130,6 +130,16 @@ export function GoogleMap({
   const zoom = (d: number) => map.current?.setZoom((map.current.getZoom() ?? 12) + d);
 
   useEffect(() => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) return;
+    const watchId = navigator.geolocation.watchPosition(
+      (p) => setMe({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => {},
+      { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 },
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
+
+  useEffect(() => {
     if (isCredentialedPreview()) { setErr("Map preview isn't available on this link. Open the app preview or published site to see the live map."); return; }
     let cancelled = false;
     loadGoogleMaps().then((g) => {
@@ -170,7 +180,7 @@ export function GoogleMap({
       seen.add(p.id);
       let m = markers.current.get(p.id);
       if (!m) {
-        m = new g.maps.Marker({ map: map.current, position: p.pos, draggable: !!p.draggable, icon: svgIcon(g, p.kind, dim), title: p.label, zIndex: p.kind === "me" ? 5 : p.kind === "pickup" || p.kind === "dropoff" ? 10 : 1, ...(["car", "scooty", "bike"].includes(p.kind) ? { animation: g.maps.Animation.DROP } : {}) });
+        m = new g.maps.Marker({ map: map.current, position: p.pos, draggable: !!p.draggable, icon: svgIcon(g, p.kind, dim), title: p.label, zIndex: p.kind === "me" ? 12 : p.kind === "pickup" || p.kind === "dropoff" ? 10 : 1, ...(["car", "scooty", "bike"].includes(p.kind) ? { animation: g.maps.Animation.DROP } : {}) });
         m.addListener("click", () => { const cur = pinsRef.current.find((x) => x.id === p.id); if (cur && ["car", "scooty", "bike", "driver"].includes(cur.kind)) setPicked(cur); });
         m.addListener("dragend", (e: any) => dragRef.current?.(p.id, { lat: e.latLng.lat(), lng: e.latLng.lng() }));
         markers.current.set(p.id, m);
@@ -191,8 +201,10 @@ export function GoogleMap({
     if (polyline) {
       const path = decodePolyline(polyline);
       line.current = [
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#18181b", strokeOpacity: 1, strokeWeight: 8, zIndex: 1 }),
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ffffff", strokeOpacity: 0.95, strokeWeight: 3, zIndex: 2 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#f472b6", strokeOpacity: 0.25, strokeWeight: 18, zIndex: 1 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ec4899", strokeOpacity: 0.42, strokeWeight: 11, zIndex: 2 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#db2777", strokeOpacity: 1, strokeWeight: 5, zIndex: 3 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#fbcfe8", strokeOpacity: 0.7, strokeWeight: 1.5, zIndex: 4 }),
       ];
     }
   }, [ready, polyline]);
