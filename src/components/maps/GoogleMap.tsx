@@ -201,10 +201,8 @@ export function GoogleMap({
     if (polyline) {
       const path = decodePolyline(polyline);
       line.current = [
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#f472b6", strokeOpacity: 0.25, strokeWeight: 18, zIndex: 1 }),
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ec4899", strokeOpacity: 0.42, strokeWeight: 11, zIndex: 2 }),
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#db2777", strokeOpacity: 1, strokeWeight: 5, zIndex: 3 }),
-        new g.maps.Polyline({ map: map.current, path, strokeColor: "#fbcfe8", strokeOpacity: 0.7, strokeWeight: 1.5, zIndex: 4 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#ffffff", strokeOpacity: 0.9, strokeWeight: 7, zIndex: 1 }),
+        new g.maps.Polyline({ map: map.current, path, strokeColor: "#c6658a", strokeOpacity: 1, strokeWeight: 4.5, zIndex: 2 }),
       ];
     }
   }, [ready, polyline]);
