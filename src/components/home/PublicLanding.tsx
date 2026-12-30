@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { DriverPhoto, LandingSections } from "@/components/AppLanding";
+import { WebJourney } from "./WebJourney";
 import { GetAppButton } from "./GetAppButton";
 import { HeroCarousel } from "./HeroCarousel";
 import { OpenWheelLogo } from "./OpenWheelLogo";
@@ -20,10 +20,7 @@ export function PublicLanding() {
       <main>
         {/* Only the carousel is full-screen; everything after it scrolls normally. */}
         <HeroCarousel />
-        <div className="mx-auto max-w-6xl px-5 pb-6 pt-6 md:pt-12">
-          <DriverPhoto className="md:mx-auto md:max-w-2xl" />
-        </div>
-        <LandingSections footerLogo={<OpenWheelLogo className="text-foreground" markClassName="text-primary" />} />
+        <WebJourney />
       </main>
     </div>
   );
