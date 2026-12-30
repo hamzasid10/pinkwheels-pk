@@ -4,10 +4,12 @@ import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/safety")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://pinkwheelpk.com/safety" }],
     meta: [
-      { title: "Safety & Community Guidelines — Pink Wheel" },
-      { name: "description", content: "How Pink Wheel keeps women riders and drivers safe, and what we expect from everyone." },
-      { property: "og:title", content: "Safety & Community Guidelines — Pink Wheel" },
+      { property: "og:url", content: "https://pinkwheelpk.com/safety" },
+      { title: "Ride Safety for Women | Trip PIN & Live Tracking | Pink Wheel" },
+      { name: "description", content: "Learn how to check your driver’s details, use your Pink Wheel Trip PIN, share a trip and report concerns as a rider or driver." },
+      { property: "og:title", content: "Ride Safety for Women | Trip PIN & Live Tracking | Pink Wheel" },
       { property: "og:description", content: "How Pink Wheel keeps women riders and drivers safe." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },

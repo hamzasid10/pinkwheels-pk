@@ -5,7 +5,9 @@ import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://pinkwheelpk.com/contact" }],
     meta: [
+      { property: "og:url", content: "https://pinkwheelpk.com/contact" },
       { title: "Contact & Support — Pink Wheel" },
       { name: "description", content: "Get help with rides, Pink Pool, driver applications or your account." },
       { property: "og:title", content: "Contact & Support — Pink Wheel" },

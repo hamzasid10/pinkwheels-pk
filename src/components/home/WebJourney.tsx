@@ -34,6 +34,8 @@ const safety = [
 ];
 
 const faqs = [
+  { q: "How do I book a ride with a female driver in Lahore?", a: "Choose Book a Ride, enter your pickup and destination, then select a car, scooty or bike. Check the fare and driver details in the app before your trip." },
+  { q: "Can I share a ride to work or university?", a: "Yes. In Pink Pool, look for a woman driver whose route and departure time match your commute. If you’re driving, use Offer My Route to list your available seats." },
   { q: "Is Pink Wheel only for women?", a: "Yes. Both riders and drivers on Pink Wheel are women, verified at signup." },
   { q: "How are drivers verified?", a: "Drivers upload their CNIC, driving licence, vehicle documents and a profile photo. Our team reviews every application before approval." },
   { q: "What is a Trip PIN?", a: "A 4-digit code shown to you after booking. Your driver must enter it to start the ride, so you know it's the right car." },
@@ -78,6 +80,7 @@ export function WebJourney() {
     <section className="pw-wrap pw-intro" data-arrive="">
       <div>
         <h2>Going Your Way?<br/><em>Share the Ride.</em></h2>
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-[#675560]">Pink Wheel is a women-only ride app in Lahore. Book a car, scooty or bike with a verified female driver, or share a ride with other women.</p>
         <div className="pw-links">
           {choices.map(c => <Link key={c.to} to={c.to}>
             <span className="pw-symbol"><c.icon size={22}/></span>
@@ -129,7 +132,8 @@ export function WebJourney() {
     </section>
     <section id="safety" className="pw-night">
       <div className="pw-wrap pw-split" data-arrive="">
-        <div><p className="pw-label">Safety features</p><h2>With you at<br/><em>every turn.</em></h2></div>
+        <div><p className="pw-label">Safety features</p><h2>With you at<br/><em>every turn.</em></h2>
+          <Link className="mt-5 inline-block underline underline-offset-4" to="/safety">Read the ride safety guidelines</Link></div>
         <ul>{safety.map(s=><li key={s.t}><s.icon size={20}/>{s.t}</li>)}</ul>
       </div>
     </section>

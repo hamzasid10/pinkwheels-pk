@@ -4,7 +4,9 @@ import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://pinkwheelpk.com/terms" }],
     meta: [
+      { property: "og:url", content: "https://pinkwheelpk.com/terms" },
       { title: "Terms of Service — Pink Wheel" },
       { name: "description", content: "The rules for using Pink Wheel as a rider or driver." },
       { property: "og:title", content: "Terms of Service — Pink Wheel" },

@@ -4,7 +4,9 @@ import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://pinkwheelpk.com/privacy" }],
     meta: [
+      { property: "og:url", content: "https://pinkwheelpk.com/privacy" },
       { title: "Privacy Policy — Pink Wheel" },
       { name: "description", content: "How Pink Wheel collects, uses and protects your personal and location data." },
       { property: "og:title", content: "Privacy Policy — Pink Wheel" },

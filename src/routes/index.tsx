@@ -6,9 +6,9 @@ import { useInstalledApp } from "@/lib/installed-app";
 const firstSlide = HERO_SLIDES[0];
 
 const homeUrl = "https://pinkwheelpk.com/";
-const title = "Pink Wheel | Rides for Women in Lahore";
+const title = "Pink Wheel | Women-Only Ride Booking App in Lahore";
 const description =
-  "Book a car, scooty or bike with a verified woman driver in Lahore. Choose a private ride or share your journey with Pink Pool.";
+  "Book a car, scooty or bike with a verified female driver in Lahore, Pakistan. Choose a private ride or find a shared ride with Pink Pool.";
 const previewImage = new URL(firstSlide.wide, homeUrl).href;
 
 export const Route = createFileRoute("/")({
@@ -32,8 +32,16 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "WebSite", name: "Pink Wheel", url: homeUrl },
+            { "@type": "Organization", "@id": homeUrl + "#organization", name: "Pink Wheel",
+              alternateName: "PinkWheel", url: homeUrl, email: "support@pinkwheelpk.com" },
+            { "@type": "WebSite", "@id": homeUrl + "#website", name: "Pink Wheel", alternateName: "PinkWheel",
+              url: homeUrl, publisher: { "@id": homeUrl + "#organization" } },
+            { "@type": "Service", "@id": homeUrl + "#rides", name: "Pink Wheel rides for women",
+              serviceType: "Women-only ride booking and ride sharing", url: homeUrl,
+              areaServed: { "@type": "City", name: "Lahore", containedInPlace: { "@type": "Country", name: "Pakistan" } },
+              provider: { "@id": homeUrl + "#organization" } },
             { "@type": "WebPage", url: homeUrl, name: title, description,
+              isPartOf: { "@id": homeUrl + "#website" }, mainEntity: { "@id": homeUrl + "#rides" },
               primaryImageOfPage: { "@type": "ImageObject", contentUrl: previewImage } },
           ],
         }).replace(/</g, "\\u003c"),
