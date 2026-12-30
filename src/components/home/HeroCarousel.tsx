@@ -130,7 +130,7 @@ export function HeroCarousel() {
                   i === index ? "opacity-100" : "pointer-events-none opacity-0",
                 )}
               >
-                <Heading className={cn("font-sans font-[650] leading-[1.05] tracking-tight", s.lines.length === 2 && "text-[0.75em] whitespace-pre-line")}>
+                <Heading className={cn("font-sans font-[650] tracking-tight", s.lines.length === 2 && "text-[0.75em] whitespace-pre-line", "leading-[1.05]")}>
                   {s.lines.map((line, n) => (
                     <span key={line} className={cn("block", n === 0 && "text-hero-pink")}>{line}</span>
                   ))}
