@@ -12,7 +12,7 @@ const photos = {
   campus: [campus.url, "A scooty ride near campus"],
 } as const;
 type Summary = {slug:string; title:string; category:string; description:string; photo:keyof typeof photos};
-type Post = Summary & {lead:string; steps:string[][]; tip:string; sources?:{label:string;url:string}[]};
+type Post = Summary & {lead:string; steps:string[][]; tip:string; chart?:string[][]; checklist?:string[]; faq?:string[][]; sources?:{label:string;url:string}[]};
 const lists = import.meta.glob<Summary[]>("../../content/blog/*.index.json", { eager:true, import:"default" });
 const batches = import.meta.glob<Post[]>(["../../content/blog/*.json","!../../content/blog/*.index.json"], { import:"default" });
 
