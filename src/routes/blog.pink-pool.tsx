@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guideHead, RideGuide } from "@/components/home/RideGuide";
-import photo from "@/assets/home/women-car-ride-wide-v2.webp.asset.json";
+import { blogCover } from "@/components/home/blogCover";
 
-const article = { image: photo.url, ...{
+const article = { ...blogCover("pink-pool")!, ...{
   "slug": "pink-pool",
   "title": "How to find a shared ride with Pink Pool",
   "category": "Rider guide",
-  "alt": "Women sharing a car ride",
   "description": "Find a shared ride with a woman driver, compare prices per seat and check when your Pink Pool request is confirmed.",
   "lead": "A Pink Pool driver is already making a trip and has seats to share. The best match is a route that fits both ends of your journey and the time you need to leave.",
   "steps": [

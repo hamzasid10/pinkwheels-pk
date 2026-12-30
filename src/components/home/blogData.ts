@@ -1,3 +1,4 @@
+import { blogCover } from "./blogCover";
 import car from "@/assets/hero.jpg";
 import pool from "@/assets/home/women-car-ride-wide-v2.webp.asset.json";
 import fare from "@/assets/home/rider-choosing-fare-wide.webp.asset.json";
@@ -11,14 +12,14 @@ const photos = {
   driver: [driver.url, "A driver holding her car keys"],
   campus: [campus.url, "A scooty ride near campus"],
 } as const;
-type Summary = {slug:string; title:string; category:string; description:string; photo:keyof typeof photos};
+type Summary = {slug:string; title:string; category:string; description:string; coverAlt?:string; photo:keyof typeof photos};
 type Post = Summary & {lead:string; steps:string[][]; tip:string; chart?:string[][]; checklist?:string[]; faq?:string[][]; sources?:{label:string;url:string}[]};
 const lists = import.meta.glob<Summary[]>("../../content/blog/*.index.json", { eager:true, import:"default" });
 const batches = import.meta.glob<Post[]>(["../../content/blog/*.json","!../../content/blog/*.index.json"], { import:"default" });
 
 function withPhoto(s: Summary, date:string) {
   const [image,alt] = photos[s.photo];
-  return { ...s, image, alt, date };
+  return { ...s, ...(blogCover(s.slug, s.coverAlt) ?? {image, alt}), date };
 }
 export const posts = Object.keys(lists).sort().reverse().flatMap(path =>
   lists[path].map(s => withPhoto(s, path.split("/").pop()!.slice(0,10)))

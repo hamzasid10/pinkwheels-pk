@@ -5,7 +5,7 @@ export function BlogCards({items}:{items: typeof posts}) {
   return <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
     {items.map(item=><a key={item.slug} href={"/blog/"+item.slug} className="group block min-w-0">
       <div className="overflow-hidden rounded-2xl bg-[#fae9ef]">
-        <img src={item.image} loading="lazy" alt={item.alt} className="aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"/>
+        <img src={item.image} loading="lazy" alt={item.alt} className="aspect-video w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"/>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-[#8f355b]">
         {item.category}{item.date && <time dateTime={item.date} className="text-[#695461]">· {prettyDate(item.date)}</time>}

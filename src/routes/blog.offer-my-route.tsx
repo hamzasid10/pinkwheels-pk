@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guideHead, RideGuide } from "@/components/home/RideGuide";
-import photo from "@/assets/home/campus-scooty-ride-wide.webp.asset.json";
+import { blogCover } from "@/components/home/blogCover";
 
-const article = { image: photo.url, ...{
+const article = { ...blogCover("offer-my-route")!, ...{
   "slug": "offer-my-route",
   "title": "How to offer empty seats on your route",
   "category": "Driver guide",
-  "alt": "A woman travelling by scooty near a campus",
   "description": "A guide for approved Pink Wheel drivers to post a Pink Pool route, set a price per seat and review passenger requests.",
   "lead": "Already driving to work or campus? An approved Pink Wheel driver can post a planned journey and invite women travelling in the same direction to request a seat.",
   "steps": [

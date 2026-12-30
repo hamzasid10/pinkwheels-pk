@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guideHead, RideGuide } from "@/components/home/RideGuide";
-import photo from "@/assets/home/woman-driver-keys-wide.webp.asset.json";
+import { blogCover } from "@/components/home/blogCover";
 
-const article = { image: photo.url, ...{
+const article = { ...blogCover("become-a-driver")!, ...{
   "slug": "become-a-driver",
   "title": "How to become a Pink Wheel driver",
   "category": "Driver guide",
-  "alt": "A driver holding her car keys",
   "description": "Prepare your CNIC, driving licence and vehicle documents, complete Pink Wheel’s six application steps and check your approval status.",
   "lead": "Before you start, have your CNIC, driving licence, vehicle registration and phone ready. The application has six steps. You can use this page as a checklist while you prepare.",
   "steps": [

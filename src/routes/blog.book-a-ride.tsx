@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guideHead, RideGuide } from "@/components/home/RideGuide";
-import photo from "@/assets/home/rider-choosing-fare-wide.webp.asset.json";
+import { blogCover } from "@/components/home/blogCover";
 
-const article = { image: photo.url, ...{
+const article = { ...blogCover("book-a-ride")!, ...{
   "slug": "book-a-ride",
   "title": "How to book your first Pink Wheel ride",
   "category": "Rider guide",
-  "alt": "A rider checking her phone as a car arrives",
   "description": "Learn how to set a pickup in Lahore, choose a car, scooty or bike, compare driver offers and start your trip with a PIN.",
   "lead": "If you’re leaving a busy campus or shopping centre, a clear pickup point can save you a phone call. Start with the gate you’ll actually use, then choose a ride that suits your trip.",
   "steps": [
