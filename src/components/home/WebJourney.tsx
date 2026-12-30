@@ -45,9 +45,9 @@ const faqs = [
 
 
 const choices = [
-  { to: "/book", icon: Car, title: "Book a Ride", copy: "Ride privately with a verified woman driver." },
-  { to: "/pool", icon: Users, title: "Pink Pool", copy: "Share a ride and split the fare with other women." },
-  { to: "/offer", icon: MapPin, title: "Offer My Route", copy: "Already driving? Share the seats you have available." },
+  { to: "/blog/book-a-ride", icon: Car, title: "Book a Ride", copy: "See how to book a private ride with a woman driver." },
+  { to: "/blog/pink-pool", icon: Users, title: "Pink Pool", copy: "Learn how to find a shared ride and request a seat." },
+  { to: "/blog/offer-my-route", icon: MapPin, title: "Offer My Route", copy: "Learn how to offer empty seats on your journey." },
 ] as const;
 const steps = [
   { icon: MapPin, title: "Where to?", copy: "Set your pickup and destination, then choose your ride." },
@@ -82,7 +82,7 @@ export function WebJourney() {
         <h2>Going Your Way?<br/><em>Share the Ride.</em></h2>
         <p className="mt-4 max-w-lg text-base leading-relaxed text-[#675560]">Pink Wheel is a women-only ride app in Lahore. Book a car, scooty or bike with a verified female driver, or share a ride with other women.</p>
         <div className="pw-links">
-          {choices.map(c => <Link key={c.to} to={c.to}>
+          {choices.map(c => <Link key={c.to} to={c.to} aria-label={c.title + " — read the guide"}>
             <span className="pw-symbol"><c.icon size={22}/></span>
             <span><strong>{c.title}</strong><small>{c.copy}</small></span>
             <ArrowUpRight size={21}/>
@@ -138,10 +138,10 @@ export function WebJourney() {
       </div>
     </section>
     <section id="drive" className="pw-wrap pw-split" data-arrive="">
-      <img className="pw-driver" loading="lazy" src={driver.url} alt="Woman holding her car keys"/>
+      <img className="pw-driver" width={1080} height={1920} loading="lazy" src={driver.url} alt="Woman holding her car keys"/>
       <div><p className="pw-label">Become a driver</p><h2>Drive on<br/><em>your time.</em></h2>
         <ul><li><Clock/>Choose your own hours</li><li><Users/>Ride with women only</li><li><Wallet/>Track daily and total earnings</li></ul>
-        <Link className="pw-apply" to="/auth" search={{role:"driver"}}>Become a Driver <ArrowUpRight size={19}/></Link>
+        <Link className="pw-apply" to="/blog/become-a-driver" aria-label="Become a Driver — read the guide">Become a Driver <ArrowUpRight size={19}/></Link>
       </div>
     </section>
     <section id="faq" className="pw-wrap pw-split" data-arrive="">

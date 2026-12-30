@@ -36,7 +36,8 @@
 .pw-journey li{font-size:15px;line-height:1.4;padding:12px 0}
 .pw-night li{border-bottom:1px solid #ffffff20}
 .pw-journey li svg{flex-shrink:0;width:20px}
-.pw-driver{width:100%;aspect-ratio:1.2;object-fit:cover;object-position:center 36%;border-radius:30px}
+.pw-driver{display:block;justify-self:center;width:min(100%,338px);height:auto;object-fit:contain;border-radius:30px}
+@media(min-width:761px){.pw-journey #drive{max-width:930px;grid-template-columns:4fr 5fr;gap:10%}}
 .pw-journey #drive ul{margin:18px 0}
 .pw-apply{width:fit-content;background:#f3b2ca;color:#30232b;font-weight:600;padding:15px 22px;border-radius:40px}
 .pw-journey #faq{align-items:start;padding-top:0}
@@ -60,7 +61,7 @@
 .pw-journey footer{overflow-wrap:anywhere}
 .pw-showroom{width:min(90%,390px);margin:auto}
 .pw-vehicle [aria-live]{min-height:84px}
-.pw-driver{aspect-ratio:1.5}
+.pw-driver{width:min(85%,292px);border-radius:24px}
 }
 @media(max-width:359px){.pw-night ul,.pw-benefits{grid-template-columns:1fr}.pw-links a{gap:9px}.pw-picker button{padding-inline:10px}}
 @media(prefers-reduced-motion:no-preference){
