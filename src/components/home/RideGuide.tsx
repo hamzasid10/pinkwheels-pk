@@ -106,7 +106,7 @@ export function RideGuide({ article }: { article: Guide }) {
         </div>
       </article>
       <nav aria-label="Related guides" className="mx-auto mt-14 max-w-2xl">
-        <h2 className="mb-4 font-sans text-2xl font-semibold">More Pink Wheel guides</h2>
+        <h2 className="mb-4 font-sans text-2xl font-semibold">More Pink Wheel guides</h2><nav aria-label="Lahore travel calculators" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#96365c] underline underline-offset-4"><a href="/rides-in-lahore">Lahore commute calculator</a><a href="/drive-in-lahore">Driver earnings calculator</a></nav>
         {articles.filter(g => g.slug !== article.slug).map(g =>
           <a key={g.slug} href={"/blog/"+g.slug} className="flex items-center justify-between gap-3 border-t border-[#edd9e1] py-5 font-medium hover:text-[#96365c]">{g.title}<ArrowUpRight size={18} className="shrink-0"/></a>)}
         <a className="mt-5 inline-block font-semibold text-[#96365c]" href="/blog">All Pink Wheel articles →</a>

@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as DriveInLahoreRouteImport } from './routes/drive-in-lahore'
+import { Route as RidesInLahoreRouteImport } from './routes/rides-in-lahore'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -44,6 +46,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriveInLahoreRoute = DriveInLahoreRouteImport.update({
+  id: '/drive-in-lahore',
+  path: '/drive-in-lahore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RidesInLahoreRoute = RidesInLahoreRouteImport.update({
+  id: '/rides-in-lahore',
+  path: '/rides-in-lahore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -147,6 +159,8 @@ const AuthenticatedPoolIdRoute = AuthenticatedPoolIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/drive-in-lahore': typeof DriveInLahoreRoute
+  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/mcp': typeof McpRoute
@@ -170,6 +184,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/drive-in-lahore': typeof DriveInLahoreRoute
+  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/mcp': typeof McpRoute
@@ -195,6 +211,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/drive-in-lahore': typeof DriveInLahoreRoute
+  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/mcp': typeof McpRoute
@@ -220,6 +238,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/drive-in-lahore'
+    | '/rides-in-lahore'
     | '/auth'
     | '/contact'
     | '/mcp'
@@ -243,6 +263,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/drive-in-lahore'
+    | '/rides-in-lahore'
     | '/auth'
     | '/contact'
     | '/mcp'
@@ -267,6 +289,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/drive-in-lahore'
+    | '/rides-in-lahore'
     | '/auth'
     | '/contact'
     | '/mcp'
@@ -292,6 +316,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  DriveInLahoreRoute: typeof DriveInLahoreRoute
+  RidesInLahoreRoute: typeof RidesInLahoreRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   McpRoute: typeof McpRoute
@@ -324,6 +350,20 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drive-in-lahore': {
+      id: '/drive-in-lahore'
+      path: '/drive-in-lahore'
+      fullPath: '/drive-in-lahore'
+      preLoaderRoute: typeof DriveInLahoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rides-in-lahore': {
+      id: '/rides-in-lahore'
+      path: '/rides-in-lahore'
+      fullPath: '/rides-in-lahore'
+      preLoaderRoute: typeof RidesInLahoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -495,6 +535,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  DriveInLahoreRoute: DriveInLahoreRoute,
+  RidesInLahoreRoute: RidesInLahoreRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   McpRoute: McpRoute,

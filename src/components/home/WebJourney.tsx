@@ -159,7 +159,7 @@ export function WebJourney() {
     </section>
     <footer id="contact" className="border-t bg-secondary/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:grid-cols-3">
-          <div><OpenWheelLogo className="text-foreground" markClassName="text-primary" /><a className="mt-4 block text-sm font-semibold underline" href="/blog">Pink Wheel Blog</a></div>
+          <div><OpenWheelLogo className="text-foreground" markClassName="text-primary" /><a className="mt-4 block text-sm font-semibold underline" href="/blog">Pink Wheel Blog</a><nav aria-label="Lahore travel calculators" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#96365c] underline underline-offset-4"><a href="/rides-in-lahore">Lahore commute calculator</a><a href="/drive-in-lahore">Driver earnings calculator</a></nav></div>
           <div className="text-sm">
             <p className="font-semibold">Contact</p>
             <p className="mt-2 flex items-center gap-2 text-muted-foreground"><Mail className="h-4 w-4" /> support@pinkwheelpk.com</p>

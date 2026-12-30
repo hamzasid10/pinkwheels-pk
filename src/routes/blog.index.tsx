@@ -34,7 +34,7 @@ function Blog(){
       </header>
       <main>
         <h1 className="mt-10 font-sans text-5xl font-semibold tracking-tight sm:text-7xl">Pink Wheel <span className="text-[#af426f]">Blog</span></h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#695461]">{description}</p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#695461]">{description}</p><nav aria-label="Lahore travel calculators" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#96365c] underline underline-offset-4"><a href="/rides-in-lahore">Lahore commute calculator</a><a href="/drive-in-lahore">Driver earnings calculator</a></nav>
         <h2 className="mt-12 mb-6 font-sans text-2xl font-semibold">{page===1?"Latest articles":"Earlier articles"}</h2>
         <BlogCards items={posts.slice((page-1)*size,page*size)}/>
         <nav aria-label="Blog pages" className="mt-8 flex gap-6 font-semibold text-[#96365c]">
