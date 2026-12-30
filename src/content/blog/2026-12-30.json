@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "lahore-campus-pickup",
+    "category": "Campus life",
+    "photo": "campus",
+    "title": "Which gate? A better way to arrange a campus pickup",
+    "description": "A simple pickup routine for Lahore students, with an example message for a driver when the map pin lands inside campus.",
+    "lead": "Your lecture is over. You’re standing at the gate near the library, but the driver is at the main entrance. Both phones show the same university name. The missing detail is the last few metres of the trip.",
+    "steps": [
+      [
+        "Choose the gate before requesting a ride",
+        "Open the map and check where the pickup pin lands. A campus search may put it in the middle of a building. Choose the public entrance you can actually use today. A gate that works in the morning may be closed after your last class."
+      ],
+      [
+        "Give one landmark and one direction",
+        "Use a landmark the driver can see from the road. “Gate 2, beside the pharmacy, on the campus side of the road” is more useful than “near my department.” On a divided road, check which side the car can approach before confirming."
+      ],
+      [
+        "Send a short message after matching",
+        "Try this in Roman Urdu, replacing the details with your own. “Main Gate 2 par pharmacy ke paas hoon, university wali side. Kya aap isi taraf aa rahi hain?” Wait for a reply before changing gates."
+      ],
+      [
+        "Save the point that worked",
+        "After the trip, keep a note of the gate name and pickup side. Next time you arrange a ride with friends, agree on the same meeting point before anyone sends a request."
+      ]
+    ],
+    "tip": "A useful pickup description tells someone where to stop without needing your class timetable, student ID or hostel room number."
+  },
+  {
+    "slug": "monthly-commute-budget",
+    "category": "Ride costs",
+    "photo": "fare",
+    "title": "What does your commute cost in a month?",
+    "description": "Use a five-day travel diary to compare a private ride, a shared seat and a mix of both for your Lahore commute.",
+    "lead": "The fare you remember is often the fare you paid this morning. The ride home may cost something different. To plan a monthly budget, start with two separate numbers.",
+    "steps": [
+      [
+        "Record a normal week",
+        "For each workday, write down the outward fare, return fare and any extra travel to reach the pickup. Mark days you worked from home. Keep a separate note for unusual trips so one late meeting doesn’t become your everyday estimate."
+      ],
+      [
+        "Use your actual travel days",
+        "Imagine a ride to work costs Rs 350 and the return costs Rs 400. That’s Rs 750 a day. With 20 days in the office, your monthly estimate is Rs 15,000. With 16 days, it falls to Rs 12,000. These are example amounts, not Pink Wheel quotes."
+      ],
+      [
+        "Compare a mixed week",
+        "Suppose a shared seat costs Rs 200 each morning and you still take a private ride home for Rs 400. Over 20 days, the total is Rs 12,000. If you spend another Rs 50 reaching that shared pickup each day, your total becomes Rs 13,000."
+      ],
+      [
+        "Put time beside the total",
+        "In this example the mixed plan saves Rs 2,000. If reaching the meeting point takes an extra 15 minutes each morning, that adds up to five hours a month. Decide whether the saving works for your routine."
+      ]
+    ],
+    "tip": "Copy this into your notes for each trip. Date · outward fare · return fare · extra transport · total minutes · daily total."
+  },
+  {
+    "slug": "pink-pool-shift-timing",
+    "category": "Pink Pool",
+    "photo": "pool",
+    "title": "Can a shared ride work for an early shift?",
+    "description": "Work backwards from your start time to compare a Pink Pool route with your pickup window, walking time and backup plan.",
+    "lead": "A shared ride can pass right by your workplace and still get you there too late. Before requesting a seat, compare the driver’s departure time with the time you need to be inside the building.",
+    "steps": [
+      [
+        "Set an arrival deadline",
+        "Say your shift begins at 8 am. You need ten minutes to walk from the drop-off and another ten to change or check in. Your target drop-off is 7:40 am."
+      ],
+      [
+        "Check what the listed time means",
+        "A driver leaving her starting point at 7 am may reach your meeting point later. Check the route and confirm when she expects to reach your pickup. Use the travel time from your pickup to your drop-off when you do the calculation."
+      ],
+      [
+        "Test the plan with a delay",
+        "For a hypothetical 35-minute journey and a ten-minute buffer, you’d want to be picked up by 6:55 am to reach the drop-off at 7:40. If a route reaches you at 7:10, even a short delay could make you late."
+      ],
+      [
+        "Decide when to use your backup",
+        "Check whether your seat is approved. If the request is still pending when you need to leave, cancel the request before arranging another ride. Check the return journey separately if your shift often ends at a different time."
+      ]
+    ],
+    "tip": "Use your own recent journey times for the same weekday and hour. The numbers here illustrate the calculation, not a Lahore traffic forecast."
+  },
+  {
+    "slug": "driver-pickup-detours",
+    "category": "Driving",
+    "photo": "driver",
+    "title": "How far should you detour for a shared pickup?",
+    "description": "A practical way for Pink Pool drivers to set a pickup limit and evaluate requests without overcommitting on a busy route.",
+    "lead": "A pickup can be close on the map and still take fifteen minutes to reach. A median, a one-way street or a distant U-turn can turn a small detour into a late arrival.",
+    "steps": [
+      [
+        "Measure the spare time first",
+        "Start with the latest time you can arrive. If you leave at 8 am, normally arrive at 8:35 and need to be there by 8:50, you have 15 minutes to work with. Keep part of that time for ordinary delays."
+      ],
+      [
+        "Compare the complete route",
+        "Check the trip from your starting point to the pickup, then back onto the route and on to the destination. Include the time needed to stop. If you keep ten minutes in reserve in the example above, a pickup adding eight minutes won’t fit."
+      ],
+      [
+        "Set a practical pickup limit",
+        "In Offer My Route, choose a maximum pickup deviation that fits the roads you know. The distance limit is a starting filter. Review the actual turns and the requested drop-off before approving a seat."
+      ],
+      [
+        "Give riders a specific meeting point",
+        "A short note like “Main entrance, same side as the bakery, leaving at 8:05” helps a rider decide whether the trip works. If you have already approved a passenger, account for that stop before accepting another."
+      ]
+    ],
+    "tip": "Try the journey on a familiar route first. Record the extra minutes after each trip and use them to adjust your next listing."
+  },
+  {
+    "slug": "trip-pin-before-pickup",
+    "category": "Ride safety",
+    "photo": "car",
+    "title": "When should you share your Trip PIN?",
+    "description": "What to check when your driver arrives, how to respond to an early PIN request and what to do if the vehicle details differ.",
+    "lead": "Your driver calls to say she is nearly there and asks for the four-digit code. You can help her find you without sharing the PIN. Give her the meeting point and keep the code for the start of your ride.",
+    "steps": [
+      [
+        "While the driver is on the way",
+        "Use a gate number or a public landmark to describe your location. If asked for the code, a simple reply is enough. “I’ll share the PIN when we meet and I’ve checked the car.”"
+      ],
+      [
+        "When the vehicle arrives",
+        "Open the current booking. Compare the driver’s name, vehicle and registration number with what is in front of you. A matching colour alone can be misleading when several similar cars are waiting."
+      ],
+      [
+        "If something doesn’t match",
+        "Keep the PIN private and stay at a public meeting point. Check that you’re looking at the correct booking. If the details still differ, don’t start the ride. Use the trip’s reporting option or contact support."
+      ],
+      [
+        "When you’re ready to start",
+        "Once you’ve matched the vehicle and driver and you’re ready for the trip, give the driver the Trip PIN. Check the ride status on your phone. If the code doesn’t work, check the current booking again rather than sharing a different code."
+      ]
+    ],
+    "tip": "Your Trip PIN belongs to that ride. A code sent to your email or phone to sign in belongs to your account. Never give a driver your sign-in code."
+  }
+]

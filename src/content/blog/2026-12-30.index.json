@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "lahore-campus-pickup",
+    "title": "Which gate? A better way to arrange a campus pickup",
+    "category": "Campus life",
+    "photo": "campus",
+    "description": "A simple pickup routine for Lahore students, with an example message for a driver when the map pin lands inside campus."
+  },
+  {
+    "slug": "monthly-commute-budget",
+    "title": "What does your commute cost in a month?",
+    "category": "Ride costs",
+    "photo": "fare",
+    "description": "Use a five-day travel diary to compare a private ride, a shared seat and a mix of both for your Lahore commute."
+  },
+  {
+    "slug": "pink-pool-shift-timing",
+    "title": "Can a shared ride work for an early shift?",
+    "category": "Pink Pool",
+    "photo": "pool",
+    "description": "Work backwards from your start time to compare a Pink Pool route with your pickup window, walking time and backup plan."
+  },
+  {
+    "slug": "driver-pickup-detours",
+    "title": "How far should you detour for a shared pickup?",
+    "category": "Driving",
+    "photo": "driver",
+    "description": "A practical way for Pink Pool drivers to set a pickup limit and evaluate requests without overcommitting on a busy route."
+  },
+  {
+    "slug": "trip-pin-before-pickup",
+    "title": "When should you share your Trip PIN?",
+    "category": "Ride safety",
+    "photo": "car",
+    "description": "What to check when your driver arrives, how to respond to an early PIN request and what to do if the vehicle details differ."
+  }
+]

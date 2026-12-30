@@ -1,3 +1,4 @@
+import { LatestStories } from "./BlogCards";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -144,6 +145,7 @@ export function WebJourney() {
         <Link className="pw-apply" to="/blog/become-a-driver" aria-label="Become a Driver — read the guide">Become a Driver <ArrowUpRight size={19}/></Link>
       </div>
     </section>
+    <LatestStories />
     <section id="faq" className="pw-wrap pw-split" data-arrive="">
       <h2>Questions,<br/><em>answered.</em></h2>
       <Accordion type="single" collapsible className="max-w-2xl rounded-2xl border bg-card px-5">
@@ -157,7 +159,7 @@ export function WebJourney() {
     </section>
     <footer id="contact" className="border-t bg-secondary/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:grid-cols-3">
-          <div><OpenWheelLogo className="text-foreground" markClassName="text-primary" /></div>
+          <div><OpenWheelLogo className="text-foreground" markClassName="text-primary" /><a className="mt-4 block text-sm font-semibold underline" href="/blog">Pink Wheel Blog</a></div>
           <div className="text-sm">
             <p className="font-semibold">Contact</p>
             <p className="mt-2 flex items-center gap-2 text-muted-foreground"><Mail className="h-4 w-4" /> support@pinkwheelpk.com</p>

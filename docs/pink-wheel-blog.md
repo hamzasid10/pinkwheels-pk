@@ -1,0 +1,9 @@
+# Pink Wheel blog
+
+Use the current Asia/Karachi date for both files under src/content/blog/. Follow the 2026-12-30 examples. YYYY-MM-DD.json holds an array of full articles. YYYY-MM-DD.index.json is the matching array containing only slug, category, title, photo and description in identical order. These are plain text fields. Select photo from campus, driver, car, pool or fare. The full entry also needs lead, steps (pairs of subheading and paragraph), tip and optional sources (objects with label and valid HTTPS url). Do not paste HTML. Slugs are globally unique lowercase English words separated by hyphens. Avoid reserved slugs book-a-ride, pink-pool, offer-my-route and become-a-driver. Check earlier indexes and guides for duplicates. Newest date sorts first. The first three posts appear on the homepage.
+
+Choose five distinct reader needs. Use clear English and practical advice for women in Lahore. Include a worked example or a specific decision in each article. Verify local facts and attribute external sources. Keep prices illustrative unless independently confirmed. No private data, keyword stuffing, unverified partnerships or speculative service promises.
+
+Before publishing, check both arrays have matching summaries, exactly five different articles for this date, each with at least three useful sections, no duplicates, valid image keys and one canonical URL per slug in public/sitemap.xml. Append a url entry with loc https://pinkwheelpk.com/blog/SLUG and lastmod YYYY-MM-DD for each new post. The application builds the index, links, metadata and schema automatically.
+
+Only publish the article files and sitemap through GitHub main and the linked Lovable project. Keep unrelated changes out. Verify the deployed commit and public pages. If another change is pending, keep the batch on a separate blog branch for review. Never force-push.
