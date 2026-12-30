@@ -29,14 +29,14 @@ export const HERO_SLIDES = [
     wideAt: "landscape:object-[85%_40%]",
   },
   {
-    lines: ["Drive with confidence.", "Earn on your terms."],
+    lines: ["Drive with\nconfidence.", "Earn on\nyour terms."],
     alt: "A woman driver holding her car key beside her car",
     portrait: driverPortrait.url,
     wide: driverWide.url,
     wideAt: "landscape:object-[85%_40%]",
   },
   {
-    lines: ["From campus to home.", "Ride with confidence."],
+    lines: ["From campus\nto home.", "Ride with\nconfidence."],
     alt: "Two women in helmets riding a pink scooty through a campus",
     portrait: scootyPortrait.url,
     wide: scootyWide.url,
@@ -118,6 +118,7 @@ export function HeroCarousel() {
 
       <div className="mx-auto flex max-w-6xl flex-col px-5 pb-16 pt-[calc(var(--safe-area-top)+6.625rem)]">
         <div className="grid text-[clamp(34px,9.6vw,48px)] md:text-[clamp(48px,min(5.5vw,10dvh),84px)] [@media(max-height:480px)]:text-[32px]">
+          {/* Four shorter lines at 75% match three full-size lines, keeping the CTA stationary. */}
           {HERO_SLIDES.map((s, i) => {
             const Heading = i === 0 ? "h1" : "p";
             return (
@@ -125,11 +126,11 @@ export function HeroCarousel() {
                 key={s.portrait}
                 aria-hidden={i !== index}
                 className={cn(
-                  "col-start-1 row-start-1 max-w-[8.5em] transition-opacity duration-[100ms] ease-in-out",
+                  "col-start-1 row-start-1 min-w-0 max-w-[8.5em] text-left transition-opacity duration-[100ms] ease-in-out",
                   i === index ? "opacity-100" : "pointer-events-none opacity-0",
                 )}
               >
-                <Heading className={cn("font-sans font-[650] leading-[1.05] tracking-tight", s.lines.length === 2 && "text-[0.8em] md:text-[max(46px,0.8em)] text-balance [@media(max-height:480px)]:text-[28px]")}>
+                <Heading className={cn("font-sans font-[650] leading-[1.05] tracking-tight", s.lines.length === 2 && "text-[0.75em] whitespace-pre-line")}>
                   {s.lines.map((line, n) => (
                     <span key={line} className={cn("block", n === 0 && "text-hero-pink")}>{line}</span>
                   ))}
