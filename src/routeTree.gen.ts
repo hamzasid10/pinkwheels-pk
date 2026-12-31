@@ -12,13 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as DriveInLahoreRouteImport } from './routes/drive-in-lahore'
-import { Route as RidesInLahoreRouteImport } from './routes/rides-in-lahore'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DriveInLahoreRouteImport } from './routes/drive-in-lahore'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RidesInLahoreRouteImport } from './routes/rides-in-lahore'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -30,6 +30,12 @@ import { Route as AuthenticatedDriverRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedDriverRegisterRouteImport } from './routes/_authenticated/driver-register'
 import { Route as AuthenticatedOfferRouteImport } from './routes/_authenticated/offer'
 import { Route as AuthenticatedRiderRouteImport } from './routes/_authenticated/rider'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BlogBecomeADriverRouteImport } from './routes/blog.become-a-driver'
+import { Route as BlogBookARideRouteImport } from './routes/blog.book-a-ride'
+import { Route as BlogOfferMyRouteRouteImport } from './routes/blog.offer-my-route'
+import { Route as BlogPinkPoolRouteImport } from './routes/blog.pink-pool'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedPoolIndexRouteImport } from './routes/_authenticated/pool.index'
 import { Route as AuthenticatedPoolIdRouteImport } from './routes/_authenticated/pool.$id'
@@ -48,16 +54,6 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DriveInLahoreRoute = DriveInLahoreRouteImport.update({
-  id: '/drive-in-lahore',
-  path: '/drive-in-lahore',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RidesInLahoreRoute = RidesInLahoreRouteImport.update({
-  id: '/rides-in-lahore',
-  path: '/rides-in-lahore',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -66,6 +62,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriveInLahoreRoute = DriveInLahoreRouteImport.update({
+  id: '/drive-in-lahore',
+  path: '/drive-in-lahore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -81,6 +82,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RidesInLahoreRoute = RidesInLahoreRouteImport.update({
+  id: '/rides-in-lahore',
+  path: '/rides-in-lahore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SafetyRoute = SafetyRouteImport.update({
@@ -140,6 +146,36 @@ const AuthenticatedRiderRoute = AuthenticatedRiderRouteImport.update({
   path: '/rider',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogBecomeADriverRoute = BlogBecomeADriverRouteImport.update({
+  id: '/blog/become-a-driver',
+  path: '/blog/become-a-driver',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogBookARideRoute = BlogBookARideRouteImport.update({
+  id: '/blog/book-a-ride',
+  path: '/blog/book-a-ride',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogOfferMyRouteRoute = BlogOfferMyRouteRouteImport.update({
+  id: '/blog/offer-my-route',
+  path: '/blog/offer-my-route',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogPinkPoolRoute = BlogPinkPoolRouteImport.update({
+  id: '/blog/pink-pool',
+  path: '/blog/pink-pool',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -159,13 +195,13 @@ const AuthenticatedPoolIdRoute = AuthenticatedPoolIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/drive-in-lahore': typeof DriveInLahoreRoute
-  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/drive-in-lahore': typeof DriveInLahoreRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -177,6 +213,12 @@ export interface FileRoutesByFullPath {
   '/driver-register': typeof AuthenticatedDriverRegisterRoute
   '/offer': typeof AuthenticatedOfferRoute
   '/rider': typeof AuthenticatedRiderRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/become-a-driver': typeof BlogBecomeADriverRoute
+  '/blog/book-a-ride': typeof BlogBookARideRoute
+  '/blog/offer-my-route': typeof BlogOfferMyRouteRoute
+  '/blog/pink-pool': typeof BlogPinkPoolRoute
+  '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/pool/$id': typeof AuthenticatedPoolIdRoute
   '/pool/': typeof AuthenticatedPoolIndexRoute
@@ -184,13 +226,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/drive-in-lahore': typeof DriveInLahoreRoute
-  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/drive-in-lahore': typeof DriveInLahoreRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -202,6 +244,12 @@ export interface FileRoutesByTo {
   '/driver-register': typeof AuthenticatedDriverRegisterRoute
   '/offer': typeof AuthenticatedOfferRoute
   '/rider': typeof AuthenticatedRiderRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/become-a-driver': typeof BlogBecomeADriverRoute
+  '/blog/book-a-ride': typeof BlogBookARideRoute
+  '/blog/offer-my-route': typeof BlogOfferMyRouteRoute
+  '/blog/pink-pool': typeof BlogPinkPoolRoute
+  '/blog': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/pool/$id': typeof AuthenticatedPoolIdRoute
   '/pool': typeof AuthenticatedPoolIndexRoute
@@ -211,13 +259,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/drive-in-lahore': typeof DriveInLahoreRoute
-  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/drive-in-lahore': typeof DriveInLahoreRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rides-in-lahore': typeof RidesInLahoreRoute
   '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -229,6 +277,12 @@ export interface FileRoutesById {
   '/_authenticated/driver-register': typeof AuthenticatedDriverRegisterRoute
   '/_authenticated/offer': typeof AuthenticatedOfferRoute
   '/_authenticated/rider': typeof AuthenticatedRiderRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/become-a-driver': typeof BlogBecomeADriverRoute
+  '/blog/book-a-ride': typeof BlogBookARideRoute
+  '/blog/offer-my-route': typeof BlogOfferMyRouteRoute
+  '/blog/pink-pool': typeof BlogPinkPoolRoute
+  '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/pool/$id': typeof AuthenticatedPoolIdRoute
   '/_authenticated/pool/': typeof AuthenticatedPoolIndexRoute
@@ -238,13 +292,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/drive-in-lahore'
-    | '/rides-in-lahore'
     | '/auth'
     | '/contact'
+    | '/drive-in-lahore'
     | '/mcp'
     | '/privacy'
     | '/reset-password'
+    | '/rides-in-lahore'
     | '/safety'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
@@ -256,6 +310,12 @@ export interface FileRouteTypes {
     | '/driver-register'
     | '/offer'
     | '/rider'
+    | '/blog/$slug'
+    | '/blog/become-a-driver'
+    | '/blog/book-a-ride'
+    | '/blog/offer-my-route'
+    | '/blog/pink-pool'
+    | '/blog/'
     | '/.lovable/oauth/consent'
     | '/pool/$id'
     | '/pool/'
@@ -263,13 +323,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/drive-in-lahore'
-    | '/rides-in-lahore'
     | '/auth'
     | '/contact'
+    | '/drive-in-lahore'
     | '/mcp'
     | '/privacy'
     | '/reset-password'
+    | '/rides-in-lahore'
     | '/safety'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
@@ -281,6 +341,12 @@ export interface FileRouteTypes {
     | '/driver-register'
     | '/offer'
     | '/rider'
+    | '/blog/$slug'
+    | '/blog/become-a-driver'
+    | '/blog/book-a-ride'
+    | '/blog/offer-my-route'
+    | '/blog/pink-pool'
+    | '/blog'
     | '/.lovable/oauth/consent'
     | '/pool/$id'
     | '/pool'
@@ -289,13 +355,13 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
-    | '/drive-in-lahore'
-    | '/rides-in-lahore'
     | '/auth'
     | '/contact'
+    | '/drive-in-lahore'
     | '/mcp'
     | '/privacy'
     | '/reset-password'
+    | '/rides-in-lahore'
     | '/safety'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
@@ -307,6 +373,12 @@ export interface FileRouteTypes {
     | '/_authenticated/driver-register'
     | '/_authenticated/offer'
     | '/_authenticated/rider'
+    | '/blog/$slug'
+    | '/blog/become-a-driver'
+    | '/blog/book-a-ride'
+    | '/blog/offer-my-route'
+    | '/blog/pink-pool'
+    | '/blog/'
     | '/.lovable/oauth/consent'
     | '/_authenticated/pool/$id'
     | '/_authenticated/pool/'
@@ -316,16 +388,22 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
-  DriveInLahoreRoute: typeof DriveInLahoreRoute
-  RidesInLahoreRoute: typeof RidesInLahoreRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  DriveInLahoreRoute: typeof DriveInLahoreRoute
   McpRoute: typeof McpRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RidesInLahoreRoute: typeof RidesInLahoreRoute
   SafetyRoute: typeof SafetyRoute
   TermsRoute: typeof TermsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogBecomeADriverRoute: typeof BlogBecomeADriverRoute
+  BlogBookARideRoute: typeof BlogBookARideRoute
+  BlogOfferMyRouteRoute: typeof BlogOfferMyRouteRoute
+  BlogPinkPoolRoute: typeof BlogPinkPoolRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
 
@@ -352,20 +430,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/drive-in-lahore': {
-      id: '/drive-in-lahore'
-      path: '/drive-in-lahore'
-      fullPath: '/drive-in-lahore'
-      preLoaderRoute: typeof DriveInLahoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rides-in-lahore': {
-      id: '/rides-in-lahore'
-      path: '/rides-in-lahore'
-      fullPath: '/rides-in-lahore'
-      preLoaderRoute: typeof RidesInLahoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -378,6 +442,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drive-in-lahore': {
+      id: '/drive-in-lahore'
+      path: '/drive-in-lahore'
+      fullPath: '/drive-in-lahore'
+      preLoaderRoute: typeof DriveInLahoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -399,6 +470,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rides-in-lahore': {
+      id: '/rides-in-lahore'
+      path: '/rides-in-lahore'
+      fullPath: '/rides-in-lahore'
+      preLoaderRoute: typeof RidesInLahoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/safety': {
@@ -478,6 +556,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRiderRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/become-a-driver': {
+      id: '/blog/become-a-driver'
+      path: '/blog/become-a-driver'
+      fullPath: '/blog/become-a-driver'
+      preLoaderRoute: typeof BlogBecomeADriverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/book-a-ride': {
+      id: '/blog/book-a-ride'
+      path: '/blog/book-a-ride'
+      fullPath: '/blog/book-a-ride'
+      preLoaderRoute: typeof BlogBookARideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/offer-my-route': {
+      id: '/blog/offer-my-route'
+      path: '/blog/offer-my-route'
+      fullPath: '/blog/offer-my-route'
+      preLoaderRoute: typeof BlogOfferMyRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/pink-pool': {
+      id: '/blog/pink-pool'
+      path: '/blog/pink-pool'
+      fullPath: '/blog/pink-pool'
+      preLoaderRoute: typeof BlogPinkPoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
@@ -535,17 +655,23 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
-  DriveInLahoreRoute: DriveInLahoreRoute,
-  RidesInLahoreRoute: RidesInLahoreRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  DriveInLahoreRoute: DriveInLahoreRoute,
   McpRoute: McpRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RidesInLahoreRoute: RidesInLahoreRoute,
   SafetyRoute: SafetyRoute,
   TermsRoute: TermsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogBecomeADriverRoute: BlogBecomeADriverRoute,
+  BlogBookARideRoute: BlogBookARideRoute,
+  BlogOfferMyRouteRoute: BlogOfferMyRouteRoute,
+  BlogPinkPoolRoute: BlogPinkPoolRoute,
+  BlogIndexRoute: BlogIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
 }
 export const routeTree = rootRouteImport
