@@ -17,10 +17,9 @@ import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { COUNTRY_CODES, OtpVerify, otpErrorMessage, toE164 } from "@/components/OtpVerify";
 
 async function startSocialLogin(provider: "google" | "apple", redirectTo: string) {
-  const queryParams = provider === "google" ? { prompt: "select_account" } : undefined;
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
-    options: { redirectTo, queryParams },
+    options: { redirectTo, ...(provider === "google" ? { queryParams: { prompt: "select_account" } } : {}) },
   });
   return { error: error ?? (data?.url ? null : new Error("Missing OAuth URL")), redirected: !!data?.url };
 }

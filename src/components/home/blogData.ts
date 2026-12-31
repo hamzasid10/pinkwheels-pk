@@ -22,7 +22,7 @@ function withPhoto(s: Summary, date:string) {
   return { ...s, ...(blogCover(s.slug, s.coverAlt) ?? {image, alt}), date };
 }
 export const posts = Object.keys(lists).sort().reverse().flatMap(path =>
-  lists[path].map(s => withPhoto(s, path.split("/").pop()!.slice(0,10)))
+  (lists[path] ?? []).map(s => withPhoto(s, (path.split("/").pop() ?? "").slice(0,10)))
 );
 export const guides = ([
   {
@@ -57,7 +57,9 @@ export const guides = ([
 export async function getArticle(slug:string) {
   const item = posts.find(s=>s.slug===slug);
   if (!item) return null;
-  const batch = await batches["../../content/blog/"+item.date+".json"]();
+  const loadBatch = batches["../../content/blog/"+item.date+".json"];
+  if (!loadBatch) return null;
+  const batch = await loadBatch();
   const content = batch.find(s=>s.slug===slug);
   return content ? { ...content, ...item } : null;
 }

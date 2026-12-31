@@ -33,6 +33,7 @@ const money=(n:number)=>"Rs "+new Intl.NumberFormat("en-PK",{maximumFractionDigi
 export function calculate(driving:boolean,raw:string[]){
   const values=raw.map(Number);
   const [a,b,c,d,e,f]=values;
+  if(raw.length!==6 || a===undefined || b===undefined || c===undefined || d===undefined || e===undefined || f===undefined)return null;
   if(raw.some(x=>!x.trim()) || values.some(x=>!Number.isFinite(x)||x<0||x>100000000)||a<=0||
     (driving?(d<=0||a>24):(!Number.isInteger(a)||a>31)))return null;
   if(driving){

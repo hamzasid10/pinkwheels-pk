@@ -80,7 +80,7 @@ export function RideGuide({ article }: { article: Guide }) {
         <div className="mx-auto max-w-2xl">
           {article.chart?.length ? <div className="mb-4 overflow-hidden rounded-2xl border border-[#edd9e1]">
             <table className="w-full table-fixed bg-white text-left text-sm leading-6 sm:text-base">
-              <thead className="bg-[#fbe6ee] text-[#77304e]"><tr>{article.chart[0].map(cell => <th scope="col" className="p-4" key={cell}>{cell}</th>)}</tr></thead>
+              <thead className="bg-[#fbe6ee] text-[#77304e]"><tr>{article.chart[0]?.map(cell => <th scope="col" className="p-4" key={cell}>{cell}</th>)}</tr></thead>
               <tbody>{article.chart.slice(1).map(([label,value]) => <tr key={label} className="border-t border-[#f3e2ea]">
                 <th scope="row" className="p-4 font-medium">{label}</th><td className="p-4 text-[#594953]">{value}</td>
               </tr>)}</tbody>

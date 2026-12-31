@@ -59,12 +59,12 @@ const vehicles = [
   { name: "Car", image: car, price: 250, copy: "Space for up to four, with room for your bags." },
   { name: "Scooty", image: scooty, price: 120, copy: "A light ride for short trips around town." },
   { name: "Bike", image: bike, price: 100, copy: "A quick way through busy city streets." },
-];
+] as const;
 
 export function WebJourney() {
   const root = useRef<HTMLDivElement>(null);
   const [index, select] = useState(0);
-  const ride = vehicles[index];
+  const ride = vehicles[index] ?? vehicles[0];
   useEffect(() => {
     if (!root.current || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(entries => {

@@ -10,7 +10,7 @@ const url="https://pinkwheelpk.com/blog";
 const size=12;
 export const Route = createFileRoute("/blog/")({
   validateSearch: (q:Record<string,unknown>) => {
-    const n=Number(q.page);
+    const n=Number(q["page"]);
     return {page: Number.isSafeInteger(n) && n>1 && n<=Math.ceil(posts.length/size) ? n : 1};
   },
   loaderDeps: ({search})=>({page:search.page}),
@@ -18,8 +18,9 @@ export const Route = createFileRoute("/blog/")({
   head: ({loaderData:page})=>{
     const canonical=page && page>1 ? url+"?page="+page : url;
     const heading=page && page>1 ? title+" | Page "+page : title;
+    const cover=posts[0]?.image;
     return {links:[{rel:"canonical",href:canonical}],
-      meta:[{title:heading},{name:"description",content:description},{property:"og:title",content:heading},{property:"og:url",content:canonical},{property:"og:description",content:description},{property:"og:image",content:new URL(posts[0].image,url).href}],
+      meta:[{title:heading},{name:"description",content:description},{property:"og:title",content:heading},{property:"og:url",content:canonical},{property:"og:description",content:description},...(cover ? [{property:"og:image",content:new URL(cover,url).href}] : [])],
       scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"Blog",name:"Pink Wheel Blog",url,description})}]};
   },
   component: Blog,
