@@ -4,7 +4,7 @@
   "path": "/mcp",
   "auth": {
     "type": "oauth",
-    "issuer": "https://asnthxshdxymcpuoreiy.supabase.co/auth/v1",
+    "issuer": "https://vdvigmaqvjtxvtttldwf.supabase.co/auth/v1",
     "require_oauth_client_claim": true,
     "accepted_audiences": [
       "authenticated"
