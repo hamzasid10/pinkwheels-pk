@@ -1,0 +1,401 @@
+[
+  {
+    "slug": "compare-ride-offers-lahore",
+    "category": "Rider decisions",
+    "title": "Which ride offer should you accept when the cheaper car is farther away?",
+    "photo": "fare",
+    "coverAlt": "A commuter checks her phone beside a pink tote on a bench under a Lahore arcade",
+    "description": "Work backwards from your arrival deadline to compare a proposed fare with the time you can comfortably spend waiting.",
+    "lead": "You have two offers for a ride home from Gulberg. One costs less. The other car could reach you six minutes sooner. Before paying extra, ask what those six minutes would actually change. If you still need ten minutes to leave the building, the answer may be very little. If someone is waiting for you, the same six minutes could matter a great deal.",
+    "steps": [
+      [
+        "Calculate how much waiting time you have",
+        "Suppose it is 4 pm and you need to be at a desk by 4.45. You allow 25 minutes for the road based on your own recent experience, five minutes to walk inside and five minutes for delays. That leaves ten minutes for pickup. These figures illustrate a decision, rather than a journey forecast for any particular part of Lahore. Use your own estimate for the time of day."
+      ],
+      [
+        "Compare the two estimates with that limit",
+        "Imagine one offer shows a pickup in six minutes and another in twelve. The first leaves four minutes of your pickup allowance unused. The second uses two minutes of the cushion you set aside for delays. If your appointment moves back by fifteen minutes, both offers now fit. You can choose the lower fare without giving up the margin you wanted."
+      ],
+      [
+        "Look at what the extra money buys",
+        "Use the difference between the proposed fares, divided by the difference in pickup minutes. In this example, divide the extra rupees by six. That gives you a personal cost per minute of estimated waiting saved. It tells you nothing about how quickly either car will travel once you are inside. If the pickup estimates are equal, skip the division and compare the other details."
+      ],
+      [
+        "Read the final amount before you decide",
+        "Pink Wheel shows a suggested fare and lets you adjust your offer within the available range. A driver may propose another amount. Compare that response with your spending limit, even if your original offer fitted it perfectly. If the number changed, repeat the comparison using the new figure. Only accept an amount you are comfortable paying for the selected journey."
+      ]
+    ],
+    "tip": "Try the decision in reverse. Imagine the cheaper driver was already outside. Would you pay the difference to arrive a few minutes earlier today? Your answer often depends on what happens at the other end.",
+    "chart": [
+      [
+        "Your situation",
+        "What should decide the offer"
+      ],
+      [
+        "Both cars fit your time limit",
+        "Compare the proposed fares for the same trip"
+      ],
+      [
+        "Only one fits your time limit",
+        "Check that fare against your spending limit"
+      ],
+      [
+        "Neither fits comfortably",
+        "Contact whoever is expecting you and reconsider the timing"
+      ],
+      [
+        "You are still inside the building",
+        "Include the walk to the meeting point"
+      ]
+    ],
+    "checklist": [
+      "Choose a latest acceptable arrival time.",
+      "Subtract the journey and final walk.",
+      "Set a spending limit before reading offers.",
+      "Check the proposed amount again before accepting."
+    ],
+    "faq": [
+      [
+        "Does a short pickup estimate mean I will arrive earlier?",
+        "It gives you a possible head start. Traffic after pickup, the time you take to reach the car and the final walk can all change the result."
+      ],
+      [
+        "What if I have only one offer?",
+        "Compare it with your two limits. A single offer that meets both can be enough. Waiting for a second one uses some of the time you just calculated."
+      ],
+      [
+        "Should I increase my offer if the search ends?",
+        "Check the pickup and destination first. Pink Wheel’s booking guide explains how to try Search again. Revisit the amount only if you want to and can stay within your budget."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Pink Wheel guide to fares and offers",
+        "url": "https://pinkwheelpk.com/blog/book-a-ride"
+      }
+    ]
+  },
+  {
+    "slug": "lahore-wedding-return-ride",
+    "category": "Events",
+    "title": "How to organise the ride home from a Lahore wedding",
+    "photo": "car",
+    "coverAlt": "Two wedding guests in teal and rose wait outside a flower-lined Lahore marquee as a silver car approaches",
+    "description": "Decide who books the car, who travels together and what to do if the wedding runs late or your group splits up.",
+    "lead": "At a wedding, “we’ll leave after the photographs” can mean several different things. Your cousin means the first family picture. Your aunt means the last one. By the time everyone finds her shawl and handbag, the person who booked the car may be the only one ready. A short agreement before dinner saves a surprising amount of calling across the hall.",
+    "steps": [
+      [
+        "Separate the meeting time from the booking time",
+        "Imagine three sisters attending a mehndi in Johar Town. They want to leave around 10 pm. At 9.45 they check who still needs photographs, who has the gift envelopes and who needs a few extra minutes to walk out. Ten o’clock is their time to meet inside. The person with the booking phone waits until the group is together before requesting a car."
+      ],
+      [
+        "Decide what happens if the group splits",
+        "Ask each guest where she plans to finish the evening. Two women may be going to the same family home while a third needs to collect something elsewhere. Agree on separate arrangements when necessary. If someone wants to stay for another round of photographs, make sure she knows whom she will leave with and who will book that journey. A vague promise that someone will be around can unravel as guests depart."
+      ],
+      [
+        "Identify a place where the car can wait briefly",
+        "Ask venue staff which exit guests are using for pickups that evening. A decorated entrance might lead to a staircase or be reserved for the wedding party. Have one person check the walking distance from your indoor meeting point. Keep the group together in a staffed area while you review offers and follow the pickup estimate."
+      ],
+      [
+        "Give the booking phone one job at departure",
+        "Once you have a match, let a different guest take the last photographs. The woman holding the booking phone needs to see the vehicle details and hear any call. Compare the registration, vehicle and driver with the booking. Share the Trip PIN when the details match and everyone travelling with you is ready. You can share the trip with someone expecting you at home."
+      ]
+    ],
+    "tip": "Make the family message specific enough to act on. “Meet by the indoor flower arch after the cousins’ photo. Ayesha will book when all three of us are there. Message her if you decide to stay.”",
+    "chart": [
+      [
+        "What changed during the evening",
+        "What to agree before requesting a car"
+      ],
+      [
+        "A cousin wants to stay longer",
+        "Confirm her separate way home"
+      ],
+      [
+        "The family moves to another hall",
+        "Check the exit for the hall you are leaving"
+      ],
+      [
+        "One guest needs her bag from another car",
+        "Retrieve it while everyone is still inside"
+      ],
+      [
+        "Two guests have different destinations",
+        "Settle how each will complete her journey"
+      ]
+    ],
+    "checklist": [
+      "Choose one person to make the booking.",
+      "Name a meeting spot inside the venue.",
+      "Collect bags and shawls before requesting the ride.",
+      "Confirm who is going to the same destination.",
+      "Agree on a backup if no driver matches."
+    ],
+    "faq": [
+      [
+        "What if two guests have already started separate searches?",
+        "Compare the request screens together before either person accepts. Decide which guest will handle the shared journey and resolve any extra request through the options shown on that phone."
+      ],
+      [
+        "Should we rely on our outward driver for the return?",
+        "Plan the return independently. A driver who brought you to the event may be elsewhere when you leave. Keep a family contact available if your search ends without a match."
+      ],
+      [
+        "What if my phone is almost out of charge?",
+        "Before anyone requests a ride, choose a guest travelling with you whose phone has enough charge for the journey. Make sure she knows the destination and can manage the booking herself."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "How to request and check a Pink Wheel ride",
+        "url": "https://pinkwheelpk.com/blog/book-a-ride"
+      }
+    ]
+  },
+  {
+    "slug": "carpool-route-notes-privacy",
+    "category": "Driver privacy",
+    "title": "What should you write in a Pink Pool route note without sharing your home address?",
+    "photo": "pool",
+    "coverAlt": "A driver looks through her windscreen towards a red brick garden entrance shaded by trees",
+    "description": "Turn personal directions into clear meeting instructions with examples for a public gate, a workplace and a changing departure time.",
+    "lead": "A rider reading your route wants to know whether she can find you and whether your journey suits hers. She can usually make that decision without knowing where you live, where you work or who else travels with you. A clear Pink Pool note describes the meeting point in words a woman visiting the area for the first time could use.",
+    "steps": [
+      [
+        "Use the fields that already exist",
+        "Open Offer My Route and enter the start and destination for the journey you are offering. Check the date, departure time and whether you can be flexible. The form also has space for seats, price per seat and maximum pickup deviation. Let those fields carry the details that may change. This leaves the note free to explain the one thing a map might leave unclear."
+      ],
+      [
+        "Replace a personal reference with a visible feature",
+        "Suppose you leave a residential block in Model Town and pass a public garden on the way out. You know the entrance as the one near your cousin’s house. A new rider has no idea which one that is. If the actual meeting point has a brick arch and a separate pedestrian entrance, try “Meet beside the brick arch at the visitor entrance, on the garden side.” Check that stopping there is permitted."
+      ],
+      [
+        "Explain a restriction without explaining your life",
+        "A driver leaving an office in Gulberg might want to say she cannot enter a private parking area because she is collecting a colleague afterwards. The useful part for a passenger is much shorter. “Please meet outside the visitor gate. I cannot enter the staff car park.” This tells a rider who needs an inside pickup that the trip may be a poor fit."
+      ],
+      [
+        "Check the note against the request",
+        "Before selecting Post My Route, read the summary and look for contradictions. A note offering collection from any doorstep sits awkwardly beside a narrow pickup limit. Once requests arrive, open Manage my routes. Compare the requested pickup and destination with your actual plan. A clear note helps someone decide, but you still need to check what she requested."
+      ]
+    ],
+    "tip": "Try the screenshot test. If a stranger saw just this sentence, could she find the public meeting point? Would she also learn which house is yours or when it stands empty? Keep the first answer yes and the second no.",
+    "chart": [
+      [
+        "Detail you might be tempted to share",
+        "A more useful alternative"
+      ],
+      [
+        "Your house number and family name",
+        "A nearby public entrance where stopping is allowed"
+      ],
+      [
+        "Your department and staff number",
+        "The visitor entrance visible from the road"
+      ],
+      [
+        "A personal mobile number",
+        "The precise feature that distinguishes the meeting place"
+      ],
+      [
+        "Your whole weekly routine",
+        "The departure details for this particular trip"
+      ]
+    ],
+    "checklist": [
+      "Choose a meeting point you have seen yourself.",
+      "Put the date and time in the route fields.",
+      "Remove names, phone numbers and private addresses from Notes.",
+      "Read the note from the passenger’s point of view."
+    ],
+    "faq": [
+      [
+        "Should I add my CNIC to show I am genuine?",
+        "Keep identity documents in the driver registration process. A route note only needs information that helps someone recognise the meeting place and understand how the pickup will work."
+      ],
+      [
+        "Can I mention my passenger by name?",
+        "Leave her name out. If two women are meeting you at the same place, a shared landmark works for both without putting either person’s details in your description."
+      ],
+      [
+        "What if the landmark closes early?",
+        "Choose a fixed feature that remains visible when the premises are closed. Check that the meeting area itself stays accessible at your departure time before relying on it."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Pink Wheel route settings and notes",
+        "url": "https://pinkwheelpk.com/blog/offer-my-route"
+      },
+      {
+        "label": "Where to submit driver documents",
+        "url": "https://pinkwheelpk.com/blog/become-a-driver"
+      }
+    ]
+  },
+  {
+    "slug": "driver-fuel-average-lahore",
+    "category": "Car running costs",
+    "title": "How to measure your car’s fuel average across uneven Lahore driving weeks",
+    "photo": "driver",
+    "coverAlt": "A woman checks a receipt beside a white hatchback at a Lahore petrol station",
+    "description": "Use two comparable fills, handle a partial refill and avoid a misleading average when one driving week is longer than another.",
+    "lead": "If you bought petrol twice this week and once last week, did your car become less efficient? The receipts alone cannot tell you. You need the distance covered between two comparable tank levels and the litres bought in between. Here is a method a driver in Lahore can use with a trip meter and a few lines in her phone.",
+    "steps": [
+      [
+        "Choose a starting point you can repeat",
+        "At a full fill, note the date and the odometer reading while parked. Use a consistent filling method each time you close an interval. The petrol you bought at the start replaced fuel used before you began measuring. Including that purchase would count kilometres from a period you never recorded. The next receipt is the first one to put in the litres column."
+      ],
+      [
+        "Keep partial refills in the total",
+        "Imagine a week of family errands in Faisal Town and ride requests around Lahore. You start at 41,000 km, buy eight litres partway through and need another seventeen litres to reach full again at 41,300 km. You covered 300 km using 25 litres. Counting only the last receipt gives about 17.6 km/L. That flattering result leaves out eight litres you actually bought."
+      ],
+      [
+        "Give the longer interval its proper weight",
+        "In a separate example, a short interval covers 100 km using ten litres. A longer one covers 450 km using thirty litres. The individual results are 10 and 15 km/L. Taking the simple average gives 12.5. Adding the distances and fuel first gives 550 divided by 40, or 13.75 km/L. Use that combined figure when you want to describe all the driving you measured."
+      ],
+      [
+        "Keep a car record separate from a work record",
+        "Include every kilometre the car covered between the two readings, even if another family member used it. Removing family kilometres while keeping all the petrol makes the measured average look worse. If you also want to understand your working day, keep a second distance log for driving to pickups, carrying passengers and returning. Pink Wheel’s driver guide explains the separate options for going online and offering seats on a planned journey."
+      ]
+    ],
+    "tip": "Write km/L beside every result. If your dashboard reports litres per 100 km, divide 100 by your km/L figure to compare them. For example, 12 km/L is about 8.33 litres per 100 km.",
+    "chart": [
+      [
+        "Entry in an example log",
+        "What goes into the calculation"
+      ],
+      [
+        "Starting full tank at 41000 km",
+        "Record the reading and exclude this purchase"
+      ],
+      [
+        "Partial refill at 41120 km",
+        "Keep the receipt for 8 litres"
+      ],
+      [
+        "Next full tank at 41300 km",
+        "Add the final 17 litres"
+      ],
+      [
+        "Completed interval",
+        "Divide 300 km by 25 litres to get 12 km per litre"
+      ]
+    ],
+    "checklist": [
+      "Record the opening odometer reading after a full fill.",
+      "Keep each receipt with the litres visible.",
+      "Mark partial purchases separately.",
+      "Close the interval at the next comparable full fill.",
+      "Combine distances and litres before dividing."
+    ],
+    "faq": [
+      [
+        "What if I lose a receipt for a partial refill?",
+        "Look for a duplicate showing litres. If you cannot recover the quantity, mark that interval incomplete and start fresh at the next full fill. A payment amount alone leaves the volume uncertain."
+      ],
+      [
+        "Can I use the dashboard average instead?",
+        "Use it as a comparison if it covers the same period and uses the same units. A dashboard reading that includes last month’s driving answers a different question."
+      ],
+      [
+        "Does one low result mean the car needs repairs?",
+        "One interval cannot identify a mechanical fault. Check your entries, units and how the car was used. If the change persists across comparable fills, take the log to a qualified mechanic."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Pink Wheel driver guide",
+        "url": "https://pinkwheelpk.com/blog/become-a-driver"
+      },
+      {
+        "label": "Australian Government Green Vehicle Guide on fuel use and distance",
+        "url": "https://greenvehicleguide.gov.au/Calculators/FuelCalculator"
+      }
+    ]
+  },
+  {
+    "slug": "ride-with-folding-wheelchair-lahore",
+    "category": "Accessible travel",
+    "title": "Can you take a folding wheelchair in a regular car ride in Lahore?",
+    "photo": "car",
+    "coverAlt": "A woman in a manual wheelchair speaks with a companion beside an open rear car door in Lahore",
+    "description": "Decide which type of vehicle to arrange, what to ask about the doorway and where to meet before travelling with a wheelchair.",
+    "lead": "Start with the person who will travel. Would she like to sit in a car seat, and can she do so comfortably with the support she normally uses? Or does she need to stay in her wheelchair throughout the journey? The answer decides which transport to look for. How small the chair folds comes later.",
+    "steps": [
+      [
+        "Decide whether an ordinary car is suitable",
+        "If you need to travel seated in your wheelchair, arrange a vehicle equipped for that purpose. Ask the provider how the chair will be secured and what passenger restraint is provided. The University of Michigan’s wheelchair transportation guidance explains why both matter. Selecting Car in Pink Wheel does not confirm those arrangements. A driver offering a large boot has answered a storage question only."
+      ],
+      [
+        "Check the doorway before the boot",
+        "If a car seat works for you, think about the last vehicle you found comfortable. Did you use the front or rear door? Did the seat height make a difference? How far did the door need to open? Describe those practical details when confirming the vehicle. If the chair needs folding or lifting, agree who will do it. Avoid relying on a driver providing physical assistance you have not arranged."
+      ],
+      [
+        "Plan the short distance between building and car",
+        "Imagine two sisters going from a Lahore home to an appointment in Gulberg. The front entrance has steps while the side entrance has a level approach. One sister calls reception to check whether the side entrance will be open afterwards and whether a car can stop beside it. That second question matters. A level entrance beside a tightly packed row of parked cars may leave too little space to open a door."
+      ],
+      [
+        "Use a short vehicle check",
+        "For a passenger who can use the car seat, try “I travel in a regular seat. My companion handles my folded wheelchair. Can we confirm the boot opening and space beside the rear door?” Give the folded height, width and depth, including protruding wheels. Confirm how the chair can be secured for travel. If you require a particular arrangement and cannot confirm it through the booking process, arrange suitable transport before leaving home."
+      ]
+    ],
+    "tip": "Save a short description of your chair and access needs on your own phone. You can reuse it without sharing a diagnosis or a medical appointment letter with a driver.",
+    "chart": [
+      [
+        "Question to settle",
+        "Why it changes the booking"
+      ],
+      [
+        "Will the passenger stay in her chair?",
+        "She needs transport equipped for occupied wheelchair travel"
+      ],
+      [
+        "Can she use a regular passenger seat?",
+        "Check seat access and secure storage for the folded chair"
+      ],
+      [
+        "Is there room beside the open door?",
+        "A narrow parking bay may prevent boarding"
+      ],
+      [
+        "Who will handle the chair on arrival?",
+        "Help at home may be unavailable at the destination"
+      ]
+    ],
+    "checklist": [
+      "Ask the passenger which seating arrangement works.",
+      "Check the doorway and the space beside it.",
+      "Measure the chair in its usual folded position.",
+      "Confirm who will handle it at both ends.",
+      "Check the return pickup separately."
+    ],
+    "faq": [
+      [
+        "Does the Car option guarantee space for a folding chair?",
+        "No. The booking guide describes a general vehicle category. The shape of the boot opening and space already in use can affect whether a particular chair fits."
+      ],
+      [
+        "Should I take the wheels off before the vehicle arrives?",
+        "Keep the chair available for as long as you need it. Only plan around removable parts if that is how you normally transport your model and you have the help you need."
+      ],
+      [
+        "What should I check for the trip home?",
+        "Check who will be available to assist, where you can wait comfortably and whether the accessible exit will still be open. Repeat the vehicle check if a different car is coming."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Pink Wheel vehicle selection guide",
+        "url": "https://pinkwheelpk.com/blog/book-a-ride"
+      },
+      {
+        "label": "University of Michigan guidance on wheelchair securement and occupant restraints",
+        "url": "https://wc-transportation-safety.umtri.umich.edu/faq-c2/"
+      },
+      {
+        "label": "Pink Wheel contact and support",
+        "url": "https://pinkwheelpk.com/contact"
+      }
+    ]
+  }
+]

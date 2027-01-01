@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "compare-ride-offers-lahore",
+    "category": "Rider decisions",
+    "title": "Which ride offer should you accept when the cheaper car is farther away?",
+    "photo": "fare",
+    "description": "Work backwards from your arrival deadline to compare a proposed fare with the time you can comfortably spend waiting.",
+    "coverAlt": "A commuter checks her phone beside a pink tote on a bench under a Lahore arcade"
+  },
+  {
+    "slug": "lahore-wedding-return-ride",
+    "category": "Events",
+    "title": "How to organise the ride home from a Lahore wedding",
+    "photo": "car",
+    "description": "Decide who books the car, who travels together and what to do if the wedding runs late or your group splits up.",
+    "coverAlt": "Two wedding guests in teal and rose wait outside a flower-lined Lahore marquee as a silver car approaches"
+  },
+  {
+    "slug": "carpool-route-notes-privacy",
+    "category": "Driver privacy",
+    "title": "What should you write in a Pink Pool route note without sharing your home address?",
+    "photo": "pool",
+    "description": "Turn personal directions into clear meeting instructions with examples for a public gate, a workplace and a changing departure time.",
+    "coverAlt": "A driver looks through her windscreen towards a red brick garden entrance shaded by trees"
+  },
+  {
+    "slug": "driver-fuel-average-lahore",
+    "category": "Car running costs",
+    "title": "How to measure your car’s fuel average across uneven Lahore driving weeks",
+    "photo": "driver",
+    "description": "Use two comparable fills, handle a partial refill and avoid a misleading average when one driving week is longer than another.",
+    "coverAlt": "A woman checks a receipt beside a white hatchback at a Lahore petrol station"
+  },
+  {
+    "slug": "ride-with-folding-wheelchair-lahore",
+    "category": "Accessible travel",
+    "title": "Can you take a folding wheelchair in a regular car ride in Lahore?",
+    "photo": "car",
+    "description": "Decide which type of vehicle to arrange, what to ask about the doorway and where to meet before travelling with a wheelchair.",
+    "coverAlt": "A woman in a manual wheelchair speaks with a companion beside an open rear car door in Lahore"
+  }
+]
