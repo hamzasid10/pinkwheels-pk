@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "lahore-train-arrival-ride",
+    "category": "Station pickups",
+    "title": "When should you request a ride after your train reaches Lahore?",
+    "photo": "car",
+    "description": "Use three short updates to coordinate with family, collect your bags and request a car from a station exit you can actually reach.",
+    "coverAlt": "A traveller in a navy shawl carries a tan bag along a brick railway platform beside a green train"
+  },
+  {
+    "slug": "driver-back-seat-check",
+    "category": "Driver routine",
+    "title": "What should a driver check in the back seat between rides?",
+    "photo": "driver",
+    "description": "Use a passenger’s view to catch a damp cushion, a missing item or a buried belt buckle before accepting another ride.",
+    "coverAlt": "A driver in a rose kurta wipes the rear seat of a parked car with a yellow cloth"
+  },
+  {
+    "slug": "low-battery-ride-home",
+    "category": "Phone essentials",
+    "title": "Low phone battery before a ride home? What to do before booking",
+    "photo": "fare",
+    "description": "Save enough charge for driver checks, trip updates and a call home with a simple plan for a phone running low.",
+    "coverAlt": "A pink phone connected to a portable charger beside a glass of chai at a Lahore tea stall"
+  },
+  {
+    "slug": "lahore-market-shopping-ride",
+    "category": "Everyday errands",
+    "title": "How to get your shopping home from a Lahore market in one car ride",
+    "photo": "car",
+    "description": "Decide when to leave the stalls, how to pack fragile purchases and whether you can manage the walk from the market to the car.",
+    "coverAlt": "A shopper packs fresh greens into a striped tote beside tomatoes and oranges at a Lahore market"
+  },
+  {
+    "slug": "cancel-pink-pool-seat",
+    "category": "Shared rides",
+    "title": "How to cancel a Pink Pool seat when your plans change",
+    "photo": "pool",
+    "description": "Check which seat request is affected, handle a change for one friend and confirm the result before arranging another ride.",
+    "coverAlt": "Three students in a Lahore courtyard check a phone together beside their open notebooks"
+  }
+]
